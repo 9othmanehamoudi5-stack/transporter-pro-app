@@ -28,7 +28,7 @@ const getLocalTRMReply = (text, user) => {
   }
 
   if (q.includes('tarif') || q.includes('prix') || q.includes('abonnement') || q.includes('cout') || q.includes('coût') || q.includes('plan')) {
-    return "Transporter-Pro propose 3 formules sans engagement : SOLO (29€/mois, jusqu'à 3 chauffeurs), CROISSANCE (189€/mois, jusqu'à 15 chauffeurs avec optimisation tournées OSRM), et FLOTTE PRO (489€/mois, flotte illimitée avec supervision spatiale 3D et accès API).";
+    return "Transporter-Pro propose une tarification sur mesure avec le modèle Base fixe + Prix par camion : STARTER dès 67 €/mois (1 à 3 camions), PME CROISSANCE dès 187 €/mois (4 à 15 camions avec IA anti-litige et optimisation de tournées), et FLOTTE PRO dès 569 €/mois (16+ camions avec tour de contrôle 3D offerte). Quota Factur-X de 25 factures/camion inclus et 30 jours d'essai gratuit sans CB.";
   }
 
   if (q.includes('3d') || q.includes('carte') || q.includes('interactive') || q.includes('diorama') || q.includes('flotte')) {
