@@ -15,7 +15,6 @@ import DriverDashboard from "./pages/DriverDashboard";
 import { ClientPortal, TrackingSearch } from "./pages/ClientPortal";
 import LandingPage from "./pages/LandingPage";
 const InteractiveHub = React.lazy(() => import("./components/interactive/InteractiveHub"));
-import NexumHero from "./pages/NexumHero";
 import PaymentSuccessPage from "./pages/PaymentSuccessPage";
 import { CGUPage, CGVPage, ConfidentialitePage, ContactPage, MentionsLegalesPage } from "./pages/LegalPages";
 import OnboardingForm from "./pages/OnboardingForm";
@@ -211,8 +210,6 @@ function App() {
               
               {/* Default redirect */}
               <Route path="/" element={<LandingPage />} />
-              <Route path="/nexum" element={<NexumHero />} />
-              <Route path="/hero" element={<NexumHero />} />
               <Route path="/3d" element={<Navigate to="/dashboard?view=interactive" replace />} />
               <Route path="/diorama" element={<Navigate to="/dashboard?view=interactive" replace />} />
 
