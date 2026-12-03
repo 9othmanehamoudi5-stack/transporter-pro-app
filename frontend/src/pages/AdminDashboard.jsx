@@ -8,6 +8,7 @@ import { generateInvoicePDF, generateAllInvoicesPDF } from '../services/pdfGener
 import BarcodeScanner from '../components/BarcodeScanner';
 import ThemeToggle from '../components/ThemeToggle';
 import LanguageSwitcher from '../components/LanguageSwitcher';
+import DemoBanner from '../components/DemoBanner';
 import SettingsPage from './SettingsPage';
 import { StatCard, GatedButton, LockedFeatureOverlay } from '../components/admin/DashboardHelpers';
 import { DamageReportCard } from '../components/admin/DamageReportCard';
@@ -651,6 +652,7 @@ export const AdminDashboard = () => {
 
       {/* Main Content */}
       <main className="flex-1 min-h-screen overflow-auto">
+        <DemoBanner />
         {/* Header */}
         <header className="sticky top-0 z-40 bg-[#0A0A0B]/95 backdrop-blur-lg border-b border-[#27272A] px-4 lg:px-6 py-4">
           <div className="flex items-center justify-between">

@@ -496,5 +496,8 @@
     "search": "Search",
     "lockedFeature": "Feature locked",
     "changePlan": "Change plan"
+  },
+  "demo": {
+    "banner": "Demo mode: sample data"
   }
 }

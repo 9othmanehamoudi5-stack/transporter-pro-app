@@ -496,5 +496,8 @@
     "search": "Rechercher",
     "lockedFeature": "Fonctionnalité verrouillée",
     "changePlan": "Changer de plan"
+  },
+  "demo": {
+    "banner": "Mode démonstration : données fictives"
   }
 }

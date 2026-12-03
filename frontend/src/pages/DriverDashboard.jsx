@@ -13,6 +13,7 @@ import { Toaster, toast } from 'sonner';
 import BarcodeScanner from '../components/BarcodeScanner';
 import SignatureCanvas from './SignatureCanvas';
 import { VehicleInspectionModal } from './VehicleInspectionModal';
+import DemoBanner from '../components/DemoBanner';
 
 const statusLabels = {
   pending: 'En attente',
@@ -236,6 +237,7 @@ export const DriverDashboard = () => {
   return (
     <div className="min-h-screen bg-[#0A0A0B] pb-24">
       <Toaster richColors position="top-center" />
+      <DemoBanner />
       
       {/* Header */}
       <header className="sticky top-0 z-30 bg-[#121214] border-b border-[#27272A] px-4 py-3 safe-area-inset-top">

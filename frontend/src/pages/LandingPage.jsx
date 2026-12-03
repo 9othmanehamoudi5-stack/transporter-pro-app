@@ -32,7 +32,10 @@ const LandingPage = () => {
   const recommendedPlan = truckCount <= 3 ? 'starter' : truckCount <= 15 ? 'pme' : 'flotte';
 
   React.useEffect(() => {
-    if (user) navigate('/dashboard', { replace: true });
+    // Ne redirige vers le tableau de bord que si l'utilisateur est réellement connecté.
+    // Les utilisateurs de démo créés automatiquement (serveur injoignable) restent sur la page d'accueil ;
+    // leurs boutons (démo / connexion) mènent au tableau de bord, et /dashboard reste accessible en démo.
+    if (user && !user.is_demo) navigate('/dashboard', { replace: true });
   }, [user, navigate]);
 
   return (
