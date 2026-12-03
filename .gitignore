@@ -260,3 +260,12 @@ credentials.json
 *.pem
 *.key
 .credentials
+
+# Hygiene depot (T8) - prepare a la phase de test
+*.xlsx
+entreprise_note_pour_logiciel.xlsx
+!.env.example
+node_modules
+build
+playwright-report
+test-results
