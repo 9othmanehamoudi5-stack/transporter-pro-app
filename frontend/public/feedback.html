@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Transporter-Pro — Donner votre avis</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #0A0A0B; color: #E4E4E7; font: 15px/1.6 Inter, system-ui, sans-serif;
+    }
+    .card { width: min(28rem, calc(100vw - 2rem)); background: #121214; border: 1px solid #27272A;
+      border-radius: 1.25rem; padding: 2rem; }
+    h1 { font-size: 1.25rem; color: #fff; margin: 0 0 .25rem; }
+    p.sub { color: #A1A1AA; font-size: .85rem; margin: 0 0 1.25rem; }
+    label { display: block; font-size: .8rem; color: #A1A1AA; margin-bottom: .35rem; }
+    input, textarea {
+      width: 100%; background: #0A0A0B; color: #E4E4E7; border: 1px solid #27272A;
+      border-radius: .6rem; padding: .6rem .75rem; font: inherit; margin-bottom: 1rem;
+    }
+    textarea { resize: vertical; min-height: 7rem; }
+    .row { display: flex; gap: .75rem; align-items: center; }
+    button {
+      background: #0066FF; color: #fff; font-weight: 600; border: none; border-radius: .5rem;
+      padding: .55rem 1.1rem; cursor: pointer; font: inherit;
+    }
+    button:hover { background: #0052CC; }
+    a.back { color: #71717A; font-size: .8rem; text-decoration: underline; }
+    .status { font-size: .8rem; color: #A1A1AA; min-height: 1.2rem; margin-top: .75rem; }
+    .ok { color: #22C55E; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Donner votre avis</h1>
+    <p class="sub">Vos commentaires nous aident à améliorer Transporter-Pro. Ce formulaire ne collecte aucun cookie ni donnée de mesure.</p>
+    <form id="feedback-form">
+      <label for="name">Nom (optionnel)</label>
+      <input id="name" name="name" type="text" autocomplete="off" />
+      <label for="email">E-mail (optionnel)</label>
+      <input id="email" name="email" type="email" autocomplete="off" />
+      <label for="message">Votre commentaire *</label>
+      <textarea id="message" name="message" required></textarea>
+      <div class="row">
+        <button type="submit">Envoyer</button>
+        <a class="back" href="/">Retour à l'accueil</a>
+      </div>
+    </form>
+    <div class="status" id="status"></div>
+  </main>
+  <script>
+    document.getElementById('feedback-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var status = document.getElementById('status');
+      status.textContent = 'Envoi en cours…';
+      var data = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value,
+        page: window.location.href
+      };
+      fetch(window.location.origin + '/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          status.textContent = 'Merci, votre retour a bien été transmis.';
+          status.className = 'status ok';
+          document.getElementById('feedback-form').reset();
+        })
+        .catch(function () {
+          status.textContent = 'Envoi impossible pour le moment. Recontactez-nous via contact@transporter-pro.com.';
+        });
+    });
+  </script>
+</body>
+</html>
