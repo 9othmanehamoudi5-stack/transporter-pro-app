@@ -10,20 +10,14 @@ root.render(
   </React.StrictMode>,
 );
 
-// Désactivation totale du Service Worker & vidage des anciens caches pour garantir que la page vitrine et les mises à jour s'affichent instantanément
-if (typeof window !== 'undefined') {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then((registrations) => {
-      for (const registration of registrations) {
-        registration.unregister();
-      }
-    }).catch(() => {});
-  }
-  if ('caches' in window) {
-    caches.keys().then((names) => {
-      for (const name of names) {
-        caches.delete(name);
-      }
-    }).catch(() => {});
-  }
+// Enregistrement du Service Worker (réseau d'abord pour les pages, cache versionné pour les assets)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/service-worker.js')
+      .catch((error) => {
+        // Hôte local (file://, non HTTPS) ou panne : silencieux, l'application continue sans SW
+        console.warn('Service worker registration skipped:', error?.message || error);
+      });
+  });
 }
