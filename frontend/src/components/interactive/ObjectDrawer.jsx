@@ -36,16 +36,16 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
     (selectedObject.mission?.tracking_id && selectedObject.mission.tracking_id.startsWith('TP-DEMO-'));
 
   const mission = selectedObject.mission || selectedObject;
-  const driverName = selectedObject.driver_name || mission.driver_name || 'Chauffeur non assigné';
+  const driverName = selectedObject.driver_name || mission.driver_name || t('od.unassigned', 'Chauffeur non assigné');
   const trackingId = mission.tracking_id || selectedObject.id || 'N/A';
   const status = mission.status || selectedObject.status || 'pending';
 
   const statusConfig = {
-    pending: { label: 'En attente au quai', color: 'bg-amber-500/10 text-amber-400 border-amber-500/30' },
-    assigned: { label: 'Assigné - Préparation', color: 'bg-blue-500/10 text-blue-400 border-blue-500/30' },
-    in_transit: { label: 'En transit routier', color: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30 animate-pulse' },
-    delivered: { label: 'Mission livrée', color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' },
-    failed: { label: 'Incident signalé', color: 'bg-rose-500/10 text-rose-400 border-rose-500/30' },
+    pending: { label: t('od.stPending', 'En attente au quai'), color: 'bg-amber-500/10 text-amber-400 border-amber-500/30' },
+    assigned: { label: t('od.stAssigned', 'Assigné - Préparation'), color: 'bg-blue-500/10 text-blue-400 border-blue-500/30' },
+    in_transit: { label: t('od.stTransit', 'En transit routier'), color: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30 animate-pulse' },
+    delivered: { label: t('od.stDelivered', 'Mission livrée'), color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' },
+    failed: { label: t('od.stFailed', 'Incident signalé'), color: 'bg-rose-500/10 text-rose-400 border-rose-500/30' },
   };
 
   const statusInfo = statusConfig[status] || statusConfig.pending;
@@ -85,7 +85,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
                 </span>
               )}
             </div>
-            <p className="text-xs text-zinc-400 mt-0.5">Unité Flotte & Mission e-CMR</p>
+            <p className="text-xs text-zinc-400 mt-0.5">{t('od.subtitle', 'Unité Flotte & Mission e-CMR')}</p>
           </div>
         </div>
         <button
@@ -102,7 +102,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
       <div className="flex-1 overflow-y-auto p-5 space-y-5">
         {/* Statut Badge */}
         <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#141418] border border-[#27272A]">
-          <span className="text-xs text-zinc-400">Statut opérationnel :</span>
+          <span className="text-xs text-zinc-400">{t('od.statusLabel', 'Statut opérationnel :')}</span>
           <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${statusInfo.color}`}>
             <span className="w-1.5 h-1.5 rounded-full bg-current" />
             {statusInfo.label}
@@ -112,7 +112,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
         {/* Chauffeur Assigné */}
         <div className="p-4 rounded-xl bg-[#141418] border border-[#27272A] space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs uppercase tracking-wider text-zinc-500 font-medium">Chauffeur & Véhicule</span>
+            <span className="text-xs uppercase tracking-wider text-zinc-500 font-medium">{t('od.driverVehicle', 'Chauffeur & Véhicule')}</span>
             <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-mono">
               <ShieldCheck className="w-3.5 h-3.5" />
               Contrôle départ validé
@@ -129,7 +129,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
               </p>
             </div>
             <div className="text-right">
-              <span className="text-[10px] text-zinc-500 block">Éco-Score</span>
+              <span className="text-[10px] text-zinc-500 block">{t('od.ecoScore', 'Éco-Score')}</span>
               <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                 94 / 100
               </span>
@@ -139,13 +139,13 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
 
         {/* Itinéraire Transport */}
         <div className="p-4 rounded-xl bg-[#141418] border border-[#27272A] space-y-3">
-          <span className="text-xs uppercase tracking-wider text-zinc-500 font-medium block">Parcours d'expédition</span>
+          <span className="text-xs uppercase tracking-wider text-zinc-500 font-medium block">{t('od.routeTitle', "Parcours d'expédition")}</span>
           <div className="relative pl-6 space-y-4">
             <div className="absolute left-2.5 top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#0066FF] to-emerald-500" />
             <div>
               <div className="flex items-center gap-1.5 text-xs text-zinc-400 mb-0.5">
                 <MapPin className="w-3.5 h-3.5 text-[#0066FF] -ml-5 bg-[#141418] rounded-full" />
-                <span>Expéditeur / Dépôt :</span>
+                <span>{t('od.senderLabel', 'Expéditeur / Dépôt :')}</span>
               </div>
               <p className="text-xs font-medium text-white">
                 {mission.pickup_address || mission.origin || 'Plateforme Logistique Centrale Transporter-Pro'}
@@ -154,7 +154,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
             <div>
               <div className="flex items-center gap-1.5 text-xs text-zinc-400 mb-0.5">
                 <MapPin className="w-3.5 h-3.5 text-emerald-400 -ml-5 bg-[#141418] rounded-full" />
-                <span>Destinataire final :</span>
+                <span>{t('od.recipientLabel', 'Destinataire final :')}</span>
               </div>
               <p className="text-xs font-medium text-white">
                 {mission.delivery_address || mission.destination || 'Entrepôt Client Régional'}
@@ -165,25 +165,25 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
 
         {/* Marchandises & Détails */}
         <div className="p-4 rounded-xl bg-[#141418] border border-[#27272A] space-y-2.5">
-          <span className="text-xs uppercase tracking-wider text-zinc-500 font-medium block">Détails Marchandises</span>
+          <span className="text-xs uppercase tracking-wider text-zinc-500 font-medium block">{t('od.cargoTitle', 'Détails Marchandises')}</span>
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="p-2.5 rounded-lg bg-[#0E0E11] border border-[#27272A]/70">
-              <span className="text-zinc-500 block text-[11px]">Type de colis</span>
+              <span className="text-zinc-500 block text-[11px]">{t('od.packageType', 'Type de colis')}</span>
               <span className="text-zinc-200 font-medium">{mission.package_type || 'Palettes Euro 80x120'}</span>
             </div>
             <div className="p-2.5 rounded-lg bg-[#0E0E11] border border-[#27272A]/70">
-              <span className="text-zinc-500 block text-[11px]">Poids total</span>
+              <span className="text-zinc-500 block text-[11px]">{t('od.totalWeight', 'Poids total')}</span>
               <span className="text-zinc-200 font-mono font-medium">{mission.weight ? `${mission.weight} kg` : '1 450 kg'}</span>
             </div>
             <div className="p-2.5 rounded-lg bg-[#0E0E11] border border-[#27272A]/70">
-              <span className="text-zinc-500 block text-[11px]">Facturation Factur-X</span>
+              <span className="text-zinc-500 block text-[11px]">{t('od.facturX', 'Facturation Factur-X')}</span>
               <span className="text-emerald-400 font-mono font-semibold">
                 {mission.price ? `${mission.price} € HT` : '380,00 € HT'}
               </span>
             </div>
             <div className="p-2.5 rounded-lg bg-[#0E0E11] border border-[#27272A]/70">
-              <span className="text-zinc-500 block text-[11px]">Conformité légale</span>
-              <span className="text-blue-400 font-medium">e-CMR Art. 6</span>
+              <span className="text-zinc-500 block text-[11px]">{t('od.legal', 'Conformité légale')}</span>
+              <span className="text-blue-400 font-medium">{t('od.ecmrArt6', 'e-CMR Art. 6')}</span>
             </div>
           </div>
         </div>
@@ -197,7 +197,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
           className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#0066FF] to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold text-xs transition-all shadow-lg shadow-blue-500/20 active:scale-[0.99]"
         >
           <FileText className="w-4 h-4" />
-          <span>Télécharger la Lettre de Voiture e-CMR (PDF)</span>
+          <span>{t('od.downloadBtn', 'Télécharger la Lettre de Voiture e-CMR (PDF)')}</span>
         </button>
         <button
           type="button"

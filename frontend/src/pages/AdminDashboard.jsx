@@ -175,8 +175,8 @@ export const AdminDashboard = () => {
     setSeedingDemo(true);
     try {
       const res = await demoApi.seed();
-      toast.success(res.data.message || 'Données démo TRM injectées avec succès !', {
-        description: 'Chauffeurs, livraisons, factures Factur-X et contrôles véhicules prêts pour vos démos.'
+      toast.success(res.data.message || t('admin.toastSeeded', "Données démo TRM injectées avec succès !"), {
+        description: t('admin.toastSeededDesc', "Chauffeurs, livraisons, factures Factur-X et contrôles véhicules prêts pour vos démos.")
       });
       await fetchData();
     } catch (err) {
@@ -188,8 +188,8 @@ export const AdminDashboard = () => {
       setInvoices(FALLBACK_INVOICES);
       setNotifications(FALLBACK_NOTIFICATIONS);
       setEcoSummary(FALLBACK_ECO_SUMMARY);
-      toast.success('Données démo TRM injectées avec succès !', {
-        description: '6 chauffeurs, 6 livraisons, factures Factur-X et contrôles véhicules prêts pour vos démos.'
+      toast.success(t('admin.toastSeeded', 'Données démo TRM injectées avec succès !'), {
+        description: t('admin.toastSeededDesc2', '6 chauffeurs, 6 livraisons, factures Factur-X et contrôles véhicules prêts pour vos démos.')
       });
     } finally {
       setSeedingDemo(false);
@@ -506,7 +506,7 @@ export const AdminDashboard = () => {
     { id: 'drivers', label: t('sidebar.drivers', 'Chauffeurs'), icon: Users },
     { id: 'litiges', label: t('sidebar.litiges', 'Litiges'), icon: AlertTriangle },
     { id: 'eco', label: t('sidebar.eco', 'Éco-scores'), icon: Leaf },
-    { id: 'inspections', label: 'Contrôles départ', icon: ClipboardCheck },
+    { id: 'inspections', label: t('admin.inspections', "Contrôles départ"), icon: ClipboardCheck },
     ...(user?.role === 'admin' ? [{ id: 'subscription', label: t('sidebar.subscription', 'Abonnement'), icon: CreditCard }] : []),
     { id: 'settings', label: t('sidebar.settings', 'Paramètres'), icon: SettingsIcon },
   ];
@@ -725,7 +725,7 @@ export const AdminDashboard = () => {
             <Suspense fallback={
               <div className="flex flex-col items-center justify-center min-h-[520px] gap-3 text-zinc-400">
                 <div className="w-10 h-10 border-2 border-[#0066FF] border-t-transparent rounded-full animate-spin" />
-                <p className="text-sm font-medium">Chargement du hub 3D interactif...</p>
+                <p className="text-sm font-medium">t('admin.loading3d', "Chargement du hub 3D interactif...")</p>
               </div>
             }>
               <InteractiveHub
@@ -755,17 +755,17 @@ export const AdminDashboard = () => {
                   <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#0066FF]/10 text-[#0066FF] border border-[#0066FF]/30 tracking-wider uppercase">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#0066FF] animate-pulse"></span>
-                      Pilotage Opérationnel Flotte
+                      {t('admin.pilotage', "Pilotage Opérationnel Flotte")}
                     </span>
                     <span className="text-xs text-zinc-500 font-mono">
                       {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
                     </span>
                   </div>
                   <h2 className="text-xl lg:text-2xl font-extrabold text-white tracking-tight">
-                    Tableau de Bord & Supervision
+                    {t('admin.boardTitle', "Tableau de Bord & Supervision")}
                   </h2>
                   <p className="text-xs text-zinc-400 mt-0.5">
-                    Surveillance en direct des expéditions, chauffeurs actifs et trésorerie Factur-X
+                    {t('admin.boardSub', "Surveillance en direct des expéditions, chauffeurs actifs et trésorerie Factur-X")}
                   </p>
                 </div>
                 <div className="flex items-center gap-2.5 flex-wrap">
@@ -775,10 +775,10 @@ export const AdminDashboard = () => {
                     variant="outline"
                     className="border-[#27272A] hover:border-emerald-500/50 hover:bg-emerald-500/10 text-emerald-400 font-medium text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-all"
                     data-testid="seed-demo-btn"
-                    title="Générer 3 chauffeurs, 6 tournées, factures Factur-X et contrôles véhicules réalistes"
+                    title={t('admin.seedTitle', "Générer 3 chauffeurs, 6 tournées, factures Factur-X et contrôles véhicules réalistes")}
                   >
                     <Sparkles className={`w-3.5 h-3.5 ${seedingDemo ? 'animate-spin' : ''}`} />
-                    {seedingDemo ? "Génération TRM..." : "🌱 Charger Démo TRM"}
+                    {seedingDemo ? t('admin.seedGenerating', "Génération TRM...") : "🌱 " + t('admin.seedLoad', "Charger Démo TRM")}
                   </Button>
                   <Button
                     onClick={() => setShowRevenueModal(true)}
@@ -786,7 +786,7 @@ export const AdminDashboard = () => {
                     data-testid="open-crm-revenue-overview"
                   >
                     <TrendingUp className="w-3.5 h-3.5" />
-                    Tableau Financier CRM ↗
+                    {t('admin.crmTab', 'Tableau Financier CRM')} ↗
                   </Button>
                 </div>
               </div>
@@ -798,8 +798,8 @@ export const AdminDashboard = () => {
                   value={stats?.total_deliveries || 0}
                   icon={Package}
                   color="blue"
-                  badge="Activité"
-                  subtext="Missions enregistrées"
+                  badge={t('admin.badgeActivity', "Activité")}
+                  subtext={t('admin.subMissions', "Missions enregistrées")}
                   trend={`${stats?.pending_deliveries || 0} en attente`}
                 />
                 <StatCard
@@ -807,17 +807,17 @@ export const AdminDashboard = () => {
                   value={stats?.in_transit || 0}
                   icon={Truck}
                   color="blue"
-                  badge="En route"
-                  subtext="Chauffeurs géolocalisés"
-                  trend="GPS Actif"
+                  badge={t('admin.badgeOnRoute', "En route")}
+                  subtext={t('admin.subGps', "Chauffeurs géolocalisés")}
+                  trend={t('admin.trendGps', "GPS Actif")}
                 />
                 <StatCard
                   title={t('kpi.deliveredToday', "Livrées aujourd'hui")}
                   value={stats?.delivered_today || 0}
                   icon={CheckCircle}
                   color="green"
-                  badge="Validées"
-                  subtext="e-CMR & signatures acquises"
+                  badge={t('admin.badgeValidated', "Validées")}
+                  subtext={t('admin.subEcmr', "e-CMR & signatures acquises")}
                   trend="100% conforme"
                 />
                 <StatCard
@@ -825,8 +825,8 @@ export const AdminDashboard = () => {
                   value={stats?.active_litiges || 0}
                   icon={AlertTriangle}
                   color={stats?.active_litiges > 0 ? "red" : "green"}
-                  badge={stats?.active_litiges > 0 ? "Alerte IA" : "Sain"}
-                  subtext="Bouclier IA Anti-litige"
+                  badge={stats?.active_litiges > 0 ? t('admin.badgeAiAlert', "Alerte IA") : t('admin.badgeHealthy', "Sain")}
+                  subtext={t('admin.subAntiLitige', "Bouclier IA Anti-litige")}
                   pulse={stats?.active_litiges > 0}
                 />
               </div>
@@ -837,12 +837,12 @@ export const AdminDashboard = () => {
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/30 tracking-wider uppercase">
-                        ✦ CRM Business & Trésorerie
+                        ✦ {t('admin.crmBadge', 'CRM Business & Trésorerie')}
                       </span>
                     </div>
                     <h3 className="text-lg font-bold flex items-center gap-2 text-white">
                       <DollarSign className="w-5 h-5 text-[#0066FF]" />
-                      Trésorerie Opérationnelle & Factur-X
+                      {t('admin.crmTitle', 'Trésorerie Opérationnelle & Factur-X')}
                     </h3>
                     <p className="text-xs text-zinc-400 mt-0.5">
                       Suivi instantané des encaissements, factures conformes et conformité flotte
@@ -853,7 +853,7 @@ export const AdminDashboard = () => {
                     variant="outline"
                     className="border-[#27272A] hover:border-[#0066FF]/60 hover:bg-[#1A1A1E] text-xs text-zinc-300 hover:text-white rounded-xl self-start sm:self-auto"
                   >
-                    Ouvrir l'Analyse Complète ↗
+                    {t('admin.crmOpen', "Ouvrir l'Analyse Complète")} ↗
                   </Button>
                 </div>
 
@@ -862,7 +862,7 @@ export const AdminDashboard = () => {
                   <div className="p-4 bg-[#1A1A1E] border border-[#27272A] hover:border-amber-500/30 rounded-xl transition-all">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full border bg-amber-500/10 text-amber-400 border-amber-500/30">
-                        Pont Trésorerie
+                        {t('admin.tilePont', 'Pont Trésorerie')}
                       </span>
                       <Clock className="w-4 h-4 text-amber-400" />
                     </div>
@@ -871,7 +871,7 @@ export const AdminDashboard = () => {
                       {(cashFlow?.money_blocked_in_trucks || 0).toLocaleString('fr-FR')} €
                     </p>
                     <p className="text-xs text-zinc-500 mt-1.5 flex items-center gap-1">
-                      <span>{cashFlow?.blocked_deliveries_count || 0} livraison(s) en transit</span>
+                      <span>{cashFlow?.blocked_deliveries_count || 0} {t('admin.deliveriesTransit', 'livraison(s) en transit')}</span>
                     </p>
                   </div>
 
@@ -888,7 +888,7 @@ export const AdminDashboard = () => {
                       {cashFlow?.pending_invoices_count || 0}
                     </p>
                     <p className="text-xs text-zinc-500 mt-1.5">
-                      Prêtes pour règlement client
+                      {t('admin.readyPayment', 'Prêtes pour règlement client')}
                     </p>
                   </div>
 
@@ -897,13 +897,13 @@ export const AdminDashboard = () => {
                     onClick={() => setShowRevenueModal(true)}
                     className="p-4 bg-[#1A1A1E] border border-[#27272A] hover:border-emerald-500/40 rounded-xl transition-all cursor-pointer group" 
                     data-testid="kpi-month-revenue"
-                    title="Cliquer pour afficher l'analyse financière complète"
+                    title={t('admin.tipFinancial', "Cliquer pour afficher l'analyse financière complète")}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full border bg-emerald-500/10 text-emerald-400 border-emerald-500/30 flex items-center gap-1">
-                        Encaissé <TrendingUp className="w-2.5 h-2.5" />
+                        {t('admin.tileCa', "Encaissé")} <TrendingUp className="w-2.5 h-2.5" />
                       </span>
-                      <span className="text-[10px] text-zinc-500 group-hover:text-emerald-400 transition-colors">↗ Détail</span>
+                      <span className="text-[10px] text-zinc-500 group-hover:text-emerald-400 transition-colors">↗ {t('admin.tileDetail', 'Détail')}</span>
                     </div>
                     <p className="text-xs text-zinc-400 mb-1">{t('cashflow.monthRevenue', 'CA ce mois')}</p>
                     <p className="text-2xl font-bold font-mono text-emerald-400 tracking-tight">
@@ -923,7 +923,7 @@ export const AdminDashboard = () => {
                   <div 
                     onClick={() => setActiveTab('inspections')}
                     className="p-4 bg-[#1A1A1E] border border-[#27272A] hover:border-cyan-500/40 rounded-xl transition-all cursor-pointer group"
-                    title="Cliquer pour voir les contrôles de départ des véhicules"
+                    title={t('admin.tipInspections', "Cliquer pour voir les contrôles de départ des véhicules")}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className={`text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full border ${
@@ -931,17 +931,17 @@ export const AdminDashboard = () => {
                           ? 'bg-rose-500/10 text-rose-400 border-rose-500/30'
                           : 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'
                       }`}>
-                        {inspectionSummary?.with_anomaly > 0 ? '⚠️ Anomalie' : 'Contrôle Départ'}
+                        {inspectionSummary?.with_anomaly > 0 ? '⚠️ ' + t('admin.anomaly', "Anomalie") : t('admin.controlDeparture', "Contrôle Départ")}
                       </span>
                       <ClipboardCheck className="w-4 h-4 text-cyan-400" />
                     </div>
-                    <p className="text-xs text-zinc-400 mb-1">Flotte vérifiée ce jour</p>
+                    <p className="text-xs text-zinc-400 mb-1">{t('admin.fleetChecked', 'Flotte vérifiée ce jour')}</p>
                     <p className="text-2xl font-bold font-mono text-white tracking-tight">
                       {inspectionSummary ? `${inspectionSummary.ok || 0}/${inspectionSummary.total || 0}` : `${stats?.active_drivers || 0}`}
                     </p>
                     <p className="text-xs text-zinc-500 mt-1.5 group-hover:text-cyan-400 transition-colors flex items-center justify-between">
                       <span>{inspectionSummary?.with_anomaly ? `${inspectionSummary.with_anomaly} anomalie(s)` : '100% conforme'}</span>
-                      <span>Gérer →</span>
+                      {t('admin.manage', "Gérer")} →
                     </p>
                   </div>
                 </div>
@@ -997,14 +997,14 @@ export const AdminDashboard = () => {
                     <h3 className="font-bold text-base text-white">{t('tabs.recentDeliveries', 'Dernières livraisons')}</h3>
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                      Direct Flux
+                      {t('admin.directFlux', 'Direct Flux')}
                     </span>
                   </div>
                   <button 
                     onClick={() => setActiveTab('deliveries')} 
                     className="text-xs font-semibold text-[#0066FF] hover:text-blue-400 transition-colors flex items-center gap-1 self-start sm:self-auto"
                   >
-                    Toutes les livraisons ({deliveries.length}) →
+                    {t('admin.allDeliveries', 'Toutes les livraisons')} ({deliveries.length}) →
                   </button>
                 </div>
 
@@ -1023,7 +1023,7 @@ export const AdminDashboard = () => {
                       {deliveries.length === 0 ? (
                         <tr>
                           <td colSpan="5" className="px-5 py-8 text-center text-zinc-500 text-sm">
-                            Aucune livraison récente.
+                            {t('admin.noRecent', 'Aucune livraison récente.')}
                           </td>
                         </tr>
                       ) : (
@@ -1056,7 +1056,7 @@ export const AdminDashboard = () => {
                                   <span className="text-xs text-zinc-300 font-medium">{driverName}</span>
                                 </div>
                               ) : (
-                                <span className="text-xs text-zinc-500 italic">Non assigné</span>
+                                <span className="text-xs text-zinc-500 italic">t('admin.unassigned', "Non assigné")</span>
                               )}
                             </td>
                             <td className="px-5 py-3.5 text-right">
@@ -1226,14 +1226,14 @@ export const AdminDashboard = () => {
                     <DollarSign className="w-6 h-6 text-[#0066FF]" />
                     {t('cashflow.title', 'Cash-Flow & Facturation Factur-X')}
                   </h2>
-                  <p className="text-sm text-zinc-400 mt-1">Suivi de la trésorerie, argent bloqué et factures conformes</p>
+                  <p className="text-sm text-zinc-400 mt-1">{t('admin.cashflowSub', 'Suivi de la trésorerie, argent bloqué et factures conformes')}</p>
                 </div>
                 <Button
                   onClick={() => setShowRevenueModal(true)}
                   className="bg-gradient-to-r from-[#0066FF] to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium flex items-center gap-2 shadow-lg shadow-blue-500/20"
                 >
                   <TrendingUp className="w-4 h-4" />
-                  Ouvrir l'Analyse CRM Complète ↗
+                  {t('admin.crmOpenFull', "Ouvrir l'Analyse CRM Complète")} ↗
                 </Button>
               </div>
 

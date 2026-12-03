@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { LayoutDashboard, Box, Sparkles, Info, ShieldCheck, Lock } from 'lucide-react';
 import { settingsApi } from '../../services/api';
 import { toast } from 'sonner';
+import { useI18n } from '../../i18n/index';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../ui/dialog';
 
 /**
@@ -22,6 +23,7 @@ export const ViewSwitcher = ({
   userPlan = 'croissance',
   isDemo = true
 }) => {
+  const { t } = useI18n();
   const [syncing, setSyncing] = useState(false);
   const [showTierInfo, setShowTierInfo] = useState(false);
 
@@ -82,7 +84,7 @@ export const ViewSwitcher = ({
           }`}
         >
           <LayoutDashboard className="w-3.5 h-3.5" />
-          <span>Classique</span>
+          <span>{t('vs.classic', 'Classique')}</span>
         </button>
 
         {/* Option Vue Interactive 3D */}
@@ -101,9 +103,9 @@ export const ViewSwitcher = ({
           }`}
         >
           <Box className={`w-3.5 h-3.5 ${currentView === 'interactive' ? 'animate-pulse' : ''}`} />
-          <span>Vue 3D</span>
+          <span>{t('vs.view3d', 'Vue 3D')}</span>
           <span className="hidden sm:inline-flex items-center text-[9px] px-1.5 py-0.2 rounded bg-white/20 font-bold uppercase tracking-wider">
-            Live
+            {t('vs.live', 'En direct')}
           </span>
         </button>
 
@@ -135,7 +137,7 @@ export const ViewSwitcher = ({
             {/* Tier 1: 1 à 5 camions */}
             <div className="p-3 rounded-xl bg-[#1A1A1E] border border-[#27272A]">
               <div className="flex items-center justify-between mb-1">
-                <span className="font-semibold text-zinc-200">1 à 5 Chauffeurs (Solo)</span>
+                <span className="font-semibold text-zinc-200">{t('vs.planSolo', '1 à 5 Chauffeurs (Solo)')}</span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700">
                   Utilité Faible • Tableau Recommandé
                 </span>
@@ -148,7 +150,7 @@ export const ViewSwitcher = ({
             {/* Tier 2: 6 à 15 camions */}
             <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30">
               <div className="flex items-center justify-between mb-1">
-                <span className="font-semibold text-blue-300">6 à 15 Chauffeurs (Croissance)</span>
+                <span className="font-semibold text-blue-300">{t('vs.planCroissance', '6 à 15 Chauffeurs (Croissance)')}</span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/40 font-semibold">
                   Utilité Forte • Dispatcheur
                 </span>
@@ -161,7 +163,7 @@ export const ViewSwitcher = ({
             {/* Tier 3: 16+ camions */}
             <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
               <div className="flex items-center justify-between mb-1">
-                <span className="font-semibold text-emerald-300">16+ Chauffeurs (Flotte Pro)</span>
+                <span className="font-semibold text-emerald-300">{t('vs.planFlotte', '16+ Chauffeurs (Flotte Pro)')}</span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-semibold">
                   Incluse d'office
                 </span>

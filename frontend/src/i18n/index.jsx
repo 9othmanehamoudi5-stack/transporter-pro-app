@@ -4,42 +4,41 @@ import en from './en.json';
 import es from './es.json';
 
 const translations = { fr, en, es };
+const SUPPORTED = ['fr', 'en', 'es'];
+const STORAGE_KEY = 'tp-locale-v2';
 
+// La langue par défaut est le français. La détection automatique de la langue
+// du navigateur a été supprimée : un testeur français avec un navigateur en
+// anglais voit désormais l'interface en français. Le choix explicite via le
+// sélecteur est mémorisé sous tp-locale-v2 (les anciennes valeurs auto-
+// détectées sous tp-locale sont ignorées).
 const I18nContext = createContext();
 
 export const useI18n = () => useContext(I18nContext);
 
 export const I18nProvider = ({ children }) => {
   const [locale, setLocale] = useState(() => {
-    // 1) Explicit choice (last selected by user) wins
-    const stored = localStorage.getItem('tp-locale');
-    if (stored && ['fr', 'en', 'es'].includes(stored)) return stored;
-    // 2) Auto-detect from browser navigator language (e.g., "es-ES" → "es")
-    if (typeof navigator !== 'undefined' && navigator.language) {
-      const detected = navigator.language.slice(0, 2).toLowerCase();
-      if (['fr', 'en', 'es'].includes(detected)) {
-        // Persist so subsequent visits don't re-detect (avoids surprise if user's nav lang changes)
-        localStorage.setItem('tp-locale', detected);
-        return detected;
-      }
-    }
-    // 3) Sensible default: English (international SaaS audience)
-    return 'en';
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored && SUPPORTED.includes(stored)) return stored;
+    return 'fr';
   });
 
-  // Sync from user preference once it's loaded (auth-aware)
+  // Renseigne <html lang> au démarrage (avant le premier rendu complet).
+  useEffect(() => {
+    document.documentElement.setAttribute('lang', locale);
+  }, [locale]);
+
+  // Synchronisation depuis le sélecteur de langue (event tp-locale-change).
   useEffect(() => {
     const handler = (e) => {
       const newLoc = e.detail?.locale;
-      if (newLoc && ['fr', 'en', 'es'].includes(newLoc) && newLoc !== locale) {
+      if (newLoc && SUPPORTED.includes(newLoc)) {
         setLocale(newLoc);
-        localStorage.setItem('tp-locale', newLoc);
-        document.documentElement.setAttribute('lang', newLoc);
       }
     };
     window.addEventListener('tp-locale-change', handler);
     return () => window.removeEventListener('tp-locale-change', handler);
-  }, [locale]);
+  }, []);
 
   const t = (key, fallback) => {
     const keys = key.split('.');
@@ -51,9 +50,9 @@ export const I18nProvider = ({ children }) => {
   };
 
   const changeLocale = (newLocale) => {
-    if (!['fr', 'en', 'es'].includes(newLocale)) return;
+    if (!SUPPORTED.includes(newLocale)) return;
     setLocale(newLocale);
-    localStorage.setItem('tp-locale', newLocale);
+    localStorage.setItem(STORAGE_KEY, newLocale);
     document.documentElement.setAttribute('lang', newLocale);
   };
 
@@ -65,7 +64,7 @@ export const I18nProvider = ({ children }) => {
         t,
         changeLocale,
         setLang: changeLocale,
-        locales: ['fr', 'en', 'es'],
+        locales: SUPPORTED,
       }}
     >
       {children}

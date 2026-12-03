@@ -10,6 +10,7 @@ import {
 import { Button } from '../ui/button';
 import { deliveriesApi } from '../../services/api';
 import { toast } from 'sonner';
+import { useI18n } from '../../i18n/index';
 
 /**
  * InteractiveHub 3.0 — The Architectural Logistics Twin
@@ -34,6 +35,18 @@ export const InteractiveHub = ({
   isFullscreen = false,
   onToggleFullscreen,
 }) => {
+  const { t, locale } = useI18n();
+
+  // Date du jour dynamique (T7) : jour + date formatés selon la langue active,
+  // majuscule initiale en français. Remplace la date figée « Samedi 29 oct. ».
+  const todayLabel = useMemo(() => {
+    const now = new Date();
+    const loc = locale === 'fr' ? 'fr-FR' : locale === 'es' ? 'es-ES' : 'en-US';
+    const joined = now.toLocaleDateString(loc, { weekday: 'long' }) + ' ' +
+      now.toLocaleDateString(loc, { day: 'numeric', month: 'short' });
+    return locale === 'fr' ? joined.charAt(0).toUpperCase() + joined.slice(1) : joined;
+  }, [locale]);
+
   const [selectedTruck, setSelectedTruck] = useState(null);
   const [leftPanelCollapsed, setLeftPanelCollapsed] = useState(false);
   const [filter, setFilter] = useState('all');
@@ -103,16 +116,16 @@ export const InteractiveHub = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-sm text-zinc-900 tracking-tight">Transporter-Pro Hub</span>
-              <span className="text-xs text-zinc-400">• Siège & Plateforme Centrale</span>
+              <span className="font-bold text-sm text-zinc-900 tracking-tight">{t('i3d.hubTitle', 'Transporter-Pro Hub')}</span>
+              <span className="text-xs text-zinc-400">• {t('i3d.hubSub', 'Siège & Plateforme Centrale')}</span>
               {hasDemoData && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 border border-amber-500/30">
                   <Sparkles className="w-2.5 h-2.5" />
-                  Mode Démo
+                  {t('i3d.modeDemo', 'Mode Démo')}
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-zinc-500">Supervision spatiale 3D interactive de la flotte routière</p>
+            <p className="text-[11px] text-zinc-500">{t('i3d.subtitle', 'Supervision spatiale 3D interactive de la flotte routière')}</p>
           </div>
         </div>
 
@@ -123,25 +136,25 @@ export const InteractiveHub = ({
               onClick={() => setFilter('all')}
               className={`px-3 py-1 rounded-lg transition-colors ${filter === 'all' ? 'bg-white shadow text-zinc-900 font-semibold' : 'text-zinc-600 hover:text-zinc-900'}`}
             >
-              Tous
+              {t('i3d.filterAll', 'Tous')}
             </button>
             <button
               onClick={() => setFilter('in_transit')}
               className={`px-3 py-1 rounded-lg transition-colors ${filter === 'in_transit' ? 'bg-white shadow text-blue-600 font-semibold' : 'text-zinc-600 hover:text-blue-600'}`}
             >
-              En transit
+              {t('i3d.filterTransit', 'En transit')}
             </button>
             <button
               onClick={() => setFilter('dock')}
               className={`px-3 py-1 rounded-lg transition-colors ${filter === 'dock' ? 'bg-white shadow text-amber-600 font-semibold' : 'text-zinc-600 hover:text-amber-600'}`}
             >
-              Aux quais
+              {t('i3d.filterDocks', 'Aux quais')}
             </button>
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 text-xs font-semibold">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Supervision Active</span>
+            <span>{t('i3d.activeSupervision', 'Supervision Active')}</span>
           </div>
 
           {onToggleFullscreen && (
@@ -151,7 +164,7 @@ export const InteractiveHub = ({
               title={isFullscreen ? "Restaurer le menu latéral" : "Agrandir en plein écran (rétracter le menu)"}
             >
               {isFullscreen ? <Minimize2 className="w-4 h-4 text-[#0066FF]" /> : <Maximize2 className="w-4 h-4 text-[#0066FF]" />}
-              <span className="hidden sm:inline">{isFullscreen ? "Réduire" : "Grand Écran"}</span>
+              <span className="hidden sm:inline">{isFullscreen ? t('i3d.reduce', 'Réduire') : t('i3d.fullscreen', 'Grand Écran')}</span>
             </button>
           )}
 
@@ -173,7 +186,7 @@ export const InteractiveHub = ({
               className="bg-white hover:bg-emerald-50 text-emerald-700 border-emerald-500/30 text-xs px-3 py-1.5 rounded-xl font-medium shadow-sm"
             >
               <Sparkles className={`w-3.5 h-3.5 mr-1 ${seedingDemo ? 'animate-spin' : ''}`} />
-              {seedingDemo ? "Génération..." : "Charger Démo TRM"}
+              {seedingDemo ? t('i3d.generating', 'Génération...') : t('i3d.loadDemo', 'Charger Démo TRM')}
             </Button>
           )}
         </div>
@@ -201,7 +214,7 @@ export const InteractiveHub = ({
             title="Ouvrir le volet flotte"
           >
             <div className="w-6 h-6 rounded-lg bg-[#0066FF] flex items-center justify-center text-white text-[11px] font-black">TP</div>
-            <span>Flotte ({activeDriversList.length})</span>
+            <span>{t('i3d.fleet', 'Flotte')} ({activeDriversList.length})</span>
             <ChevronRight className="w-4 h-4 text-zinc-400" />
           </button>
         ) : (
@@ -213,9 +226,9 @@ export const InteractiveHub = ({
                   TP
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-blue-600 block">Siège • Dépôt A1</span>
-                  <h3 className="font-bold text-sm text-zinc-900 truncate">Transporter-Pro SA</h3>
-                  <p className="text-[11px] text-zinc-500 truncate">Av. des Transports 12, Hub Nord</p>
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-blue-600 block">{t('i3d.headquarter', 'Siège • Dépôt A1')}</span>
+                  <h3 className="font-bold text-sm text-zinc-900 truncate">{t('i3d.sa', 'Transporter-Pro SA')}</h3>
+                  <p className="text-[11px] text-zinc-500 truncate">{t('i3d.address', 'Av. des Transports 12, Hub Nord')}</p>
                 </div>
               </div>
               <button
@@ -232,21 +245,21 @@ export const InteractiveHub = ({
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className="text-emerald-700 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                Dépôt Ouvert
+                {t('i3d.depotOpen', 'Dépôt Ouvert')}
               </span>
-              <span className="text-zinc-500 text-[11px]">4 quais actifs • 3 en pause</span>
+              <span className="text-zinc-500 text-[11px]">{t('i3d.docksStatus', '4 quais actifs • 3 en pause')}</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-xs pt-1">
               <div className="p-2 rounded-xl bg-zinc-50 border border-zinc-100">
-                <span className="text-[10px] text-zinc-500 block">Chauffeurs actifs</span>
+                <span className="text-[10px] text-zinc-500 block">{t('i3d.activeDrivers', 'Chauffeurs actifs')}</span>
                 <span className="font-bold text-zinc-900 text-sm">8 <span className="text-[11px] text-zinc-400 font-normal">/ 10</span></span>
                 <div className="w-full bg-zinc-200 h-1 rounded-full mt-1.5 overflow-hidden">
                   <div className="bg-[#0066FF] h-full rounded-full" style={{ width: '80%' }} />
                 </div>
               </div>
               <div className="p-2 rounded-xl bg-zinc-50 border border-zinc-100">
-                <span className="text-[10px] text-zinc-500 block">Quais occupés</span>
+                <span className="text-[10px] text-zinc-500 block">{t('i3d.occupiedDocks', 'Quais occupés')}</span>
                 <span className="font-bold text-zinc-900 text-sm">3 <span className="text-[11px] text-zinc-400 font-normal">/ 4</span></span>
                 <div className="w-full bg-zinc-200 h-1 rounded-full mt-1.5 overflow-hidden">
                   <div className="bg-amber-500 h-full rounded-full" style={{ width: '75%' }} />
@@ -258,7 +271,7 @@ export const InteractiveHub = ({
           {/* Liste des Chauffeurs & Collaborateurs en direct */}
           <div className="pt-3 flex-1 overflow-y-auto space-y-2 pr-1">
             <span className="text-[10px] uppercase tracking-wider font-bold text-zinc-400 block px-1">
-              Chauffeurs de la flotte
+              {t('i3d.fleetDrivers', 'Chauffeurs de la flotte')}
             </span>
 
             {activeDriversList.map((drv) => (
@@ -290,15 +303,15 @@ export const InteractiveHub = ({
           {/* Carte KPIs du Jour */}
           <div className="p-4 rounded-3xl bg-white/90 backdrop-blur-xl border border-white/70 shadow-2xl text-zinc-800 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
-              <span className="font-bold text-xs text-zinc-900">Aujourd'hui sur la flotte</span>
-              <span className="text-[11px] text-zinc-400">Samedi 29 oct.</span>
+              <span className="font-bold text-xs text-zinc-900">{t('i3d.todayOnFleet', "Aujourd'hui sur la flotte")}</span>
+              <span className="text-[11px] text-zinc-400">{todayLabel}</span>
             </div>
 
             <div className="space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-zinc-600">
                   <Users className="w-4 h-4 text-blue-600" />
-                  <span>Chauffeurs mobilisés</span>
+                  <span>{t('i3d.mobilizedDrivers', 'Chauffeurs mobilisés')}</span>
                 </div>
                 <span className="font-bold text-zinc-900">8 / 10</span>
               </div>
@@ -306,7 +319,7 @@ export const InteractiveHub = ({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-zinc-600">
                   <Package className="w-4 h-4 text-amber-600" />
-                  <span>Expéditions livrées</span>
+                  <span>{t('i3d.deliveredShips', 'Expéditions livrées')}</span>
                 </div>
                 <span className="font-bold text-zinc-900">{deliveries?.filter(d => d.status === 'delivered').length || 5}</span>
               </div>
@@ -314,7 +327,7 @@ export const InteractiveHub = ({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-zinc-600">
                   <FileText className="w-4 h-4 text-emerald-600" />
-                  <span>Factur-X en attente</span>
+                  <span>{t('i3d.facturXPending', 'Factur-X en attente')}</span>
                 </div>
                 <span className="font-bold text-emerald-700 font-mono">48 500 €</span>
               </div>
@@ -328,7 +341,7 @@ export const InteractiveHub = ({
           >
             <div className="flex items-center gap-2">
               <Users className="w-4 h-4 text-blue-600" />
-              <span>Voir tableau complet flotte</span>
+              <span>{t('i3d.viewFullTable', 'Voir tableau complet flotte')}</span>
             </div>
             <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-[10px] text-zinc-500 font-mono">Alt+L</kbd>
           </button>
@@ -346,7 +359,7 @@ export const InteractiveHub = ({
                 <span className="text-[11px] text-zinc-500 truncate">• {activeMission.driver_name || 'Alexandre M.'}</span>
               </div>
               <p className="text-[11px] text-zinc-500 truncate">
-                Destination : {activeMission.delivery_address || activeMission.destination || 'Plateforme Logistique Régionale Lyon'}
+                {t('i3d.destination', 'Destination')} : {activeMission.delivery_address || activeMission.destination || 'Plateforme Logistique Régionale Lyon'}
               </p>
             </div>
           </div>
@@ -354,18 +367,18 @@ export const InteractiveHub = ({
           {/* Stepper horizontal de suivi d'étape */}
           <div className="hidden lg:flex items-center gap-2 text-[11px] font-medium text-zinc-500">
             <span className="text-blue-600 font-bold flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Quai 02
+              <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> {t('i3d.quai', 'Quai 02')}
             </span>
             <span className="w-6 h-0.5 bg-blue-500" />
             <span className="text-blue-600 font-bold flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-blue-600" /> Départ validé
+              <ShieldCheck className="w-3.5 h-3.5 text-blue-600" /> {t('i3d.departureValidated', 'Départ validé')}
             </span>
             <span className="w-6 h-0.5 bg-blue-500" />
             <span className="text-zinc-700 font-semibold flex items-center gap-1">
-              <Truck className="w-3.5 h-3.5 text-blue-600" /> Transit A6
+              <Truck className="w-3.5 h-3.5 text-blue-600" /> {t('i3d.transitA6', 'Transit A6')}
             </span>
             <span className="w-6 h-0.5 bg-zinc-200" />
-            <span className="text-zinc-400">Arrivée</span>
+            <span className="text-zinc-400">{t('i3d.arrived', 'Arrivée')}</span>
           </div>
 
           {/* Action e-CMR */}
@@ -375,7 +388,7 @@ export const InteractiveHub = ({
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold shadow-md shadow-blue-500/20 transition-all active:scale-[0.98]"
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>e-CMR PDF</span>
+              <span>{t('i3d.ecmrPdf', 'e-CMR PDF')}</span>
             </button>
           </div>
         </div>

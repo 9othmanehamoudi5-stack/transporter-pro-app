@@ -65,7 +65,8 @@
   "scripts": {
     "start": "craco start",
     "build": "craco build",
-    "test": "craco test"
+    "test": "craco test",
+    "check:i18n": "node scripts/check-i18n.js"
   },
   "browserslist": {
     "production": [
