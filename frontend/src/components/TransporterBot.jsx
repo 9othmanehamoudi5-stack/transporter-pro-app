@@ -16,7 +16,7 @@ const getLocalTRMReply = (text, user) => {
   }
 
   if (q.includes('loi') || q.includes('2026') || q.includes('factur-x') || q.includes('facture') || q.includes('chorus') || q.includes('tresorerie') || q.includes('trésorerie') || q.includes('bfr')) {
-    return "D'ici 2026, la facturation électronique Factur-X devient obligatoire pour tous les transporteurs routiers en France. Transporter-Pro génère automatiquement vos factures hybrides (PDF/A-3 + XML) certifiées Chorus Pro et conformes aux plateformes de dématérialisation partenaires (PDP). Cela permet de débloquer votre trésorerie et d'être réglé en 12 jours en moyenne au lieu de 45 jours.";
+    return "D'ici 2026, la facturation électronique Factur-X devient obligatoire pour tous les transporteurs routiers en France. Transporter-Pro prépare la facture électronique au format Factur-X avec des plateformes de dématérialisation partenaires ; l'intégration est en cours. Cela permet de débloquer votre trésorerie et d'être réglé en 12 jours en moyenne au lieu de 45 jours.";
   }
 
   if (q.includes('éco') || q.includes('eco') || q.includes('score') || q.includes('carburant') || q.includes('gasoil') || q.includes('consommation')) {

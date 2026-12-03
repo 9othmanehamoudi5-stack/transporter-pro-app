@@ -37,7 +37,7 @@ export function generateInvoicePDF(invoice) {
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(180, 180, 180);
-  doc.text('Facture Factur-X | e-CMR', margin + 28, 28);
+  doc.text('Facture | e-CMR', margin + 28, 28);
 
   // Invoice number top-right
   doc.setFontSize(11);
@@ -224,7 +224,7 @@ export function generateInvoicePDF(invoice) {
   doc.setFontSize(7);
   doc.setTextColor(140, 140, 140);
   doc.text('Transporter-Pro SAS | contact@transporter-pro.com | +33 1 23 45 67 89', pageW / 2, footerY, { align: 'center' });
-  doc.text(`Facture générée le ${new Date().toLocaleDateString('fr-FR')} — Format Factur-X conforme`, pageW / 2, footerY + 5, { align: 'center' });
+  doc.text(`Facture générée le ${new Date().toLocaleDateString('fr-FR')}`, pageW / 2, footerY + 5, { align: 'center' });
 
   // ── Download ──
   doc.save(`${invoice.invoice_id || 'facture'}.pdf`);
