@@ -497,6 +497,13 @@
     "lockedFeature": "Fonctionnalité verrouillée",
     "changePlan": "Changer de plan"
   },
+  "cookies": {
+    "title": "Confidentialité & Données (RGPD)",
+    "text": "Seuls les cookies techniques strictement nécessaires au fonctionnement de l'application sont posés. Aucune mesure d'audience (analytics) n'est activée sans votre acceptation. Le refus ne désactive rien : l'application reste pleinement utilisable.",
+    "accept": "Accepter & Continuer",
+    "refuse": "Refuser",
+    "manage": "Gérer mes cookies"
+  },
   "demo": {
     "banner": "Mode démonstration : données fictives"
   }

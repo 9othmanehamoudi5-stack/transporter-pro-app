@@ -497,6 +497,13 @@
     "lockedFeature": "Feature locked",
     "changePlan": "Change plan"
   },
+  "cookies": {
+    "title": "Privacy & Data (GDPR)",
+    "text": "Only technically necessary cookies required to run the app are set. No audience measurement (analytics) is enabled without your acceptance. Refusing changes nothing: the app stays fully usable.",
+    "accept": "Accept & Continue",
+    "refuse": "Refuse",
+    "manage": "Manage my cookies"
+  },
   "demo": {
     "banner": "Demo mode: sample data"
   }

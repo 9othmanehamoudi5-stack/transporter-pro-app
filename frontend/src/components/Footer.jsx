@@ -1,8 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Truck, ShieldCheck } from 'lucide-react';
+import { useI18n } from '../i18n/index';
+import { reopenConsent } from '../services/consent';
 
-const Footer = () => (
+const Footer = () => {
+  const { t } = useI18n();
+  return (
   <footer className="border-t border-white/[0.06] bg-[#0A0A0E] py-12 px-6" data-testid="footer">
     <div className="max-w-6xl mx-auto">
       <div className="flex flex-col md:flex-row items-start justify-between gap-8 mb-8">
@@ -45,12 +49,21 @@ const Footer = () => (
 
       <div className="border-t border-white/[0.06] pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-zinc-500">
         <p>&copy; {new Date().getFullYear()} Transporter-Pro SAS. Tous droits réservés.</p>
-        <p className="text-zinc-500 text-center md:text-right">
-          Conforme Convention CMR (1956), Protocole e-CMR (2008 / Décret n° 2016-1365) & Règlement européen eFTI (UE 2020/1056).
-        </p>
+        <div className="text-zinc-500 text-center md:text-right flex flex-col items-end gap-2">
+          <p>Conforme Convention CMR (1956), Protocole e-CMR (2008 / Décret n° 2016-1365) & Règlement européen eFTI (UE 2020/1056).</p>
+          <button
+            type="button"
+            onClick={reopenConsent}
+            className="hover:text-white underline transition-colors"
+            data-testid="footer-manage-cookies"
+          >
+            {t('cookies.manage', 'Gérer mes cookies')}
+          </button>
+        </div>
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export default Footer;

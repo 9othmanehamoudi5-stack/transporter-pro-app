@@ -17,11 +17,22 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// Initialize Analytics (optional, only in browser)
+// Initialize Analytics (différé : initialisé uniquement après acceptation des cookies)
+// via initAnalytics(), appelé depuis services/consent.js. Le reste de Firebase
+// (Firestore etc.) fonctionne sans consentement ; seul l'analyse d'audience
+// (Google Analytics via Firebase) attend le consentement explicite.
 let analytics = null;
-if (typeof window !== 'undefined') {
-  analytics = getAnalytics(app);
-}
+export const initAnalytics = () => {
+  if (typeof window === 'undefined') return null;
+  if (analytics) return analytics;
+  try {
+    analytics = getAnalytics(app);
+  } catch (e) {
+    console.warn('Firebase Analytics non initialisé :', e);
+    return null;
+  }
+  return analytics;
+};
 
 // ==================== MISSIONS (Deliveries) FIRESTORE SERVICE ====================
 
