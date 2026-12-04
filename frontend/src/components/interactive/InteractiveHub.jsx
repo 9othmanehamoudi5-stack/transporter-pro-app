@@ -304,7 +304,7 @@ export const InteractiveHub = ({
           <div className="p-4 rounded-3xl bg-white/90 backdrop-blur-xl border border-white/70 shadow-2xl text-zinc-800 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
               <span className="font-bold text-xs text-zinc-900">{t('i3d.todayOnFleet', "Aujourd'hui sur la flotte")}</span>
-              <span className="text-[11px] text-zinc-400">{todayLabel}</span>
+              <span className="text-[11px] text-zinc-400" data-testid="3d-today-date">{todayLabel}</span>
             </div>
 
             <div className="space-y-2.5 text-xs">
