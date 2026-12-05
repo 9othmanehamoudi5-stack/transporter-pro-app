@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
 import api from '../services/api';
+import { useI18n } from '../i18n/index';
 
 const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/test_3cIeVebks9bqggLacO7IY07';
 
 const SubscriptionGate = ({ user }) => {
+  const { t } = useI18n();
   const [verifying, setVerifying] = useState(false);
 
   const stripeUrl = (() => {
@@ -55,7 +57,7 @@ const SubscriptionGate = ({ user }) => {
             />
           </svg>
         </div>
-        <h2 className="text-2xl font-bold text-white mb-2">Paiement requis</h2>
+        <h2 className="text-2xl font-bold text-white mb-2">{t('mini.paymentRequired', "Paiement requis")}</h2>
         <p className="text-sm text-zinc-400 mb-6">
           Vous devez finaliser votre souscription Stripe avant d'accéder au tableau de bord.
           L'essai de 30 jours est activé immédiatement après enregistrement de votre carte (débit 0€).

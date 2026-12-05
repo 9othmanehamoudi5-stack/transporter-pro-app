@@ -6,8 +6,10 @@ import { Label } from '../components/ui/label';
 import { Button } from '../components/ui/button';
 import { toast } from 'sonner';
 import api from '../services/api';
+import { useI18n } from '../i18n/index';
 
 const ResetPasswordPage = () => {
+  const { t } = useI18n();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const token = searchParams.get('token') || '';
@@ -65,13 +67,13 @@ const ResetPasswordPage = () => {
               <div className="w-14 h-14 mx-auto mb-5 bg-green-500/10 border border-green-500/30 rounded-full flex items-center justify-center">
                 <CheckCircle2 className="w-8 h-8 text-green-400" />
               </div>
-              <h2 className="text-xl font-bold text-white mb-2">Mot de passe modifié</h2>
-              <p className="text-sm text-zinc-400 mb-6">Redirection vers la connexion…</p>
+              <h2 className="text-xl font-bold text-white mb-2">{t('pwd.changed', "Mot de passe modifié")}</h2>
+              <p className="text-sm text-zinc-400 mb-6">{t('pwd.redirecting', "Redirection vers la connexion…")}</p>
             </div>
           ) : (
             <>
-              <h2 className="text-2xl font-bold text-white mb-2">Nouveau mot de passe</h2>
-              <p className="text-sm text-zinc-400 mb-6">Choisissez un mot de passe d'au moins 8 caractères.</p>
+              <h2 className="text-2xl font-bold text-white mb-2">{t('pwd.newPwd', "Nouveau mot de passe")}</h2>
+              <p className="text-sm text-zinc-400 mb-6">{t('pwd.pwdHelp', "Choisissez un mot de passe d'au moins 8 caractères.")}</p>
 
               {error && (
                 <div className="flex items-center gap-2 p-3 mb-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400" data-testid="reset-error">
@@ -82,7 +84,7 @@ const ResetPasswordPage = () => {
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <Label className="text-zinc-300">Nouveau mot de passe</Label>
+                  <Label className="text-zinc-300">{t('pwd.newPwd', "Nouveau mot de passe")}</Label>
                   <div className="relative">
                     <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
                     <Input
@@ -129,7 +131,7 @@ const ResetPasswordPage = () => {
               </form>
 
               <div className="mt-6 text-center text-sm text-zinc-400">
-                <Link to="/login" className="text-[#0066FF] hover:underline">Retour à la connexion</Link>
+                <Link to="/login" className="text-[#0066FF] hover:underline">{t('pwd.backToLogin', "Retour à la connexion")}</Link>
               </div>
             </>
           )}

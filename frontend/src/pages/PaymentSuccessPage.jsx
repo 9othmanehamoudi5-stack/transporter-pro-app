@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useI18n } from '../i18n/index';
 import { CheckCircle, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { toast } from 'sonner';
@@ -10,6 +11,7 @@ const POLL_INTERVAL_MS = 4000;
 const MAX_ATTEMPTS = 15; // ~60 seconds
 
 const PaymentSuccessPage = () => {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const { user, checkAuth } = useAuth();
   const [status, setStatus] = useState('checking'); // checking | activated | already_active | not_found | error
@@ -108,7 +110,7 @@ const PaymentSuccessPage = () => {
             <div className="w-20 h-20 mx-auto mb-6 bg-amber-500/10 rounded-full flex items-center justify-center">
               <AlertCircle className="w-10 h-10 text-amber-400" />
             </div>
-            <h1 className="text-3xl font-bold text-white mb-3">Paiement en attente</h1>
+            <h1 className="text-3xl font-bold text-white mb-3">{t('mini.paymentPending', "Paiement en attente")}</h1>
             <p className="text-zinc-400 mb-2">
               Nous n'avons pas encore reçu confirmation de votre paiement. Cela peut prendre 1 à 2 minutes selon votre banque.
             </p>

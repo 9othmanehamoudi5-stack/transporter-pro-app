@@ -191,7 +191,7 @@ const BillingSection = ({ user, refreshUser }) => {
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-[#121214] border-[#27272A]">
-              <SelectItem value="fr">🇫🇷 Français</SelectItem>
+              <SelectItem value="fr">🇫🇷 {t('set.langFr', "Français")}</SelectItem>
               <SelectItem value="en">🇬🇧 English</SelectItem>
               <SelectItem value="es">🇪🇸 Español</SelectItem>
             </SelectContent>
@@ -530,7 +530,7 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
             </div>
           </div>
           <div className="space-y-2">
-            <Label className="text-zinc-300">Nouveau mot de passe</Label>
+            <Label className="text-zinc-300">{t('set.newPwd', "Nouveau mot de passe")}</Label>
             <Input type={showPwd ? 'text' : 'password'} value={newPwd} onChange={(e) => setNewPwd(e.target.value)} required minLength={8} className="h-12 bg-[#0A0A0B] border-[#27272A]" data-testid="settings-new-password" />
           </div>
           <div className="space-y-2">
@@ -557,8 +557,8 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
         <div className="p-6">
           <label className="flex items-center justify-between gap-4 cursor-pointer">
             <div>
-              <p className="text-sm text-white font-medium">Activer la 2FA par email</p>
-              <p className="text-xs text-zinc-500">Recommandé pour les comptes sensibles</p>
+              <p className="text-sm text-white font-medium">{t('set.twoFaTitle', "Activer la 2FA par email")}</p>
+              <p className="text-xs text-zinc-500">{t('set.twoFaDesc', "Recommandé pour les comptes sensibles")}</p>
             </div>
             <Switch checked={twoFa} onCheckedChange={handleToggle2FA} data-testid="toggle-2fa" />
           </label>
@@ -573,8 +573,8 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
               <Sparkles className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
-              <h2 className="font-semibold text-white">Mode Démonstration & Données TRM</h2>
-              <p className="text-xs text-zinc-400">Générer un environnement d'exploitation routière complet pour vos présentations</p>
+              <h2 className="font-semibold text-white">{t('set.demoModeTitle', "Mode Démonstration & Données TRM")}</h2>
+              <p className="text-xs text-zinc-400">{t('set.demoModeDesc', "Générer un environnement d'exploitation routière complet pour vos présentations")}</p>
             </div>
           </div>
           <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
@@ -583,7 +583,7 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
         </div>
         <div className="p-6 space-y-4">
           <p className="text-sm text-zinc-300">
-            Injecte instantanément un jeu complet de données réalistes : <strong>3 chauffeurs</strong> (avec plaques d'immatriculation françaises et mot de passe <code>Chauffeur2026!</code>), <strong>6 livraisons réelles</strong> (Sogaris Rungis, Denain, Aulnay, Paris, Argenteuil), <strong>5 factures Factur-X</strong>, <strong>1 litige analysé par IA</strong> et les <strong>contrôles de départ de véhicule</strong>.
+            Injecte instantanément un jeu complet de données réalistes : <strong>{t('set.demoDrivers', "3 chauffeurs")}</strong> ({t('set.demoPlates', "avec plaques d'immatriculation françaises et mot de passe")} <code>Chauffeur2026!</code>), <strong>{t('set.demoDeliveries', "6 livraisons réelles")}</strong> (Sogaris Rungis, Denain, Aulnay, Paris, Argenteuil), <strong>{t('set.demoInvoices', "5 factures Factur-X")}</strong>, <strong>{t('set.demoDispute', "1 litige analysé par IA")}</strong> et les <strong>{t('set.demoInspections', "contrôles de départ de véhicule")}</strong>.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Button
@@ -633,15 +633,15 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
             </DialogTrigger>
             <DialogContent className="bg-[#121214] border border-red-500/30 text-white">
               <DialogHeader>
-                <DialogTitle className="text-red-300">Suppression définitive de votre compte</DialogTitle>
+                <DialogTitle className="text-red-300">{t('set.deleteTitle', "Suppression définitive de votre compte")}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4 py-2">
                 <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-4 text-sm text-red-300">
-                  <p className="font-semibold mb-1">⚠️ Cette action est irréversible.</p>
+                  <p className="font-semibold mb-1">{t('set.irreversible', "⚠️ Cette action est irréversible.")}</p>
                   <ul className="text-xs text-red-200/80 space-y-1 list-disc pl-4 mt-2">
-                    <li>Votre abonnement Stripe sera résilié immédiatement</li>
-                    <li>Toutes vos livraisons, factures et chauffeurs seront archivés</li>
-                    <li>Vous ne pourrez plus jamais vous reconnecter avec <strong>{user?.email}</strong></li>
+                    <li>{t('set.stripeCancel', "Votre abonnement Stripe sera résilié immédiatement")}</li>
+                    <li>{t('set.archiveData', "Toutes vos livraisons, factures et chauffeurs seront archivés")}</li>
+                    <li>{t('set.noReconnect', "Vous ne pourrez plus jamais vous reconnecter avec")} <strong>{user?.email}</strong></li>
                   </ul>
                 </div>
                 <div className="space-y-2">
@@ -729,7 +729,7 @@ const ActivitySection = () => {
         {loading ? (
           <div className="p-6 text-center text-zinc-500 text-sm">Chargement…</div>
         ) : items.length === 0 ? (
-          <div className="p-6 text-center text-zinc-500 text-sm">Aucune activité enregistrée</div>
+          <div className="p-6 text-center text-zinc-500 text-sm">{t('set.noActivity', "Aucune activité enregistrée")}</div>
         ) : (
           items.map((item, idx) => {
             const meta = ACTION_LABELS[item.action] || { label: item.action.replace(/_/g, ' '), color: 'text-zinc-400' };
@@ -802,8 +802,8 @@ const PrivacyRgpdSection = () => {
           <ShieldCheck className="w-5 h-5" />
         </div>
         <div>
-          <h2 className="font-semibold text-white">Conformité RGPD & Données Personnelles</h2>
-          <p className="text-xs text-zinc-500">Exercice de vos droits (Règlement UE 2016/679) et souveraineté des données</p>
+          <h2 className="font-semibold text-white">{t('set.rgpdTitle', "Conformité RGPD & Données Personnelles")}</h2>
+          <p className="text-xs text-zinc-500">{t('set.rgpdDesc', "Exercice de vos droits (Règlement UE 2016/679) et souveraineté des données")}</p>
         </div>
       </div>
 
@@ -852,8 +852,8 @@ const PrivacyRgpdSection = () => {
       </div>
 
       <div className="text-[11px] text-zinc-500 pt-2 border-t border-[#27272A]/50 flex flex-wrap items-center justify-between gap-2">
-        <span>Délégué à la Protection des Données : <strong className="text-zinc-400">dpo@transporter-pro.com</strong></span>
-        <span>Données hébergées en France · Norme ISO 27001 & RGPD</span>
+        <span>{t('set.dpoLabel', "Délégué à la Protection des Données :")} <strong className="text-zinc-400">dpo@transporter-pro.com</strong></span>
+        <span>{t('set.isoLabel', "Données hébergées en France · Norme ISO 27001 & RGPD")}</span>
       </div>
     </div>
   );
@@ -932,7 +932,7 @@ class SettingsErrorBoundary extends React.Component {
           <div className="w-12 h-12 mx-auto rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500">
             <ShieldCheck className="w-6 h-6" />
           </div>
-          <h2 className="text-xl font-bold text-white">Paramètres et Préférences</h2>
+          <h2 className="text-xl font-bold text-white">{t('set.settingsTitle', "Paramètres et Préférences")}</h2>
           <p className="text-sm text-zinc-400 max-w-md mx-auto">
             L'affichage a été sécurisé pour éviter toute interruption d'écran. Vos préférences et accès restent sauvegardés.
           </p>

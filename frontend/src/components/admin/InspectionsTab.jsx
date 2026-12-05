@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useI18n } from '../../i18n/index';
 import { vehicleInspectionsApi } from '../../services/api';
 import {
   CheckCircle, AlertTriangle, RefreshCw, ChevronDown,
@@ -92,7 +93,7 @@ const InspectionCard = ({ inspection }) => {
           <div className="grid grid-cols-2 gap-3 text-sm">
             {inspection.odometer_start && (
               <div>
-                <p className="text-zinc-500 text-xs mb-0.5">Kilométrage</p>
+                <p className="text-zinc-500 text-xs mb-0.5">{t('insp.mileage', "Kilométrage")}</p>
                 <p className="font-mono font-semibold">{inspection.odometer_start.toLocaleString('fr-FR')} km</p>
               </div>
             )}
@@ -106,7 +107,7 @@ const InspectionCard = ({ inspection }) => {
 
           {/* Checklist */}
           <div>
-            <p className="text-xs text-zinc-500 mb-1">Points de contrôle</p>
+            <p className="text-xs text-zinc-500 mb-1">{t('insp.checkpoints', "Points de contrôle")}</p>
             <ChecklistMini checklist={inspection.checklist} />
           </div>
 
@@ -123,7 +124,7 @@ const InspectionCard = ({ inspection }) => {
           {/* Notes */}
           {inspection.notes && (
             <div>
-              <p className="text-xs text-zinc-500 mb-0.5">Notes chauffeur</p>
+              <p className="text-xs text-zinc-500 mb-0.5">{t('insp.driverNotes', "Notes chauffeur")}</p>
               <p className="text-sm text-zinc-300 italic">"{inspection.notes}"</p>
             </div>
           )}
@@ -135,6 +136,7 @@ const InspectionCard = ({ inspection }) => {
 
 // ─── Main Tab Component ────────────────────────────────────────────────────────
 export const InspectionsTab = () => {
+  const { t } = useI18n();
   const [inspections, setInspections] = useState([]);
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -173,7 +175,7 @@ export const InspectionsTab = () => {
             <ClipboardCheck className="w-6 h-6 text-[#0066FF]" />
             Contrôles de départ
           </h2>
-          <p className="text-sm text-zinc-400 mt-1">Vérifications pré-mission de la flotte</p>
+          <p className="text-sm text-zinc-400 mt-1">{t('insp.preMission', "Vérifications pré-mission de la flotte")}</p>
         </div>
         <button
           onClick={fetchData}
@@ -189,15 +191,15 @@ export const InspectionsTab = () => {
         <div className="grid grid-cols-3 gap-4">
           <div className="bg-[#121214] border border-[#27272A] rounded-xl p-4 text-center">
             <p className="text-3xl font-bold font-mono text-[#0066FF]">{summary.total}</p>
-            <p className="text-xs text-zinc-400 mt-1">Contrôles aujourd'hui</p>
+            <p className="text-xs text-zinc-400 mt-1">{t('insp.today', "Contrôles aujourd'hui")}</p>
           </div>
           <div className="bg-[#121214] border border-green-500/20 rounded-xl p-4 text-center">
             <p className="text-3xl font-bold font-mono text-green-400">{summary.ok}</p>
-            <p className="text-xs text-zinc-400 mt-1">Sans anomalie</p>
+            <p className="text-xs text-zinc-400 mt-1">{t('insp.noAnomaly', "Sans anomalie")}</p>
           </div>
           <div className="bg-[#121214] border border-red-500/20 rounded-xl p-4 text-center">
             <p className="text-3xl font-bold font-mono text-red-400">{summary.with_anomaly}</p>
-            <p className="text-xs text-zinc-400 mt-1">Avec anomalie</p>
+            <p className="text-xs text-zinc-400 mt-1">{t('insp.withAnomaly', "Avec anomalie")}</p>
           </div>
         </div>
       )}

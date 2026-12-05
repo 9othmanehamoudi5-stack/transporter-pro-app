@@ -435,8 +435,8 @@ const LiveMapPanel = ({ deliveries = [], drivers = [] }) => {
             <div className="absolute inset-0 flex items-center justify-center bg-[#121214]/80 z-[1000]" data-testid="no-drivers-overlay">
               <div className="text-center">
                 <Navigation className="w-12 h-12 mx-auto mb-3 text-zinc-600" />
-                <p className="text-lg font-medium">Aucune position active</p>
-                <p className="text-sm text-zinc-500 mt-1">Les chauffeurs apparaîtront quand ils démarreront une livraison</p>
+                <p className="text-lg font-medium">{t('live.noPosition', "Aucune position active")}</p>
+                <p className="text-sm text-zinc-500 mt-1">{t('live.driversAppear', "Les chauffeurs apparaîtront quand ils démarreront une livraison")}</p>
               </div>
             </div>
           )}
@@ -449,7 +449,7 @@ const LiveMapPanel = ({ deliveries = [], drivers = [] }) => {
           </div>
           <div className="flex-1 overflow-y-auto p-2 space-y-1">
             {allWithCoords.length === 0 ? (
-              <p className="text-xs text-zinc-500 text-center py-4">Aucun chauffeur localisé</p>
+              <p className="text-xs text-zinc-500 text-center py-4">{t('live.noDriver', "Aucun chauffeur localisé")}</p>
             ) : (
               allWithCoords.map((driver) => (
                 <button

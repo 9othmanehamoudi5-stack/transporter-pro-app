@@ -541,14 +541,14 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
             <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/20">
               {avgEcoScore >= 85 ? 'Catégorie A (Élite)' : avgEcoScore >= 70 ? 'Catégorie B (Bon)' : 'Catégorie C'}
             </span>
-            <span className="text-zinc-400 font-mono text-[11px]">+3.8% ce mois</span>
+            <span className="text-zinc-400 font-mono text-[11px]">{t('eco.upMonth', "+3.8% ce mois")}</span>
           </div>
         </div>
 
         {/* Card 2: CO2 Total */}
         <div className="bg-[#121216] border border-[#27272A] rounded-2xl p-5 relative overflow-hidden group hover:border-blue-500/40 transition-colors">
           <div className="flex items-center justify-between text-zinc-400 text-xs font-medium mb-3">
-            <span>Émissions CO2 Total</span>
+            <span>{t('eco.co2Total', "Émissions CO2 Total")}</span>
             <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
               <Leaf className="w-4 h-4" />
             </div>
@@ -587,7 +587,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
           </div>
           <div className="mt-3 flex items-center justify-between text-xs">
             <span className="text-purple-300 font-medium">{totalFuel} L carburant</span>
-            <span className="text-zinc-500 text-[11px]">3 camions actifs</span>
+            <span className="text-zinc-500 text-[11px]">{t('eco.activeTrucks', "3 camions actifs")}</span>
           </div>
         </div>
 
@@ -620,7 +620,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
               <Trophy className="w-4 h-4 text-yellow-400" />
               {t('eco.top3Week', 'Podium & Classement Hebdomadaire')}
             </h3>
-            <span className="text-xs text-zinc-400 font-mono">Basé sur télémétrie certifiée</span>
+            <span className="text-xs text-zinc-400 font-mono">{t('eco.certified', "Basé sur télémétrie certifiée")}</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -663,7 +663,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
 
                   <div className="flex items-end justify-between pt-3 border-t border-[#27272A]/70">
                     <div>
-                      <span className="text-[11px] text-zinc-400 uppercase font-semibold">Note Éco</span>
+                      <span className="text-[11px] text-zinc-400 uppercase font-semibold">{t('eco.ecoNote', "Note Éco")}</span>
                       <p
                         className={`text-3xl font-black font-mono leading-none mt-1 ${
                           driver.avg_score >= 85
@@ -728,7 +728,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
                 <th className="px-5 py-3.5 w-12">{t('eco.rankNum', '#')}</th>
                 <th className="px-5 py-3.5">{t('eco.driverCol', 'Chauffeur & Véhicule')}</th>
                 <th className="px-5 py-3.5">{t('eco.avgScoreCol', 'Score Éco')}</th>
-                <th className="px-5 py-3.5">Efficacité</th>
+                <th className="px-5 py-3.5">{t('eco.efficiency', "Efficacité")}</th>
                 <th className="px-5 py-3.5 text-right">{t('eco.distanceKm', 'Distance')}</th>
                 <th className="px-5 py-3.5 text-right">{t('eco.co2Kg', 'CO2')}</th>
                 <th className="px-5 py-3.5 text-right">{t('eco.fuelL', 'Carburant')}</th>

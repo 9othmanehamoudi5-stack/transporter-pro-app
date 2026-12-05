@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, ScanLine, Camera, Check } from 'lucide-react';
+import { useI18n } from '../i18n/index';
 import { Button } from '../components/ui/button';
 
 const BarcodeScanner = ({ onScan, onClose }) => {
+  const { t } = useI18n();
   const scannerRef = useRef(null);
   const scannerInstanceRef = useRef(null);
   const latestCodeRef = useRef(null);
@@ -121,7 +123,7 @@ const BarcodeScanner = ({ onScan, onClose }) => {
       <div className="flex items-center justify-between p-4 border-b border-white/[0.06]">
         <div className="flex items-center gap-2">
           <ScanLine className="w-5 h-5 text-[#0066FF]" />
-          <span className="font-semibold text-white">Scanner un code-barres</span>
+          <span className="font-semibold text-white">{t('mini.scanBarcodeTitle', "Scanner un code-barres")}</span>
         </div>
         <button
           onClick={handleClose}
@@ -138,7 +140,7 @@ const BarcodeScanner = ({ onScan, onClose }) => {
           <div className="absolute inset-0 flex items-center justify-center px-6">
             <div className="text-center">
               <Camera className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
-              <p className="text-zinc-300 font-medium mb-2">Caméra non disponible</p>
+              <p className="text-zinc-300 font-medium mb-2">{t('mini.cameraUnavailable', "Caméra non disponible")}</p>
               <p className="text-sm text-zinc-500 mb-4">{error}</p>
               <Button onClick={handleClose} variant="outline" className="border-[#27272A]">
                 Fermer

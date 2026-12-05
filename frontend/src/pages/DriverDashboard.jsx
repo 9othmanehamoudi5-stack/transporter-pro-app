@@ -14,6 +14,7 @@ import BarcodeScanner from '../components/BarcodeScanner';
 import SignatureCanvas from './SignatureCanvas';
 import { VehicleInspectionModal } from './VehicleInspectionModal';
 import DemoBanner from '../components/DemoBanner';
+import { useI18n } from '../i18n/index';
 
 const statusLabels = {
   pending: 'En attente',
@@ -25,6 +26,7 @@ const statusLabels = {
 
 export const DriverDashboard = () => {
   const { user, logout } = useAuth();
+  const { t } = useI18n();
   const { isOnline, syncQueue, queueLength, addToQueue, processQueue } = useOfflineSync();
   const [activeTab, setActiveTab] = useState('deliveries');
   const [deliveries, setDeliveries] = useState([]);
@@ -65,7 +67,7 @@ export const DriverDashboard = () => {
 
       const failed = results.filter(r => r.status === 'rejected');
       if (failed.length > 0 && !isOnline) {
-        toast.error('Mode hors-ligne activé');
+        toast.error(t('dd.toastOffline', "Mode hors-ligne activé"));
       }
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -90,7 +92,7 @@ export const DriverDashboard = () => {
         }
       }).then((processed) => {
         if (processed > 0) {
-          toast.success(`${processed} éléments synchronisés`);
+          toast.success(`${processed} ${t('dd.toastSynced', "éléments synchronisés")}`);
           fetchData();
         }
       });
@@ -152,18 +154,18 @@ export const DriverDashboard = () => {
     try {
       if (isOnline) {
         await deliveriesApi.update(tracking_id, { status: 'in_transit' });
-        toast.success('Livraison démarrée !');
+        toast.success(t('dd.toastStarted', "Livraison démarrée !"));
         // Update local state immediately
         setDeliveries(prev => prev.map(d => 
           d.tracking_id === tracking_id ? { ...d, status: 'in_transit' } : d
         ));
       } else {
         addToQueue('delivery_update', { tracking_id, status: 'in_transit' });
-        toast.info('Mise à jour en file d\'attente (mode hors-ligne)');
+        toast.info(t('dd.toastQueued', "Mise à jour en file d'attente (mode hors-ligne)"));
       }
     } catch (error) {
       console.error('Error starting delivery:', error);
-      toast.error(`Erreur démarrage : ${error.response?.data?.detail || error.message}`);
+      toast.error(`t('dd.toastStartError', "Erreur démarrage :") ${error.response?.data?.detail || error.message}`);
     }
   };
 
@@ -174,7 +176,7 @@ export const DriverDashboard = () => {
           status: 'delivered', 
           signature_data: signatureData 
         });
-        toast.success('Livraison terminée avec succès !');
+        toast.success(t('dd.toastCompleted', "Livraison terminée avec succès !"));
         // Update local state immediately
         setDeliveries(prev => prev.map(d => 
           d.tracking_id === tracking_id ? { ...d, status: 'delivered' } : d
@@ -185,13 +187,13 @@ export const DriverDashboard = () => {
           status: 'delivered',
           signature_data: signatureData
         });
-        toast.info('Mise à jour en file d\'attente (mode hors-ligne)');
+        toast.info(t('dd.toastQueued', "Mise à jour en file d'attente (mode hors-ligne)"));
       }
       setShowSignature(false);
       setSelectedDelivery(null);
     } catch (error) {
       console.error('Error completing delivery:', error);
-      toast.error(`Erreur validation : ${error.response?.data?.detail || error.message}`);
+      toast.error(`t('dd.toastValidateError', "Erreur validation :") ${error.response?.data?.detail || error.message}`);
     }
   };
 
@@ -202,7 +204,7 @@ export const DriverDashboard = () => {
       const data = {
         delivery_id: tracking_id,
         photo_base64: photoBase64,
-        description: 'Photo prise par chauffeur'
+        description: t('dd.photoByDriver', "Photo prise par chauffeur")
       };
       
       if (isOnline) {
@@ -212,9 +214,9 @@ export const DriverDashboard = () => {
         setAnalysisResult(analysis);
         if (analysis?.is_damaged) {
           const severityLabels = { minor: 'Faible', moderate: 'Moyenne', severe: 'Élevée' };
-          toast.warning(`Dommage détecté - Sévérité: ${severityLabels[analysis.damage_severity] || analysis.damage_severity}`);
+          toast.warning(`t('dd.toastDamage', "Dommage détecté - Sévérité:") ${severityLabels[analysis.damage_severity] || analysis.damage_severity}`);
         } else {
-          toast.success('Colis en bon état - Confiance: ' + (analysis?.confidence || 0) + '%');
+          toast.success(t('dd.toastGoodParcel', "Colis en bon état - Confiance:") + (analysis?.confidence || 0) + '%');
         }
       } else {
         // Offline: compress the photo (canvas 800px / q=0.7) BEFORE enqueuing so
@@ -222,11 +224,11 @@ export const DriverDashboard = () => {
         const compressed = await compressPhoto(photoBase64);
         addToQueue('damage_report', { ...data, photo_base64: compressed });
         addToQueue('delivery_photo', { tracking_id, photo_base64: compressed });
-        toast.info('Photo enregistrée (sync au retour)');
+        toast.info(t('dd.toastPhotoSaved', "Photo enregistrée (sync au retour)"));
       }
       setShowCamera(false);
     } catch (error) {
-      toast.error(`Erreur analyse : ${error.response?.data?.detail || error.message}`);
+      toast.error(`t('dd.toastAnalysisError', "Erreur analyse :") ${error.response?.data?.detail || error.message}`);
       setShowCamera(false);
     }
   };
@@ -257,7 +259,7 @@ export const DriverDashboard = () => {
               isOnline ? 'bg-green-500/10 text-green-400' : 'bg-yellow-500/10 text-yellow-400'
             }`} data-testid="online-status">
               {isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
-              {isOnline ? 'En ligne' : `Hors-ligne (${queueLength})`}
+              {isOnline ? t('dd.online', "En ligne") : t('dd.offline', "Hors-ligne") + ` (${queueLength})`}
             </div>
             <Button 
               onClick={fetchData} 
@@ -279,17 +281,17 @@ export const DriverDashboard = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
             </span>
-            <span className="font-semibold">Suivi GPS actif · Course en transit</span>
+            <span className="font-semibold">{t('dd.gpsActive', "Suivi GPS actif · Course en transit")}</span>
           </div>
-          <span className="text-[10px] text-zinc-400 font-mono">Conforme CNIL</span>
+          <span className="text-[10px] text-zinc-400 font-mono">{t('dd.gpsCnil', "Conforme CNIL")}</span>
         </div>
       ) : (
         <div className="mx-4 mt-3 px-3.5 py-1.5 rounded-xl bg-[#1A1A20] border border-[#27272A] flex items-center justify-between text-xs text-zinc-400" data-testid="driver-gps-inactive">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-zinc-500" />
-            <span>GPS en veille (Aucune course en cours)</span>
+            <span>{t('dd.gpsIdle', "GPS en veille (Aucune course en cours)")}</span>
           </div>
-          <span className="text-[10px] text-zinc-500 font-mono">Vie privée protégée</span>
+          <span className="text-[10px] text-zinc-500 font-mono">{t('dd.privacy', "Vie privée protégée")}</span>
         </div>
       )}
 
@@ -297,18 +299,18 @@ export const DriverDashboard = () => {
       <div className="px-4 py-4 grid grid-cols-3 gap-3">
         <div className="bg-[#121214] border border-[#27272A] rounded-xl p-3 text-center">
           <p className="text-2xl font-bold font-mono text-[#0066FF]">{stats?.pending || 0}</p>
-          <p className="text-xs text-zinc-400">En cours</p>
+          <p className="text-xs text-zinc-400">{t('dd.statInTransit', "En cours")}</p>
         </div>
         <div className="bg-[#121214] border border-[#27272A] rounded-xl p-3 text-center">
           <p className="text-2xl font-bold font-mono text-green-400">{stats?.completed_today || 0}</p>
-          <p className="text-xs text-zinc-400">Livrées</p>
+          <p className="text-xs text-zinc-400">{t('dd.statDelivered', "Livrées")}</p>
         </div>
         <div className="bg-[#121214] border border-[#27272A] rounded-xl p-3 text-center">
           <p className={`text-2xl font-bold font-mono ${
             (ecoScore?.score || stats?.eco_score || 0) >= 80 ? 'text-green-400' : 
             (ecoScore?.score || stats?.eco_score || 0) >= 60 ? 'text-yellow-400' : 'text-red-400'
           }`}>{ecoScore?.score || stats?.eco_score || 0}</p>
-          <p className="text-xs text-zinc-400">Éco-score</p>
+          <p className="text-xs text-zinc-400">{t('dd.statEco', "Éco-score")}</p>
         </div>
       </div>
 
@@ -320,7 +322,7 @@ export const DriverDashboard = () => {
           data-testid="driver-scan-btn"
         >
           <ScanLine className="w-4 h-4 text-[#0066FF]" />
-          Scanner un colis
+          {t('dd.scanParcel', "Scanner un colis")}
         </button>
       </div>
 
@@ -329,7 +331,7 @@ export const DriverDashboard = () => {
         <BarcodeScanner
           onScan={(code) => {
             setShowScanner(false);
-            toast.success(`Code scanné : ${code}`);
+            toast.success(`t('dd.toastScanned', "Code scanné :") ${code}`);
           }}
           onClose={() => setShowScanner(false)}
         />
@@ -343,13 +345,13 @@ export const DriverDashboard = () => {
             <div className="space-y-3" data-testid="pending-deliveries">
               <h2 className="text-lg font-semibold flex items-center gap-2">
                 <Clock className="w-5 h-5 text-[#0066FF]" />
-                Livraisons en cours ({pendingDeliveries.length})
+                {t('dd.deliveriesInProgress', "Livraisons en cours")} ({pendingDeliveries.length})
               </h2>
               
               {pendingDeliveries.length === 0 ? (
                 <div className="bg-[#121214] border border-[#27272A] rounded-2xl p-8 text-center">
                   <Package className="w-12 h-12 mx-auto mb-3 text-zinc-600" />
-                  <p className="text-zinc-400">Aucune livraison assignée</p>
+                  <p className="text-zinc-400">{t('dd.noAssigned', "Aucune livraison assignée")}</p>
                 </div>
               ) : (
                 pendingDeliveries.map((delivery) => (
@@ -370,7 +372,7 @@ export const DriverDashboard = () => {
               <div className="space-y-3 pt-4">
                 <h2 className="text-lg font-semibold flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-green-400" />
-                  Terminées aujourd'hui ({completedDeliveries.length})
+                  {t('dd.doneToday', "Terminées aujourd'hui")} ({completedDeliveries.length})
                 </h2>
                 {completedDeliveries.slice(0, 3).map((delivery) => (
                   <div 
@@ -398,24 +400,24 @@ export const DriverDashboard = () => {
               <p className="text-6xl font-bold font-mono text-green-400 mb-2">
                 {ecoScore?.score || 0}
               </p>
-              <p className="text-zinc-400">Votre score d'éco-conduite</p>
+              <p className="text-zinc-400">{t('dd.yourEcoScore', "Votre score d'éco-conduite")}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-[#121214] border border-[#27272A] rounded-xl p-4">
-                <p className="text-sm text-zinc-400 mb-1">Distance</p>
+                <p className="text-sm text-zinc-400 mb-1">{t('dd.distance', "Distance")}</p>
                 <p className="text-xl font-bold font-mono">{ecoScore?.distance_km || 0} km</p>
               </div>
               <div className="bg-[#121214] border border-[#27272A] rounded-xl p-4">
-                <p className="text-sm text-zinc-400 mb-1">CO2</p>
+                <p className="text-sm text-zinc-400 mb-1">{t('dd.co2', "CO2")}</p>
                 <p className="text-xl font-bold font-mono">{ecoScore?.co2_kg || 0} kg</p>
               </div>
               <div className="bg-[#121214] border border-[#27272A] rounded-xl p-4">
-                <p className="text-sm text-zinc-400 mb-1">Freinages brusques</p>
+                <p className="text-sm text-zinc-400 mb-1">{t('dd.harshBraking', "Freinages brusques")}</p>
                 <p className="text-xl font-bold font-mono text-yellow-400">{ecoScore?.harsh_braking_count || 0}</p>
               </div>
               <div className="bg-[#121214] border border-[#27272A] rounded-xl p-4">
-                <p className="text-sm text-zinc-400 mb-1">Accélérations</p>
+                <p className="text-sm text-zinc-400 mb-1">{t('dd.accelerations', "Accélérations")}</p>
                 <p className="text-xl font-bold font-mono text-yellow-400">{ecoScore?.harsh_acceleration_count || 0}</p>
               </div>
             </div>
@@ -424,7 +426,7 @@ export const DriverDashboard = () => {
               <div className="flex items-start gap-4">
                 <Shield className="w-8 h-8 text-green-400 flex-shrink-0" />
                 <div>
-                  <p className="font-semibold mb-1">Économie Assurance</p>
+                  <p className="font-semibold mb-1">{t('dd.insuranceSaving', "Économie Assurance")}</p>
                   <p className="text-sm text-zinc-400">
                     Avec un score de {ecoScore?.score || 0}/100, vous pouvez négocier jusqu'à 
                     <span className="text-green-400 font-bold"> -15%</span> sur vos primes d'assurance.
@@ -447,7 +449,7 @@ export const DriverDashboard = () => {
             }`}
           >
             <Package className="w-6 h-6" />
-            <span className="text-xs mt-1">Livraisons</span>
+            <span className="text-xs mt-1">{t('dd.navDeliveries', "Livraisons")}</span>
           </button>
           <button
             onClick={() => setActiveTab('eco')}
@@ -457,7 +459,7 @@ export const DriverDashboard = () => {
             }`}
           >
             <Leaf className="w-6 h-6" />
-            <span className="text-xs mt-1">Éco-score</span>
+            <span className="text-xs mt-1">{t('dd.navEco', "Éco-score")}</span>
           </button>
           <button
             onClick={logout}
@@ -465,7 +467,7 @@ export const DriverDashboard = () => {
             className="flex flex-col items-center py-2 px-6 rounded-xl text-zinc-400"
           >
             <LogOut className="w-6 h-6" />
-            <span className="text-xs mt-1">Quitter</span>
+            <span className="text-xs mt-1">{t('dd.quit', "Quitter")}</span>
           </button>
         </div>
       </nav>
@@ -485,24 +487,24 @@ export const DriverDashboard = () => {
                 </div>
               )}
               <h3 className="text-lg font-bold">
-                {analysisResult.is_damaged ? 'Dommage détecté' : 'Colis intact'}
+                {analysisResult.is_damaged ? t('dd.damageDetected', "Dommage détecté") : t('dd.parcelIntact', "Colis intact")}
               </h3>
             </div>
 
             <div className="space-y-3 mb-4">
               <div className="flex justify-between items-center p-3 bg-[#1A1A1E] rounded-lg">
-                <span className="text-sm text-zinc-400">Sévérité</span>
+                <span className="text-sm text-zinc-400">{t('dd.severity', "Sévérité")}</span>
                 <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
                   analysisResult.damage_severity === 'severe' ? 'text-red-400 bg-red-400/10' :
                   analysisResult.damage_severity === 'moderate' ? 'text-orange-400 bg-orange-400/10' :
                   analysisResult.damage_severity === 'minor' ? 'text-yellow-400 bg-yellow-400/10' :
                   'text-green-400 bg-green-400/10'
                 }`}>
-                  {{none: 'Aucune', minor: 'Faible', moderate: 'Moyenne', severe: 'Élevée'}[analysisResult.damage_severity] || 'Inconnue'}
+                  {({none: t('dd.sevNone', "Aucune"), minor: t('dd.sevMinor', "Faible"), moderate: t('dd.sevModerate', "Moyenne"), severe: t('dd.sevSevere', "Élevée")})[analysisResult.damage_severity] || t('dd.sevUnknown', "Inconnue")}
                 </span>
               </div>
               <div className="flex justify-between items-center p-3 bg-[#1A1A1E] rounded-lg">
-                <span className="text-sm text-zinc-400">Confiance IA</span>
+                <span className="text-sm text-zinc-400">{t('dd.aiConfidence', "Confiance IA")}</span>
                 <span className="text-sm font-mono font-bold">{analysisResult.confidence || 0}%</span>
               </div>
             </div>
@@ -518,7 +520,7 @@ export const DriverDashboard = () => {
               className="w-full h-12 bg-[#0066FF] hover:bg-[#0052CC] rounded-xl"
               data-testid="close-ai-result"
             >
-              Compris
+              {t('dd.gotIt', "Compris")}
             </Button>
           </div>
         </div>
@@ -546,6 +548,7 @@ export const DriverDashboard = () => {
 };
 
 const DeliveryCard = ({ delivery, onStart, onPhoto, onComplete, pendingPhotos = 0 }) => {
+  const { t } = useI18n();
   const isInTransit = delivery.status === 'in_transit';
 
   return (
@@ -561,10 +564,10 @@ const DeliveryCard = ({ delivery, onStart, onPhoto, onComplete, pendingPhotos = 
             <span
               className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full text-xs bg-amber-500/15 text-amber-300 border border-amber-500/30"
               data-testid={`pending-sync-badge-${delivery.tracking_id}`}
-              title={`${pendingPhotos} photo(s) en attente de synchronisation`}
+              title={`${pendingPhotos} ${t('dd.photosPendingTitle', "photo(s) en attente de synchronisation")}`}
             >
               <Upload className="w-3 h-3" />
-              {pendingPhotos} photo{pendingPhotos > 1 ? 's' : ''} en attente de sync
+              {pendingPhotos} {t('dd.photosPending', "photo(s) en attente de sync")}
             </span>
           )}
         </div>
@@ -589,7 +592,7 @@ const DeliveryCard = ({ delivery, onStart, onPhoto, onComplete, pendingPhotos = 
             data-testid={`start-delivery-${delivery.tracking_id}`}
           >
             <Navigation className="w-5 h-5 mr-2" />
-            Démarrer la livraison
+            {t('dd.startDelivery', "Démarrer la livraison")}
           </Button>
         )}
 
@@ -603,7 +606,7 @@ const DeliveryCard = ({ delivery, onStart, onPhoto, onComplete, pendingPhotos = 
                 data-testid={`photo-btn-${delivery.tracking_id}`}
               >
                 <Camera className="w-5 h-5 mr-2" />
-                Photo
+                {t('dd.photo', "Photo")}
               </Button>
               <Button 
                 onClick={onComplete}
@@ -611,7 +614,7 @@ const DeliveryCard = ({ delivery, onStart, onPhoto, onComplete, pendingPhotos = 
                 data-testid={`complete-btn-${delivery.tracking_id}`}
               >
                 <CheckCircle className="w-5 h-5 mr-2" />
-                Terminé
+                {t('dd.done', "Terminé")}
               </Button>
             </div>
           </>
@@ -628,6 +631,7 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
   const [photo, setPhoto] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [analyzing, setAnalyzing] = useState(false);
+  const { t } = useI18n();
 
   const processImage = (file) => {
     if (!file) return;
@@ -681,7 +685,7 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
       <div className="flex items-center justify-between p-4 border-b border-[#27272A]">
         <div>
           <p className="font-mono text-sm text-zinc-400">{delivery.tracking_id}</p>
-          <p className="font-semibold text-white">Photo du colis</p>
+          <p className="font-semibold text-white">{t('dd.photoOfParcel', "Photo du colis")}</p>
         </div>
         <button onClick={onClose} className="w-10 h-10 bg-[#1A1A1E] rounded-full flex items-center justify-center" data-testid="close-camera-btn">
           <X className="w-5 h-5 text-zinc-400" />
@@ -698,7 +702,7 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
                 <p className="text-xs font-mono text-white/80">{delivery.tracking_id}</p>
               </div>
             </div>
-            <p className="text-center text-sm text-zinc-400">Vérifiez que la photo est nette avant de confirmer</p>
+            <p className="text-center text-sm text-zinc-400">{t('dd.checkSharp', "Vérifiez que la photo est nette avant de confirmer")}</p>
           </div>
         ) : (
           <div className="w-full max-w-sm space-y-5 text-center">
@@ -706,8 +710,8 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
               <Camera className="w-10 h-10 text-zinc-500" />
             </div>
             <div>
-              <p className="text-lg font-semibold text-white mb-1">Photographier le colis</p>
-              <p className="text-sm text-zinc-400">Prenez une photo ou choisissez-en une depuis votre galerie</p>
+              <p className="text-lg font-semibold text-white mb-1">{t('dd.shootParcel', "Photographier le colis")}</p>
+              <p className="text-sm text-zinc-400">{t('dd.shootHint', "Prenez une photo ou choisissez-en une depuis votre galerie")}</p>
             </div>
           </div>
         )}
@@ -726,12 +730,12 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
               {analyzing ? (
                 <>
                   <RefreshCw className="w-5 h-5 mr-2 animate-spin" />
-                  Analyse IA en cours...
+                  {t('dd.aiAnalyzing', "Analyse IA en cours...")}
                 </>
               ) : (
                 <>
                   <CheckCircle className="w-6 h-6 mr-2" />
-                  Confirmer la photo
+                  {t('dd.confirmPhoto', "Confirmer la photo")}
                 </>
               )}
             </Button>
@@ -743,7 +747,7 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
               data-testid="retake-photo-btn"
             >
               <RefreshCw className="w-4 h-4 mr-2" />
-              Changer de photo
+              {t('dd.changePhoto', "Changer de photo")}
             </Button>
           </div>
         ) : (
@@ -754,7 +758,7 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
               data-testid="take-photo-btn"
             >
               <Camera className="w-6 h-6 mr-2" />
-              Prendre une photo
+              {t('dd.takePhoto', "Prendre une photo")}
             </Button>
             <Button
               onClick={() => galleryInputRef.current?.click()}
@@ -763,7 +767,7 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
               data-testid="gallery-btn"
             >
               <Upload className="w-5 h-5 mr-2" />
-              Choisir depuis la galerie
+              {t('dd.chooseGallery', "Choisir depuis la galerie")}
             </Button>
           </div>
         )}

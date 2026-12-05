@@ -1,8 +1,10 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Button } from '../components/ui/button';
 import { Eraser, Check, Shield } from 'lucide-react';
+import { useI18n } from '../i18n/index';
 
 const SignatureCanvas = ({ onComplete }) => {
+  const { t } = useI18n();
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const [isDrawing, setIsDrawing] = useState(false);
@@ -138,7 +140,7 @@ const SignatureCanvas = ({ onComplete }) => {
       {/* Blockchain info */}
       <div className="flex items-center justify-center sm:justify-start gap-2 py-1.5 text-xs text-zinc-400 flex-shrink-0">
         <Shield className="w-3.5 h-3.5 text-green-400 flex-shrink-0" />
-        <span>Signature horodatée & certifiée e-CMR</span>
+        <span>{t('mini.signatureCertified', "Signature horodatée & certifiée e-CMR")}</span>
       </div>
 
       {/* Action buttons */}

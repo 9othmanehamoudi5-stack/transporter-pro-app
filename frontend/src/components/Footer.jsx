@@ -23,7 +23,7 @@ const Footer = () => {
           </p>
           <div className="mt-3 flex items-center gap-2 text-[11px] text-emerald-400">
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Données souveraines hébergées en France · Conforme RGPD</span>
+            <span>{t('ft.sovereign', "Données souveraines hébergées en France · Conforme RGPD")}</span>
           </div>
         </div>
 
@@ -50,7 +50,7 @@ const Footer = () => {
       <div className="border-t border-white/[0.06] pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-zinc-500">
         <p>&copy; {new Date().getFullYear()} Transporter-Pro SAS. Tous droits réservés.</p>
         <div className="text-zinc-500 text-center md:text-right flex flex-col items-end gap-2">
-          <p>Conforme Convention CMR (1956), Protocole e-CMR (2008 / Décret n° 2016-1365) & Règlement européen eFTI (UE 2020/1056).</p>
+          <p>{t('ft.cmr', "Conforme Convention CMR (1956), Protocole e-CMR (2008 / Décret n° 2016-1365) & Règlement européen eFTI (UE 2020/1056).")}</p>
           <button
             type="button"
             onClick={reopenConsent}

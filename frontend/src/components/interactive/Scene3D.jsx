@@ -8,6 +8,7 @@ import {
   DIORAMA_THEME 
 } from './DepotKit';
 import { AlertCircle } from 'lucide-react';
+import { useI18n } from '../../i18n/index';
 
 const isWebGLAvailable = () => {
   try {
@@ -29,6 +30,7 @@ export const Scene3D = ({
   cameraControlAction = null, // 'zoomIn' | 'zoomOut' | 'reset' | null
   onCameraControlHandled = null,
 }) => {
+  const { t } = useI18n();
   const containerRef = useRef(null);
   const sceneRef = useRef(null);
   const rendererRef = useRef(null);
@@ -354,7 +356,7 @@ export const Scene3D = ({
           <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
             <AlertCircle className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-bold text-zinc-900">Accélération matérielle 3D non disponible</h3>
+          <h3 className="text-base font-bold text-zinc-900">{t('mini.webglUnavailable', "Accélération matérielle 3D non disponible")}</h3>
           <p className="text-xs text-zinc-600 leading-relaxed">
             Votre appareil ne prend pas en charge WebGL. La vue classique reste pleinement fonctionnelle.
           </p>

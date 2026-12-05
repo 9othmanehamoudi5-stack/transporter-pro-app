@@ -6,6 +6,7 @@ import { Building2, ArrowRight, Check, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
+import { useI18n } from '../i18n/index';
 
 const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/test_3cIeVebks9bqggLacO7IY07';
 
@@ -20,6 +21,7 @@ const COUNTRIES = [
 ];
 
 const OnboardingForm = () => {
+  const { t } = useI18n();
   const { user } = useAuth();
   const [companyName, setCompanyName] = useState('');
   const [address, setAddress] = useState('');
@@ -213,7 +215,7 @@ const OnboardingForm = () => {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-zinc-300">Adresse du siège *</Label>
+            <Label className="text-zinc-300">{t('mini.hqAddress', "Adresse du siège *")}</Label>
             <Input
               value={address}
               onChange={(e) => setAddress(e.target.value)}

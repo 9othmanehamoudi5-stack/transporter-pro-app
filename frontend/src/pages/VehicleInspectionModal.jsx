@@ -4,6 +4,7 @@ import {
   Gauge, FileText, ChevronRight, RefreshCw, ClipboardCheck
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
+import { useI18n } from '../i18n/index';
 import { vehicleInspectionsApi } from '../services/api';
 import { toast } from 'sonner';
 
@@ -27,6 +28,7 @@ const FUEL_LEVELS = [
 
 // ─── Component ─────────────────────────────────────────────────────────────────
 export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
+  const { t } = useI18n();
   const [step, setStep] = useState(1); // 1=checklist, 2=anomaly, 3=summary
   const [checklist, setChecklist] = useState(DEFAULT_CHECKLIST);
   const [fuelLevel, setFuelLevel] = useState('');
@@ -125,7 +127,7 @@ export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
               <ClipboardCheck className="w-5 h-5 text-[#0066FF]" />
             </div>
             <div>
-              <p className="font-bold text-white text-sm">Contrôle de départ</p>
+              <p className="font-bold text-white text-sm">{t('vim.departure', "Contrôle de départ")}</p>
               <p className="text-xs text-zinc-400">{vehiclePlate || 'Véhicule'} · Étape {step}/3</p>
             </div>
           </div>
@@ -151,7 +153,7 @@ export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
             {/* Infos véhicule */}
             <div className="grid grid-cols-2 gap-3 pt-1">
               <div>
-                <label className="text-xs text-zinc-400 mb-1 block">Kilométrage départ</label>
+                <label className="text-xs text-zinc-400 mb-1 block">{t('vim.odometerStart', "Kilométrage départ")}</label>
                 <div className="flex items-center gap-2 bg-[#1A1A1E] border border-[#27272A] rounded-xl px-3 py-2">
                   <Gauge className="w-4 h-4 text-zinc-500" />
                   <input
@@ -164,7 +166,7 @@ export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
                 </div>
               </div>
               <div>
-                <label className="text-xs text-zinc-400 mb-1 block">Niveau carburant</label>
+                <label className="text-xs text-zinc-400 mb-1 block">{t('vim.fuelLevel', "Niveau carburant")}</label>
                 <div className="grid grid-cols-4 gap-1">
                   {FUEL_LEVELS.map(f => (
                     <button
@@ -225,7 +227,7 @@ export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
                 </div>
 
                 <div>
-                  <label className="text-xs text-zinc-400 mb-1 block">Description de l'anomalie *</label>
+                  <label className="text-xs text-zinc-400 mb-1 block">{t('vim.anomalyDesc', "Description de l'anomalie *")}</label>
                   <textarea
                     value={anomalyDesc}
                     onChange={e => setAnomalyDesc(e.target.value)}
@@ -236,7 +238,7 @@ export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
                 </div>
 
                 <div>
-                  <label className="text-xs text-zinc-400 mb-2 block">Photo de l'anomalie (optionnel)</label>
+                  <label className="text-xs text-zinc-400 mb-2 block">{t('vim.anomalyPhoto', "Photo de l'anomalie (optionnel)")}</label>
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -278,13 +280,13 @@ export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
             ) : (
               <div className="flex items-center gap-2 p-3 bg-green-500/10 border border-green-500/30 rounded-xl">
                 <CheckCircle className="w-5 h-5 text-green-400" />
-                <p className="text-sm text-green-300">Aucune anomalie détectée — tout est en ordre !</p>
+                <p className="text-sm text-green-300">{t('vim.noAnomaly', "Aucune anomalie détectée — tout est en ordre !")}</p>
               </div>
             )}
 
             {/* Notes libres */}
             <div>
-              <label className="text-xs text-zinc-400 mb-1 block">Notes complémentaires (optionnel)</label>
+              <label className="text-xs text-zinc-400 mb-1 block">{t('vim.notesOptional', "Notes complémentaires (optionnel)")}</label>
               <textarea
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
@@ -319,12 +321,12 @@ export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
             {/* Résumé */}
             <div className="bg-[#1A1A1E] rounded-xl divide-y divide-[#27272A] text-sm">
               <div className="flex justify-between px-4 py-3">
-                <span className="text-zinc-400">Véhicule</span>
+                <span className="text-zinc-400">{t('vim.vehicle', "Véhicule")}</span>
                 <span className="font-mono font-semibold">{vehiclePlate || '—'}</span>
               </div>
               {odometer && (
                 <div className="flex justify-between px-4 py-3">
-                  <span className="text-zinc-400">Kilométrage</span>
+                  <span className="text-zinc-400">{t('vim.mileage', "Kilométrage")}</span>
                   <span className="font-mono">{Number(odometer).toLocaleString('fr-FR')} km</span>
                 </div>
               )}
@@ -335,7 +337,7 @@ export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
                 </div>
               )}
               <div className="flex justify-between px-4 py-3">
-                <span className="text-zinc-400">Points contrôlés</span>
+                <span className="text-zinc-400">{t('vim.controlledPoints', "Points contrôlés")}</span>
                 <span>{checklist.filter(i => i.status !== 'not_checked').length}/{checklist.length}</span>
               </div>
               <div className="flex justify-between px-4 py-3">
@@ -379,7 +381,7 @@ export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
               {step === 1 ? (
                 <>Suivant <ChevronRight className="w-4 h-4 ml-1" /></>
               ) : (
-                <>Vérifier le récap <ChevronRight className="w-4 h-4 ml-1" /></>
+                <>{t('vim.checkSummary', "Vérifier le récap")} <ChevronRight className="w-4 h-4 ml-1" /></>
               )}
             </Button>
           )}
@@ -397,7 +399,7 @@ export const VehicleInspectionModal = ({ vehiclePlate, onClose, onDone }) => {
               {submitting ? (
                 <><RefreshCw className="w-4 h-4 mr-2 animate-spin" />Enregistrement...</>
               ) : (
-                <><ClipboardCheck className="w-4 h-4 mr-2" />Valider le contrôle</>
+                <><ClipboardCheck className="w-4 h-4 mr-2" />{t('vim.validate', "Valider le contrôle")}</>
               )}
             </Button>
           )}

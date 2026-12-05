@@ -304,10 +304,10 @@ export const SubscriptionPage = () => {
           <Zap className="w-5 h-5 text-blue-400" />
         </div>
         <div>
-          <p className="font-semibold text-white text-sm mb-1">Quota Facturation Électronique Factur-X inclus</p>
+          <p className="font-semibold text-white text-sm mb-1">{t('sub.quotaTitle', "Quota Facturation Électronique Factur-X inclus")}</p>
           <p className="text-xs text-zinc-400 leading-relaxed">
-            Chaque plan inclut <strong className="text-white">25 factures Factur-X par camion et par mois</strong>.
-            Au-delà de ce quota : <strong className="text-white">0,35 € HT / facture supplémentaire</strong> pour couvrir les coûts de transmission PDP/PPF et d'archivage légal 10 ans.
+            Chaque plan inclut <strong className="text-white">{t('sub.quotaIncluded', "25 factures Factur-X par camion et par mois")}</strong>.
+            Au-delà de ce quota : <strong className="text-white">{t('sub.quotaExtra', "0,35 € HT / facture supplémentaire")}</strong> {t('sub.quotaOverText', "Pour couvrir les coûts de transmission PDP/PPF et d'archivage légal 10 ans.")}
           </p>
           <p className="text-xs text-blue-400 mt-2 font-medium">
             Exemple : pour 10 camions → 250 factures/mois incluses (couvre 95% des besoins TRM standard).
@@ -326,8 +326,8 @@ export const SubscriptionPage = () => {
               <Check className="w-5 h-5 text-emerald-400" />
             </div>
             <div className="flex-1">
-              <p className="font-semibold text-white text-sm">Vue 3D Interactive LIVE — Flotte & Missions</p>
-              <p className="text-xs text-zinc-400 mt-0.5">Supervision en temps réel de votre dépôt logistique 3D. Camions animés, badges télématiques, clic → fiche mission.</p>
+              <p className="font-semibold text-white text-sm">{t('sub.view3dTitle', "Vue 3D Interactive LIVE — Flotte & Missions")}</p>
+              <p className="text-xs text-zinc-400 mt-0.5">{t('sub.view3dDescA', "Supervision en temps réel de votre dépôt logistique 3D. Camions animés, badges télématiques, clic → fiche mission.")}</p>
             </div>
             <span className="flex-shrink-0 text-xs bg-emerald-500 text-white px-3 py-1 rounded-full font-bold">INCLUSE</span>
           </div>
@@ -337,8 +337,8 @@ export const SubscriptionPage = () => {
               <Zap className="w-5 h-5 text-orange-400" />
             </div>
             <div className="flex-1">
-              <p className="font-semibold text-white text-sm">Vue 3D Interactive LIVE — Flotte & Missions</p>
-              <p className="text-xs text-zinc-400 mt-0.5">Tour de contrôle 3D pour votre dépôt. Camions en temps réel, badges holographiques et alertes visuelles d'incident.</p>
+              <p className="font-semibold text-white text-sm">{t('sub.view3dTitle', "Vue 3D Interactive LIVE — Flotte & Missions")}</p>
+              <p className="text-xs text-zinc-400 mt-0.5">{t('sub.view3dDescB', "Tour de contrôle 3D pour votre dépôt. Camions en temps réel, badges holographiques et alertes visuelles d'incident.")}</p>
             </div>
             <div className="flex-shrink-0 flex flex-col items-end gap-1.5">
               <span className="text-sm font-bold text-orange-400">+49 €/mois</span>
@@ -358,8 +358,8 @@ export const SubscriptionPage = () => {
             <Check className="w-5 h-5 text-green-400" />
           </div>
           <div className="flex-1">
-            <p className="font-semibold text-white text-sm">Engagement Annuel — 2 mois offerts</p>
-            <p className="text-xs text-zinc-400 mt-0.5">Passez en facturation annuelle et économisez l'équivalent de 2 mois de votre abonnement (-16,7%).</p>
+            <p className="font-semibold text-white text-sm">{t('sub.annualTitle', "Engagement Annuel — 2 mois offerts")}</p>
+            <p className="text-xs text-zinc-400 mt-0.5">{t('sub.annualDesc', "Passez en facturation annuelle et économisez l'équivalent de 2 mois de votre abonnement (-16,7%).")}</p>
           </div>
           <div className="flex-shrink-0">
             <span className="text-xs bg-green-500/10 text-green-400 border border-green-500/30 px-3 py-1 rounded-full font-semibold">-16,7 %</span>

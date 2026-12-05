@@ -6,8 +6,10 @@ import { Label } from '../components/ui/label';
 import { Button } from '../components/ui/button';
 import { toast } from 'sonner';
 import api from '../services/api';
+import { useI18n } from '../i18n/index';
 
 const ForgotPasswordPage = () => {
+  const { t } = useI18n();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -44,7 +46,7 @@ const ForgotPasswordPage = () => {
               <div className="w-14 h-14 mx-auto mb-5 bg-green-500/10 border border-green-500/30 rounded-full flex items-center justify-center">
                 <CheckCircle2 className="w-8 h-8 text-green-400" />
               </div>
-              <h2 className="text-xl font-bold text-white mb-2">Vérifiez votre boîte mail</h2>
+              <h2 className="text-xl font-bold text-white mb-2">{t('fpw.checkMail', "Vérifiez votre boîte mail")}</h2>
               <p className="text-sm text-zinc-400 leading-relaxed mb-6">
                 Si un compte existe avec <strong className="text-white">{email}</strong>, vous recevrez un lien
                 de réinitialisation dans quelques secondes. Le lien expire dans <strong className="text-white">15 minutes</strong>.
@@ -55,13 +57,13 @@ const ForgotPasswordPage = () => {
             </div>
           ) : (
             <>
-              <h2 className="text-2xl font-bold text-white mb-2">Mot de passe oublié</h2>
+              <h2 className="text-2xl font-bold text-white mb-2">{t('fpw.forgotTitle', "Mot de passe oublié")}</h2>
               <p className="text-sm text-zinc-400 mb-6">
                 Saisissez votre email — nous vous enverrons un lien sécurisé pour le réinitialiser.
               </p>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <Label className="text-zinc-300">Adresse email</Label>
+                  <Label className="text-zinc-300">{t('fpw.emailLabel', "Adresse email")}</Label>
                   <div className="relative">
                     <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
                     <Input

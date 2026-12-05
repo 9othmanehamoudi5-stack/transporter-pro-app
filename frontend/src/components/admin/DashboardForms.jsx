@@ -75,7 +75,7 @@ export const NewDeliveryForm = ({ drivers, onSubmit, onCancel }) => {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             1. Point de départ / Entrepôt de chargement
           </Label>
-          <span className="text-[10px] text-zinc-500">Optionnel (dépôt par défaut)</span>
+          <span className="text-[10px] text-zinc-500">{t('df.optionalDepot', "Optionnel (dépôt par défaut)")}</span>
         </div>
         <Input
           value={formData.pickup_address}
@@ -356,7 +356,7 @@ export const EditDriverForm = ({ driver, onSubmit, onCancel }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="p-3 bg-[#1A1A1E] rounded-lg">
-        <p className="text-xs text-zinc-400">Email (identifiant de connexion)</p>
+        <p className="text-xs text-zinc-400">{t('df.emailLogin', "Email (identifiant de connexion)")}</p>
         <p className="font-mono text-sm text-zinc-300" data-testid="edit-driver-email">{driver?.email || '—'}</p>
       </div>
       <div className="space-y-2">

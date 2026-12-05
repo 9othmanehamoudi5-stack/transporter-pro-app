@@ -5,8 +5,10 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Truck, AlertCircle, Eye, EyeOff, KeyRound, Sparkles } from 'lucide-react';
+import { useI18n } from '../i18n/index';
 
 export const LoginPage = () => {
+  const { t } = useI18n();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -69,7 +71,7 @@ export const LoginPage = () => {
             <>
               <div className="flex items-center gap-2 mb-2">
                 <KeyRound className="w-5 h-5 text-[#0066FF]" />
-                <h2 className="text-2xl font-bold text-white">Vérification 2FA</h2>
+                <h2 className="text-2xl font-bold text-white">{t('auth.twoFaTitle', "Vérification 2FA")}</h2>
               </div>
               <p className="text-zinc-400 mb-6 text-sm">
                 Un code à 6 chiffres a été envoyé à <strong className="text-white">{email}</strong>. Il expire dans 10 minutes.
@@ -81,7 +83,7 @@ export const LoginPage = () => {
               )}
               <form onSubmit={handle2FASubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <Label>Code à 6 chiffres</Label>
+                  <Label>{t('auth.twoFaCode', "Code à 6 chiffres")}</Label>
                   <Input
                     type="text"
                     inputMode="numeric"
@@ -111,7 +113,7 @@ export const LoginPage = () => {
           ) : (
             <>
               <h2 className="text-2xl font-bold mb-2 text-white">Connexion</h2>
-              <p className="text-zinc-400 mb-6">Accédez à votre tableau de bord</p>
+              <p className="text-zinc-400 mb-6">{t('auth.accessDashboard', "Accédez à votre tableau de bord")}</p>
 
               {error && (
                 <div className="flex items-center gap-2 p-3 mb-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400" data-testid="login-error">
@@ -164,7 +166,7 @@ export const LoginPage = () => {
 
               <div className="mt-6 text-center text-sm text-zinc-400">
                 Pas encore de compte ?{' '}
-                <Link to="/register" className="text-[#0066FF] hover:underline" data-testid="register-link">Créer un compte</Link>
+                <Link to="/register" className="text-[#0066FF] hover:underline" data-testid="register-link">{t('auth.createAccount', "Créer un compte")}</Link>
               </div>
             </>
           )}
@@ -179,6 +181,7 @@ export const LoginPage = () => {
 };
 
 export const RegisterPage = () => {
+  const { t } = useI18n();
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -306,13 +309,13 @@ export const RegisterPage = () => {
         <div className="bg-[#121214] border border-[#27272A] rounded-2xl p-8">
           {step === 1 && (
             <>
-              <h2 className="text-2xl font-bold mb-2 text-white">Créer un compte</h2>
-              <p className="text-zinc-400 mb-6 text-sm">30 jours d'essai gratuit</p>
+              <h2 className="text-2xl font-bold mb-2 text-white">{t('auth.createAccount', "Créer un compte")}</h2>
+              <p className="text-zinc-400 mb-6 text-sm">{t('auth.trialLine', "30 jours d'essai gratuit")}</p>
 
               {emailExists && (
                 <div className="flex items-center gap-2 p-3 mb-4 bg-amber-500/10 border border-amber-500/20 rounded-lg text-amber-300" data-testid="email-exists-alert">
                   <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                  <span className="text-sm">Cet email est déjà utilisé. <Link to="/login" className="text-[#0066FF] underline font-medium">Se connecter</Link></span>
+                  <span className="text-sm">{t('auth.emailUsed', "Cet email est déjà utilisé.")}  <Link to="/login" className="text-[#0066FF] underline font-medium">Se connecter</Link></span>
                 </div>
               )}
               {error && (
@@ -360,7 +363,7 @@ export const RegisterPage = () => {
           {step === 2 && (
             <>
               <h2 className="text-2xl font-bold mb-2 text-white">Votre entreprise</h2>
-              <p className="text-zinc-400 mb-6 text-sm">Vérification SIRET obligatoire</p>
+              <p className="text-zinc-400 mb-6 text-sm">{t('auth.siretRequired', "Vérification SIRET obligatoire")}</p>
               {error && (
                 <div className="flex items-center gap-2 p-3 mb-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400" data-testid="register-kyb-error">
                   <AlertCircle className="w-5 h-5 flex-shrink-0" />
@@ -369,15 +372,15 @@ export const RegisterPage = () => {
               )}
               <form onSubmit={handleStep2} className="space-y-4">
                 <div className="space-y-2">
-                  <Label>Numéro de SIRET *</Label>
+                  <Label>{t('auth.siretNumber', "Numéro de SIRET *")}</Label>
                   <div className="flex gap-2">
                     <Input value={siret} onChange={(e) => { setSiret(e.target.value); setSiretValid(null); setError(''); }} placeholder="123 456 789 00012" required data-testid="register-siret-input" className={`h-12 bg-[#0A0A0B] flex-1 ${siretValid === true ? 'border-green-500' : siretValid === false ? 'border-red-500' : 'border-[#27272A]'}`} />
                     <Button type="button" onClick={handleVerifySiret} disabled={siretLoading || siret.replace(/\s/g, '').length < 14} variant="outline" className="h-12 border-[#27272A] px-4" data-testid="verify-siret-btn">
                       {siretLoading ? '...' : 'Vérifier'}
                     </Button>
                   </div>
-                  {siretValid === true && <p className="text-xs text-green-400">SIRET vérifié</p>}
-                  {siretValid === false && <p className="text-xs text-red-400">SIRET invalide — corrigez et revérifiez</p>}
+                  {siretValid === true && <p className="text-xs text-green-400">{t('auth.siretValid', "SIRET vérifié")}</p>}
+                  {siretValid === false && <p className="text-xs text-red-400">{t('auth.siretInvalid', "SIRET invalide — corrigez et revérifiez")}</p>}
                 </div>
                 <div className="space-y-2">
                   <Label>Nom de l'entreprise *</Label>
@@ -388,13 +391,13 @@ export const RegisterPage = () => {
                   <Input value={tvaIntra} onChange={(e) => setTvaIntra(e.target.value)} placeholder="FR12345678901" data-testid="register-tva-input" className="h-12 bg-[#0A0A0B] border-[#27272A]" />
                 </div>
                 <div className="space-y-2">
-                  <Label>Adresse du siège *</Label>
+                  <Label>{t('auth.hqAddress', "Adresse du siège *")}</Label>
                   <Input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="12 Rue de la Logistique, 75008 Paris" required data-testid="register-address-input" className="h-12 bg-[#0A0A0B] border-[#27272A]" />
                 </div>
                 <Button type="submit" disabled={loading || !canSubmitStep2} data-testid="register-kyb-submit" className={`w-full h-12 rounded-xl font-semibold ${canSubmitStep2 ? 'bg-[#0066FF] hover:bg-[#0052CC] text-white' : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'}`}>
                   {loading ? 'Validation...' : 'Valider et activer l\'essai →'}
                 </Button>
-                <p className="text-[10px] text-zinc-600 text-center">Redirection Stripe — CB requise, débit 0€ pendant 30 jours.</p>
+                <p className="text-[10px] text-zinc-600 text-center">{t('auth.stripeRedirect', "Redirection Stripe — CB requise, débit 0€ pendant 30 jours.")}</p>
               </form>
             </>
           )}
@@ -403,7 +406,7 @@ export const RegisterPage = () => {
             <div className="text-center py-8">
               <div className="w-10 h-10 border-2 border-[#0066FF] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
               <p className="text-white font-semibold">Redirection vers Stripe...</p>
-              <p className="text-xs text-zinc-500 mt-2">Activation de votre essai gratuit de 30 jours.</p>
+              <p className="text-xs text-zinc-500 mt-2">{t('auth.trialActivation', "Activation de votre essai gratuit de 30 jours.")}</p>
             </div>
           )}
         </div>

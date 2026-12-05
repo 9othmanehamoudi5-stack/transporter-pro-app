@@ -4,6 +4,7 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { trackingApi } from '../services/api';
+import { useI18n } from '../i18n/index';
 import { 
   Truck, Package, CheckCircle, Clock, MapPin, 
   AlertTriangle, Shield, Loader2 
@@ -35,6 +36,7 @@ const statusSteps = [
 const statusOrder = ['pending', 'assigned', 'in_transit', 'delivered'];
 
 export const ClientPortal = () => {
+  const { t } = useI18n();
   const { trackingId } = useParams();
   const [delivery, setDelivery] = useState(null);
   const [mapExpanded, setMapExpanded] = React.useState(false);
@@ -92,7 +94,7 @@ export const ClientPortal = () => {
           {loading ? (
             <div className="flex flex-col items-center py-12">
               <Loader2 className="w-10 h-10 animate-spin text-[#0066FF] mb-4" />
-              <p className="text-zinc-400">Recherche de votre colis...</p>
+              <p className="text-zinc-400">{t('cp.searching', "Recherche de votre colis...")}</p>
             </div>
           ) : error ? (
             <div className="flex flex-col items-center py-12">
@@ -106,7 +108,7 @@ export const ClientPortal = () => {
             <>
               {/* Tracking ID */}
               <div className="text-center mb-6">
-                <p className="text-sm text-zinc-400">Numéro de suivi</p>
+                <p className="text-sm text-zinc-400">{t('cp.trackingNumber', "Numéro de suivi")}</p>
                 <p className="text-xl font-mono font-bold text-[#0066FF]" data-testid="tracking-id">
                   {delivery.tracking_id}
                 </p>

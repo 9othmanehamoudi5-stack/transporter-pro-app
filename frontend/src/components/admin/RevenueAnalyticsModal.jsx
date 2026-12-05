@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useI18n } from '../../i18n/index';
 import {
   Dialog,
   DialogContent,
@@ -44,6 +45,7 @@ export const RevenueAnalyticsModal = ({
   hasFeature,
   getRestrictionMessage,
 }) => {
+  const { t } = useI18n();
   const [filter, setFilter] = useState('all'); // all | paid | pending
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -201,7 +203,7 @@ export const RevenueAnalyticsModal = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-500/10 via-[#16161B] to-[#121216] border border-emerald-500/20">
               <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
-                <span>CA Encaissé (Mois)</span>
+                <span>{t('ram.caMonth', "CA Encaissé (Mois)")}</span>
                 <span className="p-1 rounded-md bg-emerald-500/20 text-emerald-400">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
@@ -216,7 +218,7 @@ export const RevenueAnalyticsModal = ({
 
             <div className="p-4 rounded-xl bg-gradient-to-br from-amber-500/10 via-[#16161B] to-[#121216] border border-amber-500/20">
               <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
-                <span>Pont de Trésorerie</span>
+                <span>{t('ram.bridge', "Pont de Trésorerie")}</span>
                 <span className="p-1 rounded-md bg-amber-500/20 text-amber-400">
                   <Clock className="w-3.5 h-3.5" />
                 </span>
@@ -250,7 +252,7 @@ export const RevenueAnalyticsModal = ({
                 </span>
               </div>
               <p className="text-2xl font-bold font-mono text-purple-400">{recoveryRate} %</p>
-              <p className="text-[11px] text-zinc-500 mt-1">DSO moyen : 3.2 jours</p>
+              <p className="text-[11px] text-zinc-500 mt-1">{t('ram.dso', "DSO moyen : 3.2 jours")}</p>
             </div>
           </div>
 
@@ -326,7 +328,7 @@ export const RevenueAnalyticsModal = ({
           <div className="bg-[#141419] border border-[#27272A] rounded-2xl overflow-hidden">
             <div className="p-4 border-b border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#18181E]">
               <div className="flex items-center gap-2">
-                <h4 className="font-semibold text-sm text-white">Détail des Factures & Livraisons</h4>
+                <h4 className="font-semibold text-sm text-white">{t('ram.detailInvoices', "Détail des Factures & Livraisons")}</h4>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">
                   {filteredInvoices.length}
                 </span>
@@ -449,7 +451,7 @@ export const RevenueAnalyticsModal = ({
 
         {/* Footer */}
         <div className="p-4 border-t border-[#27272A] bg-[#121216] flex items-center justify-between flex-shrink-0 text-xs text-zinc-400">
-          <span>Transporter-Pro Factur-X & Trésorerie Sécurisée</span>
+          <span>{t('ram.securized', "Transporter-Pro Factur-X & Trésorerie Sécurisée")}</span>
           <Button variant="outline" size="sm" onClick={onClose} className="border-[#27272A]">
             Fermer
           </Button>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { X, Truck, Package, User, MapPin, Eye, CheckCircle2, Clock, AlertTriangle } from 'lucide-react';
+import { useI18n } from '../../i18n/index';
 
 /**
  * AccessibleListView
@@ -7,6 +8,7 @@ import { X, Truck, Package, User, MapPin, Eye, CheckCircle2, Clock, AlertTriangl
  * Permet d'explorer et sélectionner chaque camion et mission de la flotte sans souris ni 3D.
  */
 export const AccessibleListView = ({ isOpen, onClose, deliveries = [], drivers = [], onSelect }) => {
+  const { t } = useI18n();
   const dialogRef = useRef(null);
   const firstItemRef = useRef(null);
 
@@ -70,7 +72,7 @@ export const AccessibleListView = ({ isOpen, onClose, deliveries = [], drivers =
             <table className="w-full text-left text-xs" role="table">
               <thead className="text-[11px] uppercase tracking-wider text-zinc-500 border-b border-[#27272A]">
                 <tr>
-                  <th scope="col" className="pb-3 pl-2">Réf. Tracking</th>
+                  <th scope="col" className="pb-3 pl-2">{t('mini.refTracking', "Réf. Tracking")}</th>
                   <th scope="col" className="pb-3">Chauffeur</th>
                   <th scope="col" className="pb-3">Statut</th>
                   <th scope="col" className="pb-3">Destination</th>
