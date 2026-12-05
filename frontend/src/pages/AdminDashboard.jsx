@@ -184,7 +184,7 @@ export const AdminDashboard = () => {
       setDeliveries(FALLBACK_DELIVERIES);
       setDrivers(FALLBACK_DRIVERS);
       setStats(FALLBACK_STATS);
-      setCashFlow(FALLBACK_CASH_FLOW);
+      setCashFlow(FALLBACK_CASHFLOW);
       setInvoices(FALLBACK_INVOICES);
       setNotifications(FALLBACK_NOTIFICATIONS);
       setEcoSummary(FALLBACK_ECO_SUMMARY);
@@ -278,7 +278,7 @@ export const AdminDashboard = () => {
       console.warn('Backend non joignable, maintien fluide du mode local/démo:', error);
       // Mode autonome démo : ne pas spammer d'erreur réseau
       setStats(prev => prev || FALLBACK_STATS);
-      setCashFlow(prev => prev || FALLBACK_CASH_FLOW);
+      setCashFlow(prev => prev || FALLBACK_CASHFLOW);
       setDeliveries(prev => (prev && prev.length > 0) ? prev : FALLBACK_DELIVERIES);
       setInvoices(prev => (prev && prev.length > 0) ? prev : FALLBACK_INVOICES);
       setDrivers(prev => (prev && prev.length > 0) ? prev : FALLBACK_DRIVERS);

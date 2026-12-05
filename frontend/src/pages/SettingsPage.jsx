@@ -758,6 +758,7 @@ const ActivitySection = () => {
 
 // ---------------- RGPD SECTION ----------------
 const PrivacyRgpdSection = () => {
+  const { t } = useI18n();
   const [exporting, setExporting] = useState(false);
   const [deleting, setDeleting] = useState(false);
 

@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { deliveriesApi } from '../../services/api';
 import { toast } from 'sonner';
+import { useI18n } from '../../i18n/index';
 
 /**
  * ObjectDrawer
@@ -14,6 +15,7 @@ import { toast } from 'sonner';
  * - Téléchargement e-CMR PDF direct
  */
 export const ObjectDrawer = ({ selectedObject, onClose }) => {
+  const { t } = useI18n();
   const drawerRef = useRef(null);
   const closeBtnRef = useRef(null);
 
