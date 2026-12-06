@@ -7,13 +7,13 @@ import { reopenConsent } from '../services/consent';
 const Footer = () => {
   const { t } = useI18n();
   return (
-  <footer className="border-t border-white/[0.06] bg-[#0A0A0E] py-12 px-6" data-testid="footer">
+  <footer className="border-t border-white/[0.08] bg-black/70 backdrop-blur-2xl py-12 px-6" data-testid="footer">
     <div className="max-w-6xl mx-auto">
       <div className="flex flex-col md:flex-row items-start justify-between gap-8 mb-8">
         {/* Brand */}
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-7 h-7 bg-[#0066FF] rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20">
+            <div className="w-7 h-7 bg-[#007AFF] rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20">
               <Truck className="w-3.5 h-3.5 text-white" />
             </div>
             <span className="font-bold text-white text-base tracking-tight">Transporter-Pro</span>

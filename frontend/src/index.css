@@ -34,15 +34,41 @@
 
 body {
   margin: 0;
-  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  /* Style Apple : pile de polices système (San Francisco / -apple-system) */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #0A0A0B;
-  color: #FFFFFF;
+  text-rendering: optimizeLegibility;
+  /* Thème sombre Apple (macOS dark) */
+  background-color: #000000;
+  color: #F5F5F7;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Cabinet Grotesk', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Hiérarchie typographique Apple : titre gras, sous-titre gris */
+p, span, li, td, th, label, button, a {
+  transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, opacity 0.2s ease-in-out;
+}
+
+/* Transitions douces Apple (200-300ms, ease-in-out) sur les éléments interactifs */
+button, a, [role="button"], input, select {
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, opacity 0.25s ease-in-out, box-shadow 0.25s ease-in-out, transform 0.2s ease-in-out;
+}
+
+/* Feedback au tap style Apple : léger scale au clic */
+button:active:not(:disabled), [role="button"]:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Focus ring Apple (bleu système) */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.4);
+  border-radius: 8px;
 }
 
 code, .font-mono {
@@ -74,18 +100,18 @@ input[type="range"]::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #0066FF;
+  background: #007AFF;
   border: 2px solid #000;
-  box-shadow: 0 0 8px rgba(0, 102, 255, 0.4);
+  box-shadow: 0 0 8px rgba(0, 122, 255, 0.4);
   cursor: pointer;
 }
 input[type="range"]::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #0066FF;
+  background: #007AFF;
   border: 2px solid #000;
-  box-shadow: 0 0 8px rgba(0, 102, 255, 0.4);
+  box-shadow: 0 0 8px rgba(0, 122, 255, 0.4);
   cursor: pointer;
 }
 
@@ -107,31 +133,32 @@ input[type="range"]::-moz-range-thumb {
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 100%;
+    /* Palette sombre style Apple (macOS dark) */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 96%;
     --card: 0 0% 7%;
-    --card-foreground: 0 0% 100%;
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 217 100% 50%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 211 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 0 0% 15%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 16%;
     --muted-foreground: 0 0% 64%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --accent: 0 0% 14%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 76% 51%;
     --destructive-foreground: 0 0% 100%;
     --border: 0 0% 0% / 0;
-    --input: 0 0% 15%;
-    --ring: 217 100% 50%;
-    --chart-1: 217 100% 50%;
+    --input: 0 0% 16%;
+    --ring: 211 100% 50%;
+    --chart-1: 211 100% 50%;
     --chart-2: 142 71% 45%;
-    --chart-3: 0 84% 60%;
-    --chart-4: 43 74% 49%;
+    --chart-3: 0 76% 51%;
+    --chart-4: 43 91% 58%;
     --chart-5: 280 65% 60%;
-    --radius: 0.75rem;
+    --radius: 12px;
   }
 }
 
@@ -154,10 +181,10 @@ input[type="range"]::-moz-range-thumb {
   border-color: #27272A !important;
 }
 
-.border.border-\[\\#0066FF\],
-[class*="border-[#0066FF]"].border {
+.border.border-\[\\#007AFF\],
+[class*="border-[#007AFF]"].border {
   border-width: 1px !important;
-  border-color: #0066FF !important;
+  border-color: #007AFF !important;
 }
 
 /* Sidebar specific borders */
@@ -193,8 +220,8 @@ input.border,
 }
 
 /* Ring for popular plan */
-.ring-1.ring-\[\\#0066FF\] {
-  --tw-ring-color: #0066FF !important;
+.ring-1.ring-\[\\#007AFF\] {
+  --tw-ring-color: #007AFF !important;
 }
 
 /* Remove all other default borders */
@@ -230,14 +257,14 @@ table, thead, tbody, tr, td, th {
 
 /* Status colors */
 .status-pending { color: #F5A623; }
-.status-assigned { color: #0066FF; }
-.status-in_transit { color: #0066FF; }
+.status-assigned { color: #007AFF; }
+.status-in_transit { color: #007AFF; }
 .status-delivered { color: #34C759; }
 .status-failed { color: #FF3B30; }
 
 .bg-status-pending { background-color: rgba(245, 166, 35, 0.15); }
-.bg-status-assigned { background-color: rgba(0, 102, 255, 0.15); }
-.bg-status-in_transit { background-color: rgba(0, 102, 255, 0.15); }
+.bg-status-assigned { background-color: rgba(0, 122, 255, 0.15); }
+.bg-status-in_transit { background-color: rgba(0, 122, 255, 0.15); }
 .bg-status-delivered { background-color: rgba(52, 199, 89, 0.15); }
 .bg-status-failed { background-color: rgba(255, 59, 48, 0.15); }
 
@@ -299,8 +326,8 @@ table, thead, tbody, tr, td, th {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 8px rgba(0, 102, 255, 0.4); }
-  50% { box-shadow: 0 0 20px rgba(0, 102, 255, 0.7); }
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 122, 255, 0.4); }
+  50% { box-shadow: 0 0 20px rgba(0, 122, 255, 0.7); }
 }
 
 .custom-truck-marker {

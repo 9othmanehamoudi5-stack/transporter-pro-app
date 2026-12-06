@@ -169,11 +169,11 @@ export const RevenueAnalyticsModal = ({
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-4xl max-h-[92vh] bg-[#0E0E11] border border-[#27272A] text-white p-0 overflow-hidden flex flex-col shadow-2xl">
+      <DialogContent className="max-w-4xl max-h-[92vh] bg-[#1C1C1E] border border-white/[0.08] text-white p-0 overflow-hidden flex flex-col shadow-2xl backdrop-blur-2xl rounded-[20px]">
         {/* Header with CRM Banner style */}
-        <div className="p-6 border-b border-[#27272A] bg-gradient-to-r from-[#1A1A24] via-[#12121A] to-[#0E0E11] flex items-center justify-between flex-shrink-0">
+        <div className="p-6 border-b border-white/[0.08] bg-[#1C1C1E]/80 backdrop-blur-2xl flex items-center justify-between flex-shrink-0">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/30 text-[#0066FF] text-xs font-semibold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#007AFF]/15 border border-[#007AFF]/30 text-[#007AFF] text-xs font-semibold uppercase tracking-wider mb-2">
               <TrendingUp className="w-3.5 h-3.5" />
               CRM Business & Trésorerie
             </div>
@@ -189,7 +189,7 @@ export const RevenueAnalyticsModal = ({
               size="sm"
               variant="outline"
               onClick={handleExportCSV}
-              className="border-[#27272A] bg-[#1A1A1E] hover:bg-[#27272A] text-zinc-300 text-xs flex items-center gap-1.5"
+              className="border-[#3A3A3C] bg-[#2C2C2E] hover:bg-[#3A3A3C] text-zinc-300 text-xs flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
               Export CSV
@@ -201,7 +201,7 @@ export const RevenueAnalyticsModal = ({
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* KPI Cards Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-500/10 via-[#16161B] to-[#121216] border border-emerald-500/20">
+            <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-500/10 via-[#2C2C2E] to-[#121216] border border-emerald-500/20">
               <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
                 <span>{t('ram.caMonth', "CA Encaissé (Mois)")}</span>
                 <span className="p-1 rounded-md bg-emerald-500/20 text-emerald-400">
@@ -216,7 +216,7 @@ export const RevenueAnalyticsModal = ({
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-gradient-to-br from-amber-500/10 via-[#16161B] to-[#121216] border border-amber-500/20">
+            <div className="p-4 rounded-xl bg-gradient-to-br from-amber-500/10 via-[#2C2C2E] to-[#121216] border border-amber-500/20">
               <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
                 <span>{t('ram.bridge', "Pont de Trésorerie")}</span>
                 <span className="p-1 rounded-md bg-amber-500/20 text-amber-400">
@@ -231,7 +231,7 @@ export const RevenueAnalyticsModal = ({
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-gradient-to-br from-blue-500/10 via-[#16161B] to-[#121216] border border-blue-500/20">
+            <div className="p-4 rounded-xl bg-gradient-to-br from-blue-500/10 via-[#2C2C2E] to-[#121216] border border-blue-500/20">
               <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
                 <span>Factures Factur-X</span>
                 <span className="p-1 rounded-md bg-blue-500/20 text-blue-400">
@@ -244,7 +244,7 @@ export const RevenueAnalyticsModal = ({
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-gradient-to-br from-purple-500/10 via-[#16161B] to-[#121216] border border-purple-500/20">
+            <div className="p-4 rounded-xl bg-gradient-to-br from-purple-500/10 via-[#2C2C2E] to-[#121216] border border-purple-500/20">
               <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
                 <span>Taux de Recouvrement</span>
                 <span className="p-1 rounded-md bg-purple-500/20 text-purple-400">
@@ -257,11 +257,11 @@ export const RevenueAnalyticsModal = ({
           </div>
 
           {/* CRM Chart Section (Marketing / Business style) */}
-          <div className="bg-[#141419] border border-[#27272A] rounded-2xl p-5 shadow-inner">
+          <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl p-5 shadow-inner">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <h4 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#0066FF]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#007AFF]" />
                   Évolution Financière Journalière (14 derniers jours)
                 </h4>
                 <p className="text-xs text-zinc-400 mt-0.5">
@@ -270,7 +270,7 @@ export const RevenueAnalyticsModal = ({
               </div>
               <div className="flex items-center gap-3 text-xs">
                 <span className="flex items-center gap-1.5 text-zinc-300">
-                  <span className="w-3 h-3 rounded-sm bg-[#0066FF]" /> Facturé (€)
+                  <span className="w-3 h-3 rounded-sm bg-[#007AFF]" /> Facturé (€)
                 </span>
                 <span className="flex items-center gap-1.5 text-zinc-300">
                   <span className="w-3 h-3 rounded-sm bg-[#10B981]" /> Encaissé (€)
@@ -286,20 +286,20 @@ export const RevenueAnalyticsModal = ({
                 <ComposedChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                   <defs>
                     <linearGradient id="barFactureGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#0066FF" stopOpacity={0.9} />
-                      <stop offset="100%" stopColor="#0066FF" stopOpacity={0.4} />
+                      <stop offset="0%" stopColor="#007AFF" stopOpacity={0.9} />
+                      <stop offset="100%" stopColor="#007AFF" stopOpacity={0.4} />
                     </linearGradient>
                     <linearGradient id="barEncaisseGrad" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="#10B981" stopOpacity={0.9} />
                       <stop offset="100%" stopColor="#10B981" stopOpacity={0.4} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fill: '#A1A1AA', fontSize: 11 }} axisLine={{ stroke: '#27272A' }} />
-                  <YAxis tick={{ fill: '#A1A1AA', fontSize: 11 }} axisLine={{ stroke: '#27272A' }} unit="€" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#3A3A3C" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fill: '#A1A1AA', fontSize: 11 }} axisLine={{ stroke: '#3A3A3C' }} />
+                  <YAxis tick={{ fill: '#A1A1AA', fontSize: 11 }} axisLine={{ stroke: '#3A3A3C' }} unit="€" />
                   <Tooltip
                     contentStyle={{
-                      background: '#18181B',
+                      background: '#2C2C2E',
                       border: '1px solid #3F3F46',
                       borderRadius: '12px',
                       color: '#fff',
@@ -325,8 +325,8 @@ export const RevenueAnalyticsModal = ({
           </div>
 
           {/* Transactions / Invoices Table */}
-          <div className="bg-[#141419] border border-[#27272A] rounded-2xl overflow-hidden">
-            <div className="p-4 border-b border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#18181E]">
+          <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl overflow-hidden">
+            <div className="p-4 border-b border-[#3A3A3C] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#2C2C2E]">
               <div className="flex items-center gap-2">
                 <h4 className="font-semibold text-sm text-white">{t('ram.detailInvoices', "Détail des Factures & Livraisons")}</h4>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">
@@ -334,11 +334,11 @@ export const RevenueAnalyticsModal = ({
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="flex rounded-lg bg-[#0E0E11] p-1 border border-[#27272A] text-xs">
+                <div className="flex rounded-lg bg-[#1C1C1E] p-1 border border-[#3A3A3C] text-xs">
                   <button
                     onClick={() => setFilter('all')}
                     className={`px-2.5 py-1 rounded-md transition-colors ${
-                      filter === 'all' ? 'bg-[#0066FF] text-white font-medium' : 'text-zinc-400 hover:text-white'
+                      filter === 'all' ? 'bg-[#007AFF] text-white font-medium' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
                     Toutes
@@ -369,7 +369,7 @@ export const RevenueAnalyticsModal = ({
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#121216] text-zinc-400 uppercase text-[10px] tracking-wider border-b border-[#27272A]">
+                <thead className="bg-[#121216] text-zinc-400 uppercase text-[10px] tracking-wider border-b border-[#3A3A3C]">
                   <tr>
                     <th className="px-4 py-3">N° Facture</th>
                     <th className="px-4 py-3">Livraison / Client</th>
@@ -378,7 +378,7 @@ export const RevenueAnalyticsModal = ({
                     <th className="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#27272A]">
+                <tbody className="divide-y divide-[#3A3A3C]">
                   {filteredInvoices.length === 0 ? (
                     <tr>
                       <td colSpan={5} className="px-4 py-8 text-center text-zinc-500">
@@ -391,7 +391,7 @@ export const RevenueAnalyticsModal = ({
                     const invNum = inv.invoice_number || inv.invoice_id || inv.id;
                     const isPaid = inv.status === 'paid' || inv.factur_x_status === 'paid';
                     return (
-                      <tr key={invId} className="hover:bg-[#1A1A22] transition-colors">
+                      <tr key={invId} className="hover:bg-[#2C2C2E] transition-colors">
                         <td className="px-4 py-3 font-mono font-medium text-white">{invNum}</td>
                         <td className="px-4 py-3">
                           <p className="text-zinc-200 font-medium">{inv.client_name || 'Client e-CMR'}</p>
@@ -424,7 +424,7 @@ export const RevenueAnalyticsModal = ({
                                 generateInvoicePDF(inv);
                                 toast.success(`PDF ${invNum} téléchargé`);
                               }}
-                              className="h-7 text-xs border-[#27272A] bg-[#1A1A1E] text-zinc-300 hover:text-white"
+                              className="h-7 text-xs border-[#3A3A3C] bg-[#2C2C2E] text-zinc-300 hover:text-white"
                             >
                               <FileText className="w-3 h-3 mr-1" /> PDF
                             </Button>
@@ -450,9 +450,9 @@ export const RevenueAnalyticsModal = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-[#27272A] bg-[#121216] flex items-center justify-between flex-shrink-0 text-xs text-zinc-400">
+        <div className="p-4 border-t border-[#3A3A3C] bg-[#121216] flex items-center justify-between flex-shrink-0 text-xs text-zinc-400">
           <span>{t('ram.securized', "Transporter-Pro Factur-X & Trésorerie Sécurisée")}</span>
-          <Button variant="outline" size="sm" onClick={onClose} className="border-[#27272A]">
+          <Button variant="outline" size="sm" onClick={onClose} className="border-[#3A3A3C]">
             Fermer
           </Button>
         </div>

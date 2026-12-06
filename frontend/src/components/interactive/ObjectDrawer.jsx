@@ -69,10 +69,10 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
       role="dialog"
       aria-modal="true"
       aria-label={`Détails de la mission ${trackingId}`}
-      className="fixed inset-y-0 right-0 z-50 w-full sm:w-[420px] bg-[#0E0E11]/95 backdrop-blur-xl border-l border-[#27272A] shadow-2xl flex flex-col transform transition-transform duration-300 ease-out"
+      className="fixed inset-y-0 right-0 z-50 w-full sm:w-[420px] bg-[#1C1C1E]/95 backdrop-blur-xl border-l border-[#3A3A3C] shadow-2xl flex flex-col transform transition-transform duration-300 ease-out"
     >
       {/* Header */}
-      <div className="p-5 border-b border-[#27272A] flex items-center justify-between">
+      <div className="p-5 border-b border-[#3A3A3C] flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 border border-[#0066FF]/30 flex items-center justify-center text-[#0066FF]">
             <Truck className="w-5 h-5" />
@@ -94,7 +94,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
           ref={closeBtnRef}
           onClick={onClose}
           aria-label="Fermer le volet de détail (Échap)"
-          className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#1A1A1E] transition-colors"
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#2C2C2E] transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -103,7 +103,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
       {/* Body scrollable */}
       <div className="flex-1 overflow-y-auto p-5 space-y-5">
         {/* Statut Badge */}
-        <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#141418] border border-[#27272A]">
+        <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#1C1C1E] border border-[#3A3A3C]">
           <span className="text-xs text-zinc-400">{t('od.statusLabel', 'Statut opérationnel :')}</span>
           <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${statusInfo.color}`}>
             <span className="w-1.5 h-1.5 rounded-full bg-current" />
@@ -112,7 +112,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
         </div>
 
         {/* Chauffeur Assigné */}
-        <div className="p-4 rounded-xl bg-[#141418] border border-[#27272A] space-y-3">
+        <div className="p-4 rounded-xl bg-[#1C1C1E] border border-[#3A3A3C] space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs uppercase tracking-wider text-zinc-500 font-medium">{t('od.driverVehicle', 'Chauffeur & Véhicule')}</span>
             <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-mono">
@@ -121,7 +121,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#1A1A1E] border border-[#27272A] flex items-center justify-center text-zinc-300">
+            <div className="w-10 h-10 rounded-full bg-[#2C2C2E] border border-[#3A3A3C] flex items-center justify-center text-zinc-300">
               <User className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
@@ -140,13 +140,13 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
         </div>
 
         {/* Itinéraire Transport */}
-        <div className="p-4 rounded-xl bg-[#141418] border border-[#27272A] space-y-3">
+        <div className="p-4 rounded-xl bg-[#1C1C1E] border border-[#3A3A3C] space-y-3">
           <span className="text-xs uppercase tracking-wider text-zinc-500 font-medium block">{t('od.routeTitle', "Parcours d'expédition")}</span>
           <div className="relative pl-6 space-y-4">
             <div className="absolute left-2.5 top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#0066FF] to-emerald-500" />
             <div>
               <div className="flex items-center gap-1.5 text-xs text-zinc-400 mb-0.5">
-                <MapPin className="w-3.5 h-3.5 text-[#0066FF] -ml-5 bg-[#141418] rounded-full" />
+                <MapPin className="w-3.5 h-3.5 text-[#0066FF] -ml-5 bg-[#1C1C1E] rounded-full" />
                 <span>{t('od.senderLabel', 'Expéditeur / Dépôt :')}</span>
               </div>
               <p className="text-xs font-medium text-white">
@@ -155,7 +155,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
             </div>
             <div>
               <div className="flex items-center gap-1.5 text-xs text-zinc-400 mb-0.5">
-                <MapPin className="w-3.5 h-3.5 text-emerald-400 -ml-5 bg-[#141418] rounded-full" />
+                <MapPin className="w-3.5 h-3.5 text-emerald-400 -ml-5 bg-[#1C1C1E] rounded-full" />
                 <span>{t('od.recipientLabel', 'Destinataire final :')}</span>
               </div>
               <p className="text-xs font-medium text-white">
@@ -166,24 +166,24 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
         </div>
 
         {/* Marchandises & Détails */}
-        <div className="p-4 rounded-xl bg-[#141418] border border-[#27272A] space-y-2.5">
+        <div className="p-4 rounded-xl bg-[#1C1C1E] border border-[#3A3A3C] space-y-2.5">
           <span className="text-xs uppercase tracking-wider text-zinc-500 font-medium block">{t('od.cargoTitle', 'Détails Marchandises')}</span>
           <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="p-2.5 rounded-lg bg-[#0E0E11] border border-[#27272A]/70">
+            <div className="p-2.5 rounded-lg bg-[#1C1C1E] border border-[#3A3A3C]/70">
               <span className="text-zinc-500 block text-[11px]">{t('od.packageType', 'Type de colis')}</span>
               <span className="text-zinc-200 font-medium">{mission.package_type || 'Palettes Euro 80x120'}</span>
             </div>
-            <div className="p-2.5 rounded-lg bg-[#0E0E11] border border-[#27272A]/70">
+            <div className="p-2.5 rounded-lg bg-[#1C1C1E] border border-[#3A3A3C]/70">
               <span className="text-zinc-500 block text-[11px]">{t('od.totalWeight', 'Poids total')}</span>
               <span className="text-zinc-200 font-mono font-medium">{mission.weight ? `${mission.weight} kg` : '1 450 kg'}</span>
             </div>
-            <div className="p-2.5 rounded-lg bg-[#0E0E11] border border-[#27272A]/70">
+            <div className="p-2.5 rounded-lg bg-[#1C1C1E] border border-[#3A3A3C]/70">
               <span className="text-zinc-500 block text-[11px]">{t('od.facturX', 'Facturation Factur-X')}</span>
               <span className="text-emerald-400 font-mono font-semibold">
                 {mission.price ? `${mission.price} € HT` : '380,00 € HT'}
               </span>
             </div>
-            <div className="p-2.5 rounded-lg bg-[#0E0E11] border border-[#27272A]/70">
+            <div className="p-2.5 rounded-lg bg-[#1C1C1E] border border-[#3A3A3C]/70">
               <span className="text-zinc-500 block text-[11px]">{t('od.legal', 'Conformité légale')}</span>
               <span className="text-blue-400 font-medium">{t('od.ecmrArt6', 'e-CMR Art. 6')}</span>
             </div>
@@ -192,7 +192,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
       </div>
 
       {/* Footer Actions */}
-      <div className="p-5 border-t border-[#27272A] bg-[#0E0E11] space-y-2">
+      <div className="p-5 border-t border-[#3A3A3C] bg-[#1C1C1E] space-y-2">
         <button
           type="button"
           onClick={handleDownloadEcmr}
@@ -204,7 +204,7 @@ export const ObjectDrawer = ({ selectedObject, onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          className="w-full py-2.5 px-4 rounded-xl border border-[#27272A] hover:bg-[#1A1A1E] text-zinc-400 hover:text-white font-medium text-xs transition-colors"
+          className="w-full py-2.5 px-4 rounded-xl border border-[#3A3A3C] hover:bg-[#2C2C2E] text-zinc-400 hover:text-white font-medium text-xs transition-colors"
         >
           Fermer (Échap)
         </button>

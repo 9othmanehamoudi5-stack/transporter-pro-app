@@ -111,7 +111,7 @@ export const InteractiveHub = ({
       {/* 1. BARRE SUPÉRIEURE FLOTTANTE (Style Novalis Header) */}
       <div className="relative z-20 mb-3 flex flex-col md:flex-row md:items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white/85 backdrop-blur-xl border border-white/60 shadow-lg text-zinc-800">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#0066FF] flex items-center justify-center text-white font-black text-sm shadow-md shadow-blue-500/20">
+          <div className="w-9 h-9 rounded-xl bg-[#007AFF] flex items-center justify-center text-white font-black text-sm shadow-md shadow-blue-500/20">
             TP
           </div>
           <div>
@@ -163,7 +163,7 @@ export const InteractiveHub = ({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-200 text-xs font-semibold shadow-sm transition-all"
               title={isFullscreen ? "Restaurer le menu latéral" : "Agrandir en plein écran (rétracter le menu)"}
             >
-              {isFullscreen ? <Minimize2 className="w-4 h-4 text-[#0066FF]" /> : <Maximize2 className="w-4 h-4 text-[#0066FF]" />}
+              {isFullscreen ? <Minimize2 className="w-4 h-4 text-[#007AFF]" /> : <Maximize2 className="w-4 h-4 text-[#007AFF]" />}
               <span className="hidden sm:inline">{isFullscreen ? t('i3d.reduce', 'Réduire') : t('i3d.fullscreen', 'Grand Écran')}</span>
             </button>
           )}
@@ -213,7 +213,7 @@ export const InteractiveHub = ({
             className="absolute top-4 left-4 z-10 px-3.5 py-2.5 rounded-2xl bg-white/95 backdrop-blur-xl border border-white/80 shadow-2xl text-zinc-800 text-xs font-bold flex items-center gap-2 hover:bg-white transition-all"
             title="Ouvrir le volet flotte"
           >
-            <div className="w-6 h-6 rounded-lg bg-[#0066FF] flex items-center justify-center text-white text-[11px] font-black">TP</div>
+            <div className="w-6 h-6 rounded-lg bg-[#007AFF] flex items-center justify-center text-white text-[11px] font-black">TP</div>
             <span>{t('i3d.fleet', 'Flotte')} ({activeDriversList.length})</span>
             <ChevronRight className="w-4 h-4 text-zinc-400" />
           </button>
@@ -222,7 +222,7 @@ export const InteractiveHub = ({
             {/* Header Entreprise avec bouton rétracter */}
             <div className="pb-3 border-b border-zinc-100 flex items-start justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0066FF] to-blue-700 flex items-center justify-center text-white font-black text-base shadow-md shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#007AFF] to-blue-700 flex items-center justify-center text-white font-black text-base shadow-md shrink-0">
                   TP
                 </div>
                 <div className="flex-1 min-w-0">
@@ -255,7 +255,7 @@ export const InteractiveHub = ({
                 <span className="text-[10px] text-zinc-500 block">{t('i3d.activeDrivers', 'Chauffeurs actifs')}</span>
                 <span className="font-bold text-zinc-900 text-sm">8 <span className="text-[11px] text-zinc-400 font-normal">/ 10</span></span>
                 <div className="w-full bg-zinc-200 h-1 rounded-full mt-1.5 overflow-hidden">
-                  <div className="bg-[#0066FF] h-full rounded-full" style={{ width: '80%' }} />
+                  <div className="bg-[#007AFF] h-full rounded-full" style={{ width: '80%' }} />
                 </div>
               </div>
               <div className="p-2 rounded-xl bg-zinc-50 border border-zinc-100">
@@ -385,7 +385,7 @@ export const InteractiveHub = ({
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleDownloadEcmr}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold shadow-md shadow-blue-500/20 transition-all active:scale-[0.98]"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#007AFF] hover:bg-[#0055D4] text-white text-xs font-semibold shadow-md shadow-blue-500/20 transition-all active:scale-[0.98]"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>{t('i3d.ecmrPdf', 'e-CMR PDF')}</span>

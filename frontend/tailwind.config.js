@@ -10,9 +10,22 @@ module.exports = {
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			sm: 'calc(var(--radius) - 4px)',
+  			apple: '10px',
+  			'apple-card': '16px'
   		},
   		colors: {
+  			apple: {
+  				blue: '#007AFF',
+  				'blue-dark': '#0055D4',
+  				'blue-darker': '#0047B3',
+  				bg: '#000000',
+  				surface: '#1C1C1E',
+  				surface2: '#2C2C2E',
+  				separator: 'rgba(255,255,255,0.08)',
+  				text: '#F5F5F7',
+  				'text-secondary': '#8E8E93'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

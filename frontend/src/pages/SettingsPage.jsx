@@ -78,10 +78,10 @@ const ProfileSection = ({ user, company }) => {
       : { label: user?.subscription_status || '—', cls: 'bg-zinc-500/10 text-zinc-400 border-zinc-500/30' };
 
   return (
-    <div className="bg-[#121214] border border-[#27272A] rounded-2xl overflow-hidden">
-      <div className="p-6 border-b border-[#27272A] flex items-center gap-3">
-        <div className="w-10 h-10 bg-[#0066FF]/10 rounded-xl flex items-center justify-center">
-          <UserIcon className="w-5 h-5 text-[#0066FF]" />
+    <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl overflow-hidden">
+      <div className="p-6 border-b border-[#3A3A3C] flex items-center gap-3">
+        <div className="w-10 h-10 bg-[#007AFF]/10 rounded-xl flex items-center justify-center">
+          <UserIcon className="w-5 h-5 text-[#007AFF]" />
         </div>
         <div>
           <h2 className="font-semibold text-white">{t('settings.profile', 'Mon profil')}</h2>
@@ -155,10 +155,10 @@ const BillingSection = ({ user, refreshUser }) => {
   };
 
   return (
-    <div className="bg-[#121214] border border-[#27272A] rounded-2xl overflow-hidden">
-      <div className="p-6 border-b border-[#27272A] flex items-center gap-3">
-        <div className="w-10 h-10 bg-[#0066FF]/10 rounded-xl flex items-center justify-center">
-          <Receipt className="w-5 h-5 text-[#0066FF]" />
+    <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl overflow-hidden">
+      <div className="p-6 border-b border-[#3A3A3C] flex items-center gap-3">
+        <div className="w-10 h-10 bg-[#007AFF]/10 rounded-xl flex items-center justify-center">
+          <Receipt className="w-5 h-5 text-[#007AFF]" />
         </div>
         <div>
           <h2 className="font-semibold text-white">{t('settings.billing', 'Services & Facturation')}</h2>
@@ -174,7 +174,7 @@ const BillingSection = ({ user, refreshUser }) => {
           <Button
             onClick={handleOpenPortal}
             disabled={openingPortal}
-            className="bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-xl"
+            className="bg-[#007AFF] hover:bg-[#0055D4] text-white rounded-xl"
             data-testid="open-billing-portal-btn"
           >
             {openingPortal ? '…' : t('settings.manageBilling', 'Gérer ma facturation')}
@@ -182,15 +182,15 @@ const BillingSection = ({ user, refreshUser }) => {
           </Button>
         </div>
 
-        <div className="border-t border-[#27272A] pt-5">
+        <div className="border-t border-[#3A3A3C] pt-5">
           <Label className="text-zinc-300 mb-2 block flex items-center gap-2">
             <Globe className="w-4 h-4" /> {t('settings.language', "Langue de l'interface")}
           </Label>
           <Select value={lang || user?.language || 'fr'} onValueChange={handleLangChange} disabled={savingLang}>
-            <SelectTrigger className="w-56 bg-[#0A0A0B] border-[#27272A]" data-testid="lang-select-trigger">
+            <SelectTrigger className="w-56 bg-[#000000] border-[#3A3A3C]" data-testid="lang-select-trigger">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="bg-[#121214] border-[#27272A]">
+            <SelectContent className="bg-[#1C1C1E] border-[#3A3A3C]">
               <SelectItem value="fr">🇫🇷 {t('set.langFr', "Français")}</SelectItem>
               <SelectItem value="en">🇬🇧 English</SelectItem>
               <SelectItem value="es">🇪🇸 Español</SelectItem>
@@ -285,10 +285,10 @@ const CustomizationSection = ({ user, refreshUser }) => {
   };
 
   return (
-    <div className="bg-[#121214] border border-[#27272A] rounded-2xl overflow-hidden">
-      <div className="p-6 border-b border-[#27272A] flex items-center gap-3">
-        <div className="w-10 h-10 bg-[#0066FF]/10 rounded-xl flex items-center justify-center">
-          <ImageIcon className="w-5 h-5 text-[#0066FF]" />
+    <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl overflow-hidden">
+      <div className="p-6 border-b border-[#3A3A3C] flex items-center gap-3">
+        <div className="w-10 h-10 bg-[#007AFF]/10 rounded-xl flex items-center justify-center">
+          <ImageIcon className="w-5 h-5 text-[#007AFF]" />
         </div>
         <div>
           <h2 className="font-semibold text-white">{t('settings.customization', 'Personnalisation & Alertes')}</h2>
@@ -300,7 +300,7 @@ const CustomizationSection = ({ user, refreshUser }) => {
         <div>
           <Label className="text-zinc-300 mb-3 block">{t('settings.logoLabel', 'Logo entreprise (sidebar + futurs e-CMR PDF)')}</Label>
           <div className="flex items-center gap-4">
-            <div className="w-20 h-20 rounded-2xl bg-[#0A0A0B] border border-[#27272A] flex items-center justify-center overflow-hidden">
+            <div className="w-20 h-20 rounded-2xl bg-[#000000] border border-[#3A3A3C] flex items-center justify-center overflow-hidden">
               {logo ? (
                 <img src={logo} alt="Logo" className="w-full h-full object-contain" data-testid="logo-preview" />
               ) : (
@@ -314,7 +314,7 @@ const CustomizationSection = ({ user, refreshUser }) => {
                 onClick={() => fileRef.current?.click()}
                 disabled={uploading}
                 variant="outline"
-                className="border-[#27272A] text-white hover:bg-[#1A1A1E]"
+                className="border-[#3A3A3C] text-white hover:bg-[#2C2C2E]"
                 data-testid="upload-logo-btn"
               >
                 <Upload className="w-4 h-4 mr-2" />
@@ -337,7 +337,7 @@ const CustomizationSection = ({ user, refreshUser }) => {
         </div>
 
         {/* Notifications */}
-        <div className="border-t border-[#27272A] pt-6">
+        <div className="border-t border-[#3A3A3C] pt-6">
           <p className="text-sm text-zinc-300 font-medium mb-1 flex items-center gap-2">
             <Bell className="w-4 h-4" /> {t('settings.notifications', 'Préférences de notification')}
           </p>
@@ -350,9 +350,9 @@ const CustomizationSection = ({ user, refreshUser }) => {
         </div>
         {/* Vue Interactive 3D Flotte (Admin) */}
         {user?.role === 'admin' && (
-          <div className="border-t border-[#27272A] pt-6">
+          <div className="border-t border-[#3A3A3C] pt-6">
             <p className="text-sm text-zinc-300 font-medium mb-1 flex items-center gap-2">
-              <Box className="w-4 h-4 text-[#0066FF]" /> {t('settings.interactiveView', 'Vue interactive 3D de la flotte')}
+              <Box className="w-4 h-4 text-[#007AFF]" /> {t('settings.interactiveView', 'Vue interactive 3D de la flotte')}
             </p>
             <p className="text-xs text-zinc-500 mb-4">
               {t('settings.interactiveViewDesc', 'Autoriser les utilisateurs de votre entreprise à basculer entre la vue classique et la vue 3D interactive du dépôt.')}
@@ -373,7 +373,7 @@ const CustomizationSection = ({ user, refreshUser }) => {
 };
 
 const PrefRow = ({ label, desc, checked, onChange, testid }) => (
-  <label className="flex items-center justify-between gap-4 cursor-pointer hover:bg-[#1A1A1E]/50 -mx-2 px-2 py-2 rounded-lg transition-colors">
+  <label className="flex items-center justify-between gap-4 cursor-pointer hover:bg-[#2C2C2E]/50 -mx-2 px-2 py-2 rounded-lg transition-colors">
     <div className="flex-1">
       <p className="text-sm text-white font-medium">{label}</p>
       <p className="text-xs text-zinc-500">{desc}</p>
@@ -504,10 +504,10 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
   return (
     <>
       {/* Change password */}
-      <div className="bg-[#121214] border border-[#27272A] rounded-2xl overflow-hidden">
-        <div className="p-6 border-b border-[#27272A] flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#0066FF]/10 rounded-xl flex items-center justify-center">
-            <Lock className="w-5 h-5 text-[#0066FF]" />
+      <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl overflow-hidden">
+        <div className="p-6 border-b border-[#3A3A3C] flex items-center gap-3">
+          <div className="w-10 h-10 bg-[#007AFF]/10 rounded-xl flex items-center justify-center">
+            <Lock className="w-5 h-5 text-[#007AFF]" />
           </div>
           <div>
             <h2 className="font-semibold text-white">{t('settings.changePassword', 'Changer mon mot de passe')}</h2>
@@ -523,7 +523,7 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
           <div className="space-y-2">
             <Label className="text-zinc-300">Mot de passe actuel</Label>
             <div className="relative">
-              <Input type={showPwd ? 'text' : 'password'} value={currentPwd} onChange={(e) => setCurrentPwd(e.target.value)} required className="h-12 bg-[#0A0A0B] border-[#27272A] pr-12" data-testid="settings-current-password" />
+              <Input type={showPwd ? 'text' : 'password'} value={currentPwd} onChange={(e) => setCurrentPwd(e.target.value)} required className="h-12 bg-[#000000] border-[#3A3A3C] pr-12" data-testid="settings-current-password" />
               <button type="button" onClick={() => setShowPwd(!showPwd)} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
                 {showPwd ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -531,23 +531,23 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
           </div>
           <div className="space-y-2">
             <Label className="text-zinc-300">{t('set.newPwd', "Nouveau mot de passe")}</Label>
-            <Input type={showPwd ? 'text' : 'password'} value={newPwd} onChange={(e) => setNewPwd(e.target.value)} required minLength={8} className="h-12 bg-[#0A0A0B] border-[#27272A]" data-testid="settings-new-password" />
+            <Input type={showPwd ? 'text' : 'password'} value={newPwd} onChange={(e) => setNewPwd(e.target.value)} required minLength={8} className="h-12 bg-[#000000] border-[#3A3A3C]" data-testid="settings-new-password" />
           </div>
           <div className="space-y-2">
             <Label className="text-zinc-300">Confirmer</Label>
-            <Input type={showPwd ? 'text' : 'password'} value={confirmPwd} onChange={(e) => setConfirmPwd(e.target.value)} required minLength={8} className="h-12 bg-[#0A0A0B] border-[#27272A]" data-testid="settings-confirm-password" />
+            <Input type={showPwd ? 'text' : 'password'} value={confirmPwd} onChange={(e) => setConfirmPwd(e.target.value)} required minLength={8} className="h-12 bg-[#000000] border-[#3A3A3C]" data-testid="settings-confirm-password" />
           </div>
-          <Button type="submit" disabled={loading || !currentPwd || !newPwd || !confirmPwd} className="h-11 px-5 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold rounded-xl" data-testid="settings-change-pwd-btn">
+          <Button type="submit" disabled={loading || !currentPwd || !newPwd || !confirmPwd} className="h-11 px-5 bg-[#007AFF] hover:bg-[#0055D4] text-white font-semibold rounded-xl" data-testid="settings-change-pwd-btn">
             {loading ? 'Modification…' : 'Modifier mon mot de passe'}
           </Button>
         </form>
       </div>
 
       {/* 2FA */}
-      <div className="bg-[#121214] border border-[#27272A] rounded-2xl overflow-hidden">
-        <div className="p-6 border-b border-[#27272A] flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#0066FF]/10 rounded-xl flex items-center justify-center">
-            <KeyRound className="w-5 h-5 text-[#0066FF]" />
+      <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl overflow-hidden">
+        <div className="p-6 border-b border-[#3A3A3C] flex items-center gap-3">
+          <div className="w-10 h-10 bg-[#007AFF]/10 rounded-xl flex items-center justify-center">
+            <KeyRound className="w-5 h-5 text-[#007AFF]" />
           </div>
           <div>
             <h2 className="font-semibold text-white">{t('settings.twofa', 'Double authentification (2FA)')}</h2>
@@ -566,8 +566,8 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
       </div>
 
       {/* Demo Data Management */}
-      <div className="bg-[#121214] border border-[#27272A] rounded-2xl overflow-hidden shadow-sm">
-        <div className="p-6 border-b border-[#27272A] flex items-center justify-between">
+      <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl overflow-hidden shadow-sm">
+        <div className="p-6 border-b border-[#3A3A3C] flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-emerald-400" />
@@ -599,7 +599,7 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
               onClick={handleCleanDemo}
               disabled={seedingDemo || cleaningDemo}
               variant="outline"
-              className="border-[#27272A] hover:border-zinc-600 text-zinc-400 hover:text-white text-xs px-4 py-2.5 rounded-xl flex items-center gap-2"
+              className="border-[#3A3A3C] hover:border-zinc-600 text-zinc-400 hover:text-white text-xs px-4 py-2.5 rounded-xl flex items-center gap-2"
               data-testid="settings-clean-demo-btn"
             >
               <RotateCcw className={`w-3.5 h-3.5 ${cleaningDemo ? 'animate-spin' : ''}`} />
@@ -631,7 +631,7 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
                 <Trash2 className="w-4 h-4 mr-2" /> Supprimer mon compte
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-[#121214] border border-red-500/30 text-white">
+            <DialogContent className="bg-[#1C1C1E] border border-red-500/30 text-white">
               <DialogHeader>
                 <DialogTitle className="text-red-300">{t('set.deleteTitle', "Suppression définitive de votre compte")}</DialogTitle>
               </DialogHeader>
@@ -646,13 +646,13 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
                 </div>
                 <div className="space-y-2">
                   <Label className="text-zinc-300">Mot de passe actuel</Label>
-                  <Input type="password" value={delPwd} onChange={(e) => setDelPwd(e.target.value)} className="bg-[#0A0A0B] border-[#27272A]" data-testid="delete-account-password" />
+                  <Input type="password" value={delPwd} onChange={(e) => setDelPwd(e.target.value)} className="bg-[#000000] border-[#3A3A3C]" data-testid="delete-account-password" />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-zinc-300">
                     Tapez <strong className="text-red-400 font-mono">SUPPRIMER</strong> pour confirmer
                   </Label>
-                  <Input value={delConfirm} onChange={(e) => setDelConfirm(e.target.value)} placeholder="SUPPRIMER" className="bg-[#0A0A0B] border-[#27272A] font-mono" data-testid="delete-account-confirm" />
+                  <Input value={delConfirm} onChange={(e) => setDelConfirm(e.target.value)} placeholder="SUPPRIMER" className="bg-[#000000] border-[#3A3A3C] font-mono" data-testid="delete-account-confirm" />
                 </div>
                 <Button
                   onClick={handleDeleteAccount}
@@ -715,17 +715,17 @@ const ActivitySection = () => {
   }, []);
 
   return (
-    <div className="bg-[#121214] border border-[#27272A] rounded-2xl overflow-hidden" data-testid="activity-section">
-      <div className="p-6 border-b border-[#27272A] flex items-center gap-3">
-        <div className="w-10 h-10 bg-[#0066FF]/10 rounded-xl flex items-center justify-center">
-          <Activity className="w-5 h-5 text-[#0066FF]" />
+    <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl overflow-hidden" data-testid="activity-section">
+      <div className="p-6 border-b border-[#3A3A3C] flex items-center gap-3">
+        <div className="w-10 h-10 bg-[#007AFF]/10 rounded-xl flex items-center justify-center">
+          <Activity className="w-5 h-5 text-[#007AFF]" />
         </div>
         <div>
           <h2 className="font-semibold text-white">{t('settings.activity', 'Activité du compte')}</h2>
           <p className="text-xs text-zinc-500">{t('settings.activityDesc', '50 derniers événements (conformité RGPD/SOC2)')}</p>
         </div>
       </div>
-      <div className="divide-y divide-[#27272A] max-h-96 overflow-y-auto">
+      <div className="divide-y divide-[#3A3A3C] max-h-96 overflow-y-auto">
         {loading ? (
           <div className="p-6 text-center text-zinc-500 text-sm">Chargement…</div>
         ) : items.length === 0 ? (
@@ -734,7 +734,7 @@ const ActivitySection = () => {
           items.map((item, idx) => {
             const meta = ACTION_LABELS[item.action] || { label: item.action.replace(/_/g, ' '), color: 'text-zinc-400' };
             return (
-              <div key={idx} className="p-4 hover:bg-[#1A1A1E]/50 transition-colors flex items-start gap-3" data-testid={`activity-item-${idx}`}>
+              <div key={idx} className="p-4 hover:bg-[#2C2C2E]/50 transition-colors flex items-start gap-3" data-testid={`activity-item-${idx}`}>
                 <div className={`w-2 h-2 rounded-full mt-1.5 flex-shrink-0 ${meta.color.replace('text-', 'bg-')}`} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-3">
@@ -797,8 +797,8 @@ const PrivacyRgpdSection = () => {
   };
 
   return (
-    <div className="bg-[#121214] border border-[#27272A] rounded-2xl p-6 space-y-5" data-testid="rgpd-section">
-      <div className="flex items-center gap-3 border-b border-[#27272A] pb-4">
+    <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl p-6 space-y-5" data-testid="rgpd-section">
+      <div className="flex items-center gap-3 border-b border-[#3A3A3C] pb-4">
         <div className="w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-400">
           <ShieldCheck className="w-5 h-5" />
         </div>
@@ -809,7 +809,7 @@ const PrivacyRgpdSection = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-[#18181B]/60 border border-[#27272A] rounded-xl p-4 flex flex-col justify-between">
+        <div className="bg-[#2C2C2E]/60 border border-[#3A3A3C] rounded-xl p-4 flex flex-col justify-between">
           <div className="space-y-1.5 mb-4">
             <p className="text-sm font-medium text-white flex items-center gap-2">
               <Download className="w-4 h-4 text-blue-400" />
@@ -823,14 +823,14 @@ const PrivacyRgpdSection = () => {
             onClick={handleExportData}
             disabled={exporting}
             variant="outline"
-            className="border-[#27272A] bg-[#1F1F24] hover:bg-[#272730] text-xs h-9 text-zinc-200 self-start"
+            className="border-[#3A3A3C] bg-[#1F1F24] hover:bg-[#272730] text-xs h-9 text-zinc-200 self-start"
             data-testid="rgpd-export-btn"
           >
             {exporting ? 'Génération de l’archive…' : 'Exporter mes données (JSON)'}
           </Button>
         </div>
 
-        <div className="bg-[#18181B]/60 border border-[#27272A] rounded-xl p-4 flex flex-col justify-between">
+        <div className="bg-[#2C2C2E]/60 border border-[#3A3A3C] rounded-xl p-4 flex flex-col justify-between">
           <div className="space-y-1.5 mb-4">
             <p className="text-sm font-medium text-white flex items-center gap-2">
               <Trash2 className="w-4 h-4 text-red-400" />
@@ -852,7 +852,7 @@ const PrivacyRgpdSection = () => {
         </div>
       </div>
 
-      <div className="text-[11px] text-zinc-500 pt-2 border-t border-[#27272A]/50 flex flex-wrap items-center justify-between gap-2">
+      <div className="text-[11px] text-zinc-500 pt-2 border-t border-[#3A3A3C]/50 flex flex-wrap items-center justify-between gap-2">
         <span>{t('set.dpoLabel', "Délégué à la Protection des Données :")} <strong className="text-zinc-400">dpo@transporter-pro.com</strong></span>
         <span>{t('set.isoLabel', "Données hébergées en France · Norme ISO 27001 & RGPD")}</span>
       </div>
@@ -929,7 +929,7 @@ class SettingsErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="p-8 bg-[#121214] border border-[#27272A] rounded-2xl text-center space-y-4 my-6">
+        <div className="p-8 bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl text-center space-y-4 my-6">
           <div className="w-12 h-12 mx-auto rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500">
             <ShieldCheck className="w-6 h-6" />
           </div>
@@ -940,7 +940,7 @@ class SettingsErrorBoundary extends React.Component {
           <div className="flex justify-center gap-3 pt-2">
             <Button
               onClick={() => this.setState({ hasError: false })}
-              className="bg-[#0066FF] hover:bg-blue-600 text-white rounded-xl"
+              className="bg-[#007AFF] hover:bg-blue-600 text-white rounded-xl"
             >
               Réinitialiser la vue
             </Button>
