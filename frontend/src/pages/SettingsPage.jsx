@@ -187,7 +187,7 @@ const BillingSection = ({ user, refreshUser }) => {
             <Globe className="w-4 h-4" /> {t('settings.language', "Langue de l'interface")}
           </Label>
           <Select value={lang || user?.language || 'fr'} onValueChange={handleLangChange} disabled={savingLang}>
-            <SelectTrigger className="w-56 bg-[#000000] border-white/[0.08]" data-testid="lang-select-trigger">
+            <SelectTrigger className="w-56 bg-[#1C1C1E] border-white/[0.08]" data-testid="lang-select-trigger">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-[#1C1C1E] border-white/[0.08]">
@@ -300,7 +300,7 @@ const CustomizationSection = ({ user, refreshUser }) => {
         <div>
           <Label className="text-zinc-300 mb-3 block">{t('settings.logoLabel', 'Logo entreprise (sidebar + futurs e-CMR PDF)')}</Label>
           <div className="flex items-center gap-4">
-            <div className="w-20 h-20 rounded-2xl bg-[#000000] border border-white/[0.08] flex items-center justify-center overflow-hidden">
+            <div className="w-20 h-20 rounded-2xl bg-[#1C1C1E] border border-white/[0.08] flex items-center justify-center overflow-hidden">
               {logo ? (
                 <img src={logo} alt="Logo" className="w-full h-full object-contain" data-testid="logo-preview" />
               ) : (
@@ -314,7 +314,7 @@ const CustomizationSection = ({ user, refreshUser }) => {
                 onClick={() => fileRef.current?.click()}
                 disabled={uploading}
                 variant="outline"
-                className="border-white/[0.08] text-white hover:bg-white/[0.04] backdrop-blur-2xl"
+                className="border-white/[0.08] text-white hover:bg-[#1C1C1E] border border-white/[0.08] shadow-lg shadow-black/40"
                 data-testid="upload-logo-btn"
               >
                 <Upload className="w-4 h-4 mr-2" />
@@ -523,7 +523,7 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
           <div className="space-y-2">
             <Label className="text-zinc-300">Mot de passe actuel</Label>
             <div className="relative">
-              <Input type={showPwd ? 'text' : 'password'} value={currentPwd} onChange={(e) => setCurrentPwd(e.target.value)} required className="h-12 bg-[#000000] border-white/[0.08] pr-12" data-testid="settings-current-password" />
+              <Input type={showPwd ? 'text' : 'password'} value={currentPwd} onChange={(e) => setCurrentPwd(e.target.value)} required className="h-12 bg-[#1C1C1E] border-white/[0.08] pr-12" data-testid="settings-current-password" />
               <button type="button" onClick={() => setShowPwd(!showPwd)} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
                 {showPwd ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -531,11 +531,11 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
           </div>
           <div className="space-y-2">
             <Label className="text-zinc-300">{t('set.newPwd', "Nouveau mot de passe")}</Label>
-            <Input type={showPwd ? 'text' : 'password'} value={newPwd} onChange={(e) => setNewPwd(e.target.value)} required minLength={8} className="h-12 bg-[#000000] border-white/[0.08]" data-testid="settings-new-password" />
+            <Input type={showPwd ? 'text' : 'password'} value={newPwd} onChange={(e) => setNewPwd(e.target.value)} required minLength={8} className="h-12 bg-[#1C1C1E] border-white/[0.08]" data-testid="settings-new-password" />
           </div>
           <div className="space-y-2">
             <Label className="text-zinc-300">Confirmer</Label>
-            <Input type={showPwd ? 'text' : 'password'} value={confirmPwd} onChange={(e) => setConfirmPwd(e.target.value)} required minLength={8} className="h-12 bg-[#000000] border-white/[0.08]" data-testid="settings-confirm-password" />
+            <Input type={showPwd ? 'text' : 'password'} value={confirmPwd} onChange={(e) => setConfirmPwd(e.target.value)} required minLength={8} className="h-12 bg-[#1C1C1E] border-white/[0.08]" data-testid="settings-confirm-password" />
           </div>
           <Button type="submit" disabled={loading || !currentPwd || !newPwd || !confirmPwd} className="h-11 px-5 bg-[#007AFF] hover:bg-[#0055D4] text-white font-semibold rounded-2xl" data-testid="settings-change-pwd-btn">
             {loading ? 'Modification…' : 'Modifier mon mot de passe'}
@@ -646,13 +646,13 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
                 </div>
                 <div className="space-y-2">
                   <Label className="text-zinc-300">Mot de passe actuel</Label>
-                  <Input type="password" value={delPwd} onChange={(e) => setDelPwd(e.target.value)} className="bg-[#000000] border-white/[0.08]" data-testid="delete-account-password" />
+                  <Input type="password" value={delPwd} onChange={(e) => setDelPwd(e.target.value)} className="bg-[#1C1C1E] border-white/[0.08]" data-testid="delete-account-password" />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-zinc-300">
                     Tapez <strong className="text-red-400 font-mono">SUPPRIMER</strong> pour confirmer
                   </Label>
-                  <Input value={delConfirm} onChange={(e) => setDelConfirm(e.target.value)} placeholder="SUPPRIMER" className="bg-[#000000] border-white/[0.08] font-mono" data-testid="delete-account-confirm" />
+                  <Input value={delConfirm} onChange={(e) => setDelConfirm(e.target.value)} placeholder="SUPPRIMER" className="bg-[#1C1C1E] border-white/[0.08] font-mono" data-testid="delete-account-confirm" />
                 </div>
                 <Button
                   onClick={handleDeleteAccount}

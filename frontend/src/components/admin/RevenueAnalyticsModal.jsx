@@ -189,7 +189,7 @@ export const RevenueAnalyticsModal = ({
               size="sm"
               variant="outline"
               onClick={handleExportCSV}
-              className="border-white/[0.08] bg-white/[0.04] backdrop-blur-2xl hover:bg-[#3A3A3C] text-zinc-300 text-xs flex items-center gap-1.5"
+              className="border-white/[0.08] bg-[#1C1C1E] border border-white/[0.08] shadow-lg shadow-black/40 hover:bg-[#3A3A3C] text-zinc-300 text-xs flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
               Export CSV
@@ -326,7 +326,7 @@ export const RevenueAnalyticsModal = ({
 
           {/* Transactions / Invoices Table */}
           <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl overflow-hidden">
-            <div className="p-4 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/[0.04] backdrop-blur-2xl">
+            <div className="p-4 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#1C1C1E] border border-white/[0.08] shadow-lg shadow-black/40">
               <div className="flex items-center gap-2">
                 <h4 className="font-semibold text-sm text-white">{t('ram.detailInvoices', "Détail des Factures & Livraisons")}</h4>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">
@@ -391,7 +391,7 @@ export const RevenueAnalyticsModal = ({
                     const invNum = inv.invoice_number || inv.invoice_id || inv.id;
                     const isPaid = inv.status === 'paid' || inv.factur_x_status === 'paid';
                     return (
-                      <tr key={invId} className="hover:bg-white/[0.04] backdrop-blur-2xl transition-colors">
+                      <tr key={invId} className="hover:bg-[#1C1C1E] border border-white/[0.08] shadow-lg shadow-black/40 transition-colors">
                         <td className="px-4 py-3 font-mono font-medium text-white">{invNum}</td>
                         <td className="px-4 py-3">
                           <p className="text-zinc-200 font-medium">{inv.client_name || 'Client e-CMR'}</p>
@@ -424,7 +424,7 @@ export const RevenueAnalyticsModal = ({
                                 generateInvoicePDF(inv);
                                 toast.success(`PDF ${invNum} téléchargé`);
                               }}
-                              className="h-7 text-xs border-white/[0.08] bg-white/[0.04] backdrop-blur-2xl text-zinc-300 hover:text-white"
+                              className="h-7 text-xs border-white/[0.08] bg-[#1C1C1E] border border-white/[0.08] shadow-lg shadow-black/40 text-zinc-300 hover:text-white"
                             >
                               <FileText className="w-3 h-3 mr-1" /> PDF
                             </Button>
