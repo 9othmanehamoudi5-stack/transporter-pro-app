@@ -544,8 +544,8 @@ export const AdminDashboard = () => {
       )}
 
       {/* Sidebar (Rétractable en barre d'icônes ou plein format) */}
-      <aside className={`fixed lg:static inset-y-0 left-0 z-[9999] ${sidebarCollapsed ? 'w-20' : 'w-64'} bg-[#000000] border-r border-[#3A3A3C] transform transition-all duration-300 lg:transform-none flex flex-col ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
-        <div className={`flex items-center ${sidebarCollapsed ? 'justify-center p-3' : 'justify-between p-4'} border-b border-[#3A3A3C]`}>
+      <aside className={`fixed lg:static inset-y-0 left-0 z-[9999] ${sidebarCollapsed ? 'w-20' : 'w-64'} bg-[#000000] border-r border-white/[0.08] transform transition-all duration-300 lg:transform-none flex flex-col ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+        <div className={`flex items-center ${sidebarCollapsed ? 'justify-center p-3' : 'justify-between p-4'} border-b border-white/[0.08]`}>
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 bg-[#007AFF] rounded-lg flex items-center justify-center overflow-hidden shrink-0" data-testid="sidebar-logo">
               {user?.logo_base64 ? (
@@ -597,12 +597,12 @@ export const AdminDashboard = () => {
                 }}
                 data-testid={`nav-${item.id}`}
                 title={sidebarCollapsed ? item.label : undefined}
-                className={`w-full flex items-center ${sidebarCollapsed ? 'justify-center py-3' : 'gap-3 px-4 py-3'} rounded-xl transition-all ${
+                className={`w-full flex items-center ${sidebarCollapsed ? 'justify-center py-3' : 'gap-3 px-4 py-3'} rounded-2xl transition-all ${
                   activeTab === item.id 
                     ? 'bg-[#007AFF] text-white shadow-lg shadow-blue-500/20' 
                     : isLocked
-                      ? 'text-zinc-600 hover:bg-[#2C2C2E] cursor-not-allowed'
-                      : 'text-zinc-400 hover:bg-[#2C2C2E] hover:text-white'
+                      ? 'text-zinc-600 hover:bg-white/[0.04] backdrop-blur-2xl cursor-not-allowed'
+                      : 'text-zinc-400 hover:bg-white/[0.04] backdrop-blur-2xl hover:text-white'
                 }`}
               >
                 <item.icon className="w-5 h-5 shrink-0" />
@@ -616,10 +616,10 @@ export const AdminDashboard = () => {
           })}
         </nav>
 
-        <div className={`${sidebarCollapsed ? 'p-2' : 'p-4'} bg-[#000000] border-t border-[#3A3A3C]`}>
+        <div className={`${sidebarCollapsed ? 'p-2' : 'p-4'} bg-[#000000] border-t border-white/[0.08]`}>
           {!sidebarCollapsed ? (
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-full bg-[#2C2C2E] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-white/[0.04] backdrop-blur-2xl flex items-center justify-center shrink-0">
                 <span className="text-sm font-medium">{user?.name?.[0]?.toUpperCase()}</span>
               </div>
               <div className="flex-1 min-w-0">
@@ -629,7 +629,7 @@ export const AdminDashboard = () => {
             </div>
           ) : (
             <div className="flex justify-center mb-3" title={`${user?.name || ''} (${user?.email || ''})`}>
-              <div className="w-10 h-10 rounded-full bg-[#2C2C2E] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-white/[0.04] backdrop-blur-2xl flex items-center justify-center">
                 <span className="text-sm font-medium">{user?.name?.[0]?.toUpperCase()}</span>
               </div>
             </div>
@@ -639,7 +639,7 @@ export const AdminDashboard = () => {
             <Button 
               onClick={logout} 
               variant="outline" 
-              className={`${sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'flex-1'} border border-[#3A3A3C] text-zinc-400 hover:text-white hover:bg-[#2C2C2E]`}
+              className={`${sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'flex-1'} border border-white/[0.08] text-zinc-400 hover:text-white hover:bg-white/[0.04] backdrop-blur-2xl`}
               title={t('sidebar.logout', 'Déconnexion')}
               data-testid="logout-btn"
             >
@@ -695,7 +695,7 @@ export const AdminDashboard = () => {
                   onClick={() => { setShowNotifications(true); handleMarkNotificationsRead(); }} 
                   variant="outline" 
                   size="icon" 
-                  className="border-[#3A3A3C] relative"
+                  className="border-white/[0.08] relative"
                   data-testid="notifications-btn"
                 >
                   <Bell className="w-4 h-4" />
@@ -706,7 +706,7 @@ export const AdminDashboard = () => {
                   )}
                 </Button>
               </div>
-              <Button onClick={fetchData} variant="outline" size="icon" className="border-[#3A3A3C]">
+              <Button onClick={fetchData} variant="outline" size="icon" className="border-white/[0.08]">
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               </Button>
               {activeTab === 'deliveries' && (
@@ -750,7 +750,7 @@ export const AdminDashboard = () => {
           {activeTab === 'overview' && (
             <>
               {/* Pilotage Banner Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#1C1C1E] via-[#16161A] to-[#1C1C1E] border border-[#3A3A3C] shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#1C1C1E] via-[#16161A] to-[#1C1C1E] border border-white/[0.08] shadow-sm">
                 <div>
                   <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#007AFF]/10 text-[#007AFF] border border-[#007AFF]/30 tracking-wider uppercase">
@@ -773,7 +773,7 @@ export const AdminDashboard = () => {
                     onClick={handleSeedDemoData}
                     disabled={seedingDemo}
                     variant="outline"
-                    className="border-[#3A3A3C] hover:border-emerald-500/50 hover:bg-emerald-500/10 text-emerald-400 font-medium text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-all"
+                    className="border-white/[0.08] hover:border-emerald-500/50 hover:bg-emerald-500/10 text-emerald-400 font-medium text-xs px-3.5 py-2.5 rounded-2xl flex items-center gap-1.5 transition-all"
                     data-testid="seed-demo-btn"
                     title={t('admin.seedTitle', "Générer 3 chauffeurs, 6 tournées, factures Factur-X et contrôles véhicules réalistes")}
                   >
@@ -782,7 +782,7 @@ export const AdminDashboard = () => {
                   </Button>
                   <Button
                     onClick={() => setShowRevenueModal(true)}
-                    className="bg-gradient-to-r from-[#007AFF] to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 flex items-center gap-2 transition-all hover:scale-[1.02]"
+                    className="bg-gradient-to-r from-[#007AFF] to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium text-xs px-4 py-2.5 rounded-2xl shadow-lg shadow-blue-500/20 flex items-center gap-2 transition-all hover:scale-[1.02]"
                     data-testid="open-crm-revenue-overview"
                   >
                     <TrendingUp className="w-3.5 h-3.5" />
@@ -832,7 +832,7 @@ export const AdminDashboard = () => {
               </div>
 
               {/* High-Impact CRM Cash Flow & Fleet Card */}
-              <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl p-6 relative overflow-hidden shadow-sm" data-testid="cashflow-card">
+              <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-6 relative overflow-hidden shadow-sm" data-testid="cashflow-card">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
@@ -851,7 +851,7 @@ export const AdminDashboard = () => {
                   <Button
                     onClick={() => setShowRevenueModal(true)}
                     variant="outline"
-                    className="border-[#3A3A3C] hover:border-[#007AFF]/60 hover:bg-[#2C2C2E] text-xs text-zinc-300 hover:text-white rounded-xl self-start sm:self-auto"
+                    className="border-white/[0.08] hover:border-[#007AFF]/60 hover:bg-white/[0.04] backdrop-blur-2xl text-xs text-zinc-300 hover:text-white rounded-2xl self-start sm:self-auto"
                   >
                     {t('admin.crmOpen', "Ouvrir l'Analyse Complète")} ↗
                   </Button>
@@ -859,7 +859,7 @@ export const AdminDashboard = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {/* Tile 1: Argent bloqué */}
-                  <div className="p-4 bg-[#2C2C2E] border border-[#3A3A3C] hover:border-amber-500/30 rounded-xl transition-all">
+                  <div className="p-4 bg-white/[0.04] backdrop-blur-2xl border border-white/[0.08] hover:border-amber-500/30 rounded-2xl transition-all">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full border bg-amber-500/10 text-amber-400 border-amber-500/30">
                         {t('admin.tilePont', 'Pont Trésorerie')}
@@ -876,7 +876,7 @@ export const AdminDashboard = () => {
                   </div>
 
                   {/* Tile 2: Factures en attente */}
-                  <div className="p-4 bg-[#2C2C2E] border border-[#3A3A3C] hover:border-blue-500/30 rounded-xl transition-all">
+                  <div className="p-4 bg-white/[0.04] backdrop-blur-2xl border border-white/[0.08] hover:border-blue-500/30 rounded-2xl transition-all">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full border bg-blue-500/10 text-blue-400 border-blue-500/30">
                         Factur-X
@@ -895,7 +895,7 @@ export const AdminDashboard = () => {
                   {/* Tile 3: CA ce mois (Clickable) */}
                   <div 
                     onClick={() => setShowRevenueModal(true)}
-                    className="p-4 bg-[#2C2C2E] border border-[#3A3A3C] hover:border-emerald-500/40 rounded-xl transition-all cursor-pointer group" 
+                    className="p-4 bg-white/[0.04] backdrop-blur-2xl border border-white/[0.08] hover:border-emerald-500/40 rounded-2xl transition-all cursor-pointer group" 
                     data-testid="kpi-month-revenue"
                     title={t('admin.tipFinancial', "Cliquer pour afficher l'analyse financière complète")}
                   >
@@ -922,7 +922,7 @@ export const AdminDashboard = () => {
                   {/* Tile 4: Contrôles Flotte du Jour */}
                   <div 
                     onClick={() => setActiveTab('inspections')}
-                    className="p-4 bg-[#2C2C2E] border border-[#3A3A3C] hover:border-cyan-500/40 rounded-xl transition-all cursor-pointer group"
+                    className="p-4 bg-white/[0.04] backdrop-blur-2xl border border-white/[0.08] hover:border-cyan-500/40 rounded-2xl transition-all cursor-pointer group"
                     title={t('admin.tipInspections', "Cliquer pour voir les contrôles de départ des véhicules")}
                   >
                     <div className="flex items-center justify-between mb-2">
@@ -991,8 +991,8 @@ export const AdminDashboard = () => {
               </div>
 
               {/* Recent Deliveries — Modern High-Density CRM Table */}
-              <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-2xl overflow-hidden shadow-sm">
-                <div className="p-4 lg:p-5 border-b border-[#3A3A3C] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#1C1C1E]">
+              <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl overflow-hidden shadow-sm">
+                <div className="p-4 lg:p-5 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#1C1C1E]">
                   <div className="flex items-center gap-3">
                     <h3 className="font-bold text-base text-white">{t('tabs.recentDeliveries', 'Dernières livraisons')}</h3>
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -1010,7 +1010,7 @@ export const AdminDashboard = () => {
 
                 <div className="overflow-x-auto">
                   <table className="w-full">
-                    <thead className="bg-[#16161A] text-[11px] font-semibold text-zinc-400 uppercase tracking-wider border-b border-[#3A3A3C]">
+                    <thead className="bg-[#16161A] text-[11px] font-semibold text-zinc-400 uppercase tracking-wider border-b border-white/[0.08]">
                       <tr>
                         <th className="px-5 py-3 text-left">{t('kpi.trackingId', 'Tracking')}</th>
                         <th className="px-5 py-3 text-left">{t('kpi.recipient', 'Destinataire')}</th>
@@ -1069,7 +1069,7 @@ export const AdminDashboard = () => {
                                   {t('actions.assign', 'Assigner')}
                                 </button>
                               ) : (
-                                <span className="text-xs font-medium text-zinc-400 bg-[#2C2C2E] px-2.5 py-1 rounded-md border border-[#3A3A3C]">
+                                <span className="text-xs font-medium text-zinc-400 bg-white/[0.04] backdrop-blur-2xl px-2.5 py-1 rounded-md border border-white/[0.08]">
                                   {t('status.assigned', 'Assigné')}
                                 </span>
                               )}
@@ -1102,10 +1102,10 @@ export const AdminDashboard = () => {
                 </Button>
               )}
               </div>
-              <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-xl overflow-hidden">
+              <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full" data-testid="deliveries-table">
-                  <thead className="bg-[#2C2C2E] text-xs text-zinc-400 uppercase">
+                  <thead className="bg-white/[0.04] backdrop-blur-2xl text-xs text-zinc-400 uppercase">
                     <tr>
                       <th className="px-4 py-3 text-left">{t('kpi.trackingId', 'Tracking')}</th>
                       <th className="px-4 py-3 text-left">{t('kpi.recipient', 'Destinataire')}</th>
@@ -1147,7 +1147,7 @@ export const AdminDashboard = () => {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => handleDownloadDeliveryPdf(d.tracking_id)}
-                                className="border-[#3A3A3C] text-zinc-300 hover:text-white hover:bg-[#2C2C2E]"
+                                className="border-white/[0.08] text-zinc-300 hover:text-white hover:bg-white/[0.04] backdrop-blur-2xl"
                                 data-testid={`download-pdf-${d.tracking_id}`}
                                 title={t('actions.downloadReportPdf', 'Télécharger le rapport (PDF)')}
                               >
@@ -1167,14 +1167,14 @@ export const AdminDashboard = () => {
                                   toast.error(t('toasts.error', 'Erreur'));
                                 }
                               }}
-                              className="border-[#3A3A3C] text-zinc-300 hover:text-white hover:bg-[#2C2C2E]"
+                              className="border-white/[0.08] text-zinc-300 hover:text-white hover:bg-white/[0.04] backdrop-blur-2xl"
                               data-testid={`copy-link-${d.tracking_id}`}
                               title={t('actions.copyTrackingLink', 'Copier le lien de suivi')}
                             >
                               <Eye className="w-3.5 h-3.5" />
                             </Button>
                             {d.blockchain_proof && (
-                              <Button size="sm" variant="outline" className="border-[#3A3A3C]">
+                              <Button size="sm" variant="outline" className="border-white/[0.08]">
                                 <Shield className="w-4 h-4" />
                               </Button>
                             )}
@@ -1238,7 +1238,7 @@ export const AdminDashboard = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-xl p-6">
+                <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-6">
                   <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                     <Clock className="w-5 h-5 text-yellow-400" />
                     {t('cashflow.bridgeTitle', 'Pont de Trésorerie')}
@@ -1252,7 +1252,7 @@ export const AdminDashboard = () => {
                   </p>
                 </div>
 
-                <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-xl p-6">
+                <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-6">
                   <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                     <FileText className="w-5 h-5 text-[#007AFF]" />
                     {t('cashflow.facturXTitle', 'Factures Factur-X')}
@@ -1285,13 +1285,13 @@ export const AdminDashboard = () => {
               </div>
 
               {/* Invoices List */}
-              <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-xl overflow-hidden">
-                <div className="p-4 border-b border-[#3A3A3C]">
+              <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl overflow-hidden">
+                <div className="p-4 border-b border-white/[0.08]">
                   <h3 className="font-semibold">{t('cashflow.recentInvoices', 'Factures récentes')}</h3>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full" data-testid="invoices-table">
-                    <thead className="bg-[#2C2C2E] text-xs text-zinc-400 uppercase">
+                    <thead className="bg-white/[0.04] backdrop-blur-2xl text-xs text-zinc-400 uppercase">
                       <tr>
                         <th className="px-4 py-3 text-left">{t('cashflow.invoiceNum', 'N° Facture')}</th>
                         <th className="px-4 py-3 text-left">{t('cashflow.delivery', 'Livraison')}</th>
@@ -1331,7 +1331,7 @@ export const AdminDashboard = () => {
                                 toast.success(`PDF ${invNum} ${t('toasts.pdfDownloaded', 'téléchargé')}`);
                               }}
                               variant="outline"
-                              className="border-[#3A3A3C] text-zinc-400 hover:text-white"
+                              className="border-white/[0.08] text-zinc-400 hover:text-white"
                               data-testid={`pdf-${invId}`}
                             >
                               <FileText className="w-3.5 h-3.5 mr-1" />
@@ -1362,7 +1362,7 @@ export const AdminDashboard = () => {
           {activeTab === 'drivers' && (
             <div className="space-y-6">
               {/* Quota bar */}
-              <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" data-testid="driver-quota-bar">
+              <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" data-testid="driver-quota-bar">
                 <div>
                   <h3 className="font-semibold flex items-center gap-2">
                     <Users className="w-5 h-5 text-[#007AFF]" />
@@ -1438,10 +1438,10 @@ export const AdminDashboard = () => {
               {/* Drivers Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {drivers.map((driver) => (
-                  <div key={driver.id} className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-xl p-6">
+                  <div key={driver.id} className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-[#2C2C2E] flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-full bg-white/[0.04] backdrop-blur-2xl flex items-center justify-center">
                           <span className="text-lg font-medium">{driver.name?.[0]?.toUpperCase()}</span>
                         </div>
                         <div>
@@ -1481,15 +1481,15 @@ export const AdminDashboard = () => {
                     )}
                     
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="p-3 bg-[#2C2C2E] rounded-lg text-center">
+                      <div className="p-3 bg-white/[0.04] backdrop-blur-2xl rounded-lg text-center">
                         <p className="text-xs text-zinc-400">{t('drivers.completed', 'Terminées')}</p>
                         <p className="text-xl font-bold font-mono text-green-400">{driver.completed_deliveries || 0}</p>
                       </div>
-                      <div className="p-3 bg-[#2C2C2E] rounded-lg text-center">
+                      <div className="p-3 bg-white/[0.04] backdrop-blur-2xl rounded-lg text-center">
                         <p className="text-xs text-zinc-400">{t('drivers.inProgress', 'En cours')}</p>
                         <p className="text-xl font-bold font-mono text-[#007AFF]">{driver.in_progress || 0}</p>
                       </div>
-                      <div className="p-3 bg-[#2C2C2E] rounded-lg text-center">
+                      <div className="p-3 bg-white/[0.04] backdrop-blur-2xl rounded-lg text-center">
                         <p className="text-xs text-zinc-400">{t('drivers.ecoScore', 'Éco-score')}</p>
                         <p className={`text-xl font-bold font-mono ${
                           driver.eco_score >= 80 ? 'text-green-400' : 
@@ -1541,7 +1541,7 @@ export const AdminDashboard = () => {
               </div>
 
               {damageReports.length === 0 ? (
-                <div className="bg-[#1C1C1E] border border-[#3A3A3C] rounded-xl p-12 text-center">
+                <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-12 text-center">
                   <Shield className="w-12 h-12 mx-auto mb-4 text-green-400" />
                   <p className="text-lg font-medium">{t('litiges.noDisputes', 'Aucun litige détecté')}</p>
                   <p className="text-zinc-400">{t('litiges.driversCanReport', 'Les chauffeurs peuvent signaler des dommages via le bouton Photo')}</p>
@@ -1586,7 +1586,7 @@ export const AdminDashboard = () => {
 
       {/* New Delivery Dialog */}
       <Dialog open={showNewDelivery} onOpenChange={setShowNewDelivery}>
-        <DialogContent className="bg-[#1C1C1E] border border-[#3A3A3C] text-white">
+        <DialogContent className="bg-[#1C1C1E] border border-white/[0.08] text-white">
           <DialogHeader>
           <DialogTitle>{t('modals.newDelivery.title', 'Nouvelle livraison')}</DialogTitle>
           <DialogDescription className="text-zinc-400">
@@ -1599,7 +1599,7 @@ export const AdminDashboard = () => {
 
       {/* Assign Driver Dialog - NOUVEAU POPUP COMPLET */}
       <Dialog open={!!showAssignDriver} onOpenChange={() => setShowAssignDriver(null)}>
-        <DialogContent className="bg-[#1C1C1E] border border-[#3A3A3C] text-white sm:max-w-[500px]">
+        <DialogContent className="bg-[#1C1C1E] border border-white/[0.08] text-white sm:max-w-[500px]">
           <DialogHeader>
             <DialogTitle className="text-xl">{t('modals.assignDriver.title', 'Assigner une livraison')}</DialogTitle>
           </DialogHeader>
@@ -1632,7 +1632,7 @@ export const AdminDashboard = () => {
 
       {/* New Driver Dialog */}
       <Dialog open={showNewDriver} onOpenChange={setShowNewDriver}>
-        <DialogContent className="bg-[#1C1C1E] border border-[#3A3A3C] text-white">
+        <DialogContent className="bg-[#1C1C1E] border border-white/[0.08] text-white">
           <DialogHeader>
             <DialogTitle>{t('modals.addDriver.title', 'Nouveau chauffeur')}</DialogTitle>
           </DialogHeader>
@@ -1642,7 +1642,7 @@ export const AdminDashboard = () => {
 
       {/* Edit Driver Dialog */}
       <Dialog open={!!editingDriver} onOpenChange={(o) => !o && setEditingDriver(null)}>
-        <DialogContent className="bg-[#1C1C1E] border border-[#3A3A3C] text-white">
+        <DialogContent className="bg-[#1C1C1E] border border-white/[0.08] text-white">
           <DialogHeader>
             <DialogTitle>{t('modals.editDriver.title', 'Modifier le chauffeur')}</DialogTitle>
             <DialogDescription>{t('modals.editDriver.subtitle', 'Mettez à jour les coordonnées ou réinitialisez le mot de passe du chauffeur.')}</DialogDescription>
@@ -1659,7 +1659,7 @@ export const AdminDashboard = () => {
 
       {/* Notifications Dialog */}
       <Dialog open={showNotifications} onOpenChange={setShowNotifications}>
-        <DialogContent className="bg-[#1C1C1E] border-[#3A3A3C] text-white max-h-[80vh] overflow-auto">
+        <DialogContent className="bg-[#1C1C1E] border-white/[0.08] text-white max-h-[80vh] overflow-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Bell className="w-5 h-5" />
@@ -1674,7 +1674,7 @@ export const AdminDashboard = () => {
                 <div 
                   key={idx} 
                   className={`p-4 rounded-lg border ${
-                    notif.read ? 'bg-[#2C2C2E] border-[#3A3A3C]' : 'bg-[#007AFF]/10 border-[#007AFF]/30'
+                    notif.read ? 'bg-white/[0.04] backdrop-blur-2xl border-white/[0.08]' : 'bg-[#007AFF]/10 border-[#007AFF]/30'
                   }`}
                 >
                   <div className="flex items-start justify-between">

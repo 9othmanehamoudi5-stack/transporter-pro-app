@@ -39,14 +39,17 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  /* Thème sombre Apple (macOS dark) */
-  background-color: #000000;
+  /* Thème sombre Apple : fond profond légèrement grisé (pas noir pur) */
+  background-color: #0D0D0F;
   color: #F5F5F7;
 }
 
+/* Hiérarchie typographique Apple : titres gros, gras, serrés */
+h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.025em; }
+h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
 h1, h2, h3, h4, h5, h6 {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-  letter-spacing: -0.015em;
 }
 
 /* Hiérarchie typographique Apple : titre gras, sous-titre gris */
@@ -133,12 +136,12 @@ input[type="range"]::-moz-range-thumb {
 
 @layer base {
   :root {
-    /* Palette sombre style Apple (macOS dark) */
-    --background: 0 0% 0%;
+    /* Palette sombre style Apple (macOS dark, option A) */
+    --background: 240 4% 5%;
     --foreground: 0 0% 96%;
-    --card: 0 0% 7%;
+    --card: 240 4% 11%;
     --card-foreground: 0 0% 96%;
-    --popover: 0 0% 8%;
+    --popover: 240 4% 12%;
     --popover-foreground: 0 0% 96%;
     --primary: 211 100% 50%;
     --primary-foreground: 0 0% 100%;
@@ -241,13 +244,31 @@ table, thead, tbody, tr, td, th {
   animation: pulse-alert 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Glass morphism */
+/* Glass morphism style Apple (verre iOS, flou + liseré lumineux) */
 .glass {
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
 }
+
+/* Animations douces Apple (fade + slide, 300ms ease-in-out) */
+@keyframes apple-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes apple-slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes apple-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-apple-fade { animation: apple-fade-in 0.3s ease-in-out; }
+.animate-apple-slide { animation: apple-slide-in 0.3s ease-in-out; }
+.animate-apple-scale { animation: apple-scale-in 0.25s ease-in-out; }
 
 /* One-hand design: large touch targets */
 .touch-target {
