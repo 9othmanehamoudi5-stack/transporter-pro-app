@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import Footer from '../components/Footer';
 import PlanDetailModal from '../components/PlanDetailModal';
+import Reveal from '../components/Reveal';
+import TiltCard from '../components/TiltCard';
 
 const LandingPage = () => {
   const navigate = useNavigate();
@@ -108,7 +110,7 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
           
           {/* Texte Hero */}
-          <div className="lg:col-span-7">
+          <Reveal delay={100}><div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007AFF]/10 border border-[#007AFF]/25 text-xs font-semibold text-[#007AFF] mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               La solution de gestion conçue pour les transporteurs routiers en France
@@ -152,10 +154,12 @@ const LandingPage = () => {
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#059669]" /> Prêt en 2 minutes</span>
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#059669]" /> Données hébergées en France (RGPD)</span>
             </div>
-          </div>
+          </div></Reveal>
 
           {/* Interface Mockup Dashboard (Style Pro Blanc/Gris) */}
           <div className="lg:col-span-5">
+          <Reveal delay={250}>
+          <TiltCard max={7}>
             <div className="rounded-2xl border border-white/[0.08] bg-[#1C1C1E] p-5 shadow-2xl shadow-black/60">
               
               {/* Header fenêtre */}
@@ -232,13 +236,15 @@ const LandingPage = () => {
               </div>
 
             </div>
+          </TiltCard>
+          </Reveal>
           </div>
 
         </div>
       </section>
 
       {/* 4. CHIFFRES CLÉS */}
-      <section className="py-12 px-6 bg-[#111113] border-b border-white/[0.06]">
+      <Reveal><section className="py-12 px-6 bg-[#111113] border-b border-white/[0.06]">
         <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div>
             <p className="text-3xl sm:text-4xl font-black font-mono text-[#059669]">30 jours</p>
@@ -257,10 +263,10 @@ const LandingPage = () => {
             <p className="text-xs uppercase tracking-wider text-zinc-500 mt-1 font-bold">Conforme e-CMR légale</p>
           </div>
         </div>
-      </section>
+      </section></Reveal>
 
       {/* 5. TABLEAU COMPARATIF VS ANCIENS LOGICIELS */}
-      <section id="comparatif" className="py-20 px-6 bg-[#0D0D0F]">
+      <Reveal><section id="comparatif" className="py-20 px-6 bg-[#0D0D0F]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
             <span className="text-xs uppercase tracking-[0.2em] text-[#007AFF] font-bold">Comparatif</span>
@@ -312,10 +318,10 @@ const LandingPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section></Reveal>
 
       {/* 6. LES 4 MODULES CLÉS (Style Cartes Blanches) */}
-      <section id="modules" className="py-20 px-6 bg-[#111113] border-t border-white/[0.06]">
+      <Reveal><section id="modules" className="py-20 px-6 bg-[#111113] border-t border-white/[0.06]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <span className="text-xs uppercase tracking-[0.2em] text-[#007AFF] font-bold">Tout-en-un</span>
@@ -395,15 +401,15 @@ const LandingPage = () => {
 
           </div>
         </div>
-      </section>
+      </section></Reveal>
 
       {/* 7. CALCULATEUR DE ROI */}
-      <section id="roi" className="py-20 px-6 bg-[#0D0D0F] border-t border-white/[0.06]">
+      <Reveal><section id="roi" className="py-20 px-6 bg-[#0D0D0F] border-t border-white/[0.06]">
         <ROICalculator onNavigate={navigate} />
-      </section>
+      </section></Reveal>
 
       {/* 8. GRILLE TARIFAIRE TRANSPARENTE */}
-      <section id="tarifs" className="py-20 px-6 bg-[#111113] border-t border-white/[0.06]">
+      <Reveal><section id="tarifs" className="py-20 px-6 bg-[#111113] border-t border-white/[0.06]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <span className="text-xs uppercase tracking-[0.2em] text-[#059669] font-bold">Sans engagement</span>
@@ -818,10 +824,10 @@ const LandingPage = () => {
 
           </div>
         </div>
-      </section>
+      </section></Reveal>
 
       {/* 9. FAQ DIRECTE */}
-      <section id="faq" className="py-20 px-6 bg-[#0D0D0F] border-t border-white/[0.06]">
+      <Reveal><section id="faq" className="py-20 px-6 bg-[#0D0D0F] border-t border-white/[0.06]">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
             <span className="text-xs uppercase tracking-[0.2em] text-[#007AFF] font-bold">Réponses claires</span>
@@ -872,10 +878,10 @@ const LandingPage = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section></Reveal>
 
       {/* 10. BANDEAU D'APPEL À L'ACTION FINAL */}
-      <section className="py-20 px-6 bg-[#000000] text-white text-center">
+      <Reveal><section className="py-20 px-6 bg-[#000000] text-white text-center">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
             Reprenez le contrôle de vos transports et de votre trésorerie.
@@ -891,13 +897,14 @@ const LandingPage = () => {
             <ArrowRight className="w-5 h-5" />
           </button>
         </div>
-      </section>
+      </section></Reveal>
 
       {/* 11. PLAN DETAIL MODALS */}
       {selectedPlan === 'starter' && (
         <PlanDetailModal
           open={selectedPlan === 'starter'}
           onClose={() => setSelectedPlan(null)}
+          onSimulate={() => { document.getElementById('roi')?.scrollIntoView({ behavior: 'smooth' }); }}
           plan={{
             id: 'starter',
             name: 'STARTER',
@@ -938,6 +945,7 @@ const LandingPage = () => {
         <PlanDetailModal
           open={selectedPlan === 'pme'}
           onClose={() => setSelectedPlan(null)}
+          onSimulate={() => { document.getElementById('roi')?.scrollIntoView({ behavior: 'smooth' }); }}
           plan={{
             id: 'pme',
             name: 'PME CROISSANCE',
@@ -979,6 +987,7 @@ const LandingPage = () => {
         <PlanDetailModal
           open={selectedPlan === 'flotte'}
           onClose={() => setSelectedPlan(null)}
+          onSimulate={() => { document.getElementById('roi')?.scrollIntoView({ behavior: 'smooth' }); }}
           plan={{
             id: 'flotte',
             name: 'FLOTTE PRO',

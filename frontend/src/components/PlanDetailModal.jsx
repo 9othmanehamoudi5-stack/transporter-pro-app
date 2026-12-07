@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useI18n } from '../i18n/index';
 import {
   Check, Lock, X, Truck, Zap, Building2, Shield, Clock, Sparkles,
-  FileText, MapPin, CreditCard, ArrowRight,
+  FileText, MapPin, CreditCard, ArrowRight, TrendingUp,
 } from 'lucide-react';
 
 /**
@@ -31,7 +31,7 @@ import {
  *   icon?: React.ElementType,
  * }
  */
-const PlanDetailModal = ({ open, onClose, plan }) => {
+const PlanDetailModal = ({ open, onClose, onSimulate, plan }) => {
   const { t } = useI18n();
 
   // Escape key to close
@@ -188,6 +188,16 @@ const PlanDetailModal = ({ open, onClose, plan }) => {
               {t('planModal.viewPlan', 'Voir ce plan')}
               <ArrowRight className="w-4 h-4" />
             </button>
+            {onSimulate && (
+              <button
+                onClick={() => { onClose(); onSimulate(); }}
+                className="w-full h-11 mt-2.5 rounded-[12px] bg-white/[0.06] border border-white/[0.1] hover:bg-white/[0.1] active:scale-[0.98] text-white font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2"
+                data-testid={`plan-modal-simulate-${plan.id}`}
+              >
+                <TrendingUp className="w-4 h-4 text-[#007AFF]" />
+                {t('planModal.simulate', 'Simuler mes économies')}
+              </button>
+            )}
             <p className="text-center text-[11px] text-zinc-500 mt-3">
               {t('planModal.footerNote', '30 jours d\'essai gratuit · Sans engagement · Résiliation libre')}
             </p>

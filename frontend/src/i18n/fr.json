@@ -777,5 +777,21 @@
     "checkMail": "Vérifiez votre boîte mail",
     "forgotTitle": "Mot de passe oublié",
     "emailLabel": "Adresse email"
+  },
+  "planModal": {
+    "close": "Fermer",
+    "saveYearly": "Économisez",
+    "vsMonthly": "vs mensuel",
+    "baseLabel": "Base",
+    "plusLabel": "+",
+    "perTruck": "/ camion",
+    "gainTitle": "Gain de temps réel",
+    "calcTitle": "Détail du calcul",
+    "included": "Inclus dans ce plan",
+    "notIncluded": "Non inclus",
+    "viewPlan": "Voir ce plan",
+    "simulate": "Simuler mes économies",
+    "footerNote": "30 jours d'essai gratuit · Sans engagement · Résiliation libre",
+    "viewDetails": "Voir tous les détails"
   }
 }

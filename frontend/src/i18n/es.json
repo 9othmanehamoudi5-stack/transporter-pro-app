@@ -777,5 +777,21 @@
     "checkMail": "Compruebe su buzón",
     "forgotTitle": "Contraseña olvidada",
     "emailLabel": "Correo electrónico"
+  },
+  "planModal": {
+    "close": "Cerrar",
+    "saveYearly": "Ahorra",
+    "vsMonthly": "vs mensual",
+    "baseLabel": "Base",
+    "plusLabel": "+",
+    "perTruck": "/ camión",
+    "gainTitle": "Ahorro de tiempo real",
+    "calcTitle": "Detalles del cálculo",
+    "included": "Incluido en este plan",
+    "notIncluded": "No incluido",
+    "viewPlan": "Ver este plan",
+    "simulate": "Simular mis ahorros",
+    "footerNote": "Prueba gratuita de 30 días · Sin compromiso · Cancelación libre",
+    "viewDetails": "Ver todos los detalles"
   }
 }

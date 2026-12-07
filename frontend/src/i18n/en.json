@@ -777,5 +777,21 @@
     "checkMail": "Check your mailbox",
     "forgotTitle": "Forgot password",
     "emailLabel": "Email address"
+  },
+  "planModal": {
+    "close": "Close",
+    "saveYearly": "Save",
+    "vsMonthly": "vs monthly",
+    "baseLabel": "Base",
+    "plusLabel": "+",
+    "perTruck": "/ truck",
+    "gainTitle": "Real time savings",
+    "calcTitle": "Calculation details",
+    "included": "Included in this plan",
+    "notIncluded": "Not included",
+    "viewPlan": "View this plan",
+    "simulate": "Simulate my savings",
+    "footerNote": "30-day free trial · No commitment · Cancel anytime",
+    "viewDetails": "View all details"
   }
 }
