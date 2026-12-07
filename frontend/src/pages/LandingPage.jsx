@@ -110,7 +110,7 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
           
           {/* Texte Hero */}
-          <Reveal delay={100}><div className="lg:col-span-7">
+          <Reveal delay={100} className="lg:col-span-7"><div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007AFF]/10 border border-[#007AFF]/25 text-xs font-semibold text-[#007AFF] mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               La solution de gestion conçue pour les transporteurs routiers en France
