@@ -369,7 +369,7 @@ export const RevenueAnalyticsModal = ({
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#121216] text-zinc-400 uppercase text-[10px] tracking-wider border-b border-white/[0.08]">
+                <thead className="bg-[#1C1C1E] text-zinc-400 uppercase text-[10px] tracking-wider border-b border-white/[0.08]">
                   <tr>
                     <th className="px-4 py-3">N° Facture</th>
                     <th className="px-4 py-3">Livraison / Client</th>
@@ -450,7 +450,7 @@ export const RevenueAnalyticsModal = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-white/[0.08] bg-[#121216] flex items-center justify-between flex-shrink-0 text-xs text-zinc-400">
+        <div className="p-4 border-t border-white/[0.08] bg-[#1C1C1E] flex items-center justify-between flex-shrink-0 text-xs text-zinc-400">
           <span>{t('ram.securized', "Transporter-Pro Factur-X & Trésorerie Sécurisée")}</span>
           <Button variant="outline" size="sm" onClick={onClose} className="border-white/[0.08]">
             Fermer

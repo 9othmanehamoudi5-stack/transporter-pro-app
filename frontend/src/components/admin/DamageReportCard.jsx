@@ -70,7 +70,7 @@ export const DamageReportCard = ({ report, onRetrySuccess }) => {
   return (
     <div 
       className={`bg-[#121214] border rounded-xl overflow-hidden ${
-        analysis.is_damaged ? 'border-red-500/30' : 'border-[#27272A]'
+        analysis.is_damaged ? 'border-red-500/30' : 'border-white/[0.08]'
       }`}
       data-testid={`damage-report-${report.report_id}`}
     >
@@ -179,7 +179,7 @@ export const DamageReportCard = ({ report, onRetrySuccess }) => {
               <Button 
                 onClick={loadPhoto} 
                 variant="outline" 
-                className="border-[#27272A] text-zinc-400"
+                className="border-white/[0.08] text-zinc-400"
                 disabled={loadingPhoto}
                 data-testid={`load-photo-${report.report_id}`}
               >
@@ -194,7 +194,7 @@ export const DamageReportCard = ({ report, onRetrySuccess }) => {
                 <img 
                   src={photoUrl} 
                   alt={t('litiges.photoAlt', 'Photo du colis')}
-                  className="max-h-64 rounded-lg border border-[#27272A] object-contain"
+                  className="max-h-64 rounded-lg border border-white/[0.08] object-contain"
                   data-testid={`photo-preview-${report.report_id}`}
                 />
               </div>

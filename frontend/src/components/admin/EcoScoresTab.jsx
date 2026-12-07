@@ -39,8 +39,8 @@ const CustomEcoTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (
-      <div className="bg-[#121216]/95 border border-[#27272A] rounded-xl p-3.5 shadow-2xl backdrop-blur-md min-w-[210px]">
-        <div className="flex items-center justify-between border-b border-[#27272A] pb-2 mb-2">
+      <div className="bg-[#1C1C1E]/95 border border-white/[0.08] rounded-xl p-3.5 shadow-2xl backdrop-blur-md min-w-[210px]">
+        <div className="flex items-center justify-between border-b border-white/[0.08] pb-2 mb-2">
           <span className="text-xs font-medium text-zinc-400 flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-zinc-500" />
             {label}
@@ -81,7 +81,7 @@ const CustomEcoTooltip = ({ active, payload, label }) => {
               </span>
             </div>
           )}
-          <div className="flex items-center justify-between pt-1 border-t border-[#27272A]/60 text-[11px]">
+          <div className="flex items-center justify-between pt-1 border-t border-white/[0.08]/60 text-[11px]">
             <span className="text-zinc-500">Cible Entreprise</span>
             <span className="font-mono text-amber-400/90 font-medium">85 pts</span>
           </div>
@@ -165,12 +165,12 @@ const EcoChart = ({ data, stats, ecoSummary = [] }) => {
 
   return (
     <div
-      className="bg-[#121216] border border-[#27272A] rounded-2xl p-6 shadow-xl relative overflow-hidden"
+      className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-6 shadow-xl relative overflow-hidden"
       data-testid="eco-chart"
     >
       {/* Background ambient gradient glow */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/[0.04] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/[0.04] rounded-full blur-3xl pointer-events-none" />
 
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 relative z-10">
@@ -193,7 +193,7 @@ const EcoChart = ({ data, stats, ecoSummary = [] }) => {
 
         <div className="flex flex-wrap items-center gap-2">
           {/* View switcher */}
-          <div className="bg-[#1A1A20] border border-[#27272A] rounded-lg p-0.5 flex items-center">
+          <div className="bg-[#2C2C2E] border border-white/[0.08] rounded-lg p-0.5 flex items-center">
             <button
               onClick={() => setChartView('fleet')}
               className={`px-3 py-1 text-xs font-medium rounded-md transition-all ${
@@ -218,7 +218,7 @@ const EcoChart = ({ data, stats, ecoSummary = [] }) => {
 
           {/* Time range pills (Fleet view only) */}
           {chartView === 'fleet' && (
-            <div className="bg-[#1A1A20] border border-[#27272A] rounded-lg p-0.5 flex items-center">
+            <div className="bg-[#2C2C2E] border border-white/[0.08] rounded-lg p-0.5 flex items-center">
               {[7, 14, 30].map((days) => (
                 <button
                   key={days}
@@ -252,11 +252,11 @@ const EcoChart = ({ data, stats, ecoSummary = [] }) => {
                   <stop offset="100%" stopColor="#3B82F6" stopOpacity={0.1} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} opacity={0.7} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.10)" vertical={false} opacity={0.7} />
               <XAxis
                 dataKey="date"
                 tick={{ fill: '#71717A', fontSize: 11 }}
-                axisLine={{ stroke: '#27272A' }}
+                axisLine={{ stroke: 'rgba(255,255,255,0.10)' }}
                 tickLine={false}
               />
               <YAxis
@@ -318,11 +318,11 @@ const EcoChart = ({ data, stats, ecoSummary = [] }) => {
                   <stop offset="100%" stopColor="#1D4ED8" stopOpacity={0.5} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} opacity={0.7} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.10)" vertical={false} opacity={0.7} />
               <XAxis
                 dataKey="name"
                 tick={{ fill: '#A1A1AA', fontSize: 12, fontWeight: 500 }}
-                axisLine={{ stroke: '#27272A' }}
+                axisLine={{ stroke: 'rgba(255,255,255,0.10)' }}
                 tickLine={false}
               />
               <YAxis
@@ -333,8 +333,8 @@ const EcoChart = ({ data, stats, ecoSummary = [] }) => {
               />
               <Tooltip
                 contentStyle={{
-                  background: '#121216',
-                  border: '1px solid #27272A',
+                  background: '#1C1C1E',
+                  border: '1px solid rgba(255,255,255,0.08)',
                   borderRadius: '12px',
                   color: '#fff',
                   fontSize: '12px',
@@ -357,7 +357,7 @@ const EcoChart = ({ data, stats, ecoSummary = [] }) => {
       </div>
 
       {/* Chart Footer Indicator */}
-      <div className="mt-4 pt-3 border-t border-[#27272A]/80 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400">
+      <div className="mt-4 pt-3 border-t border-white/[0.08]/80 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400">
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
@@ -472,8 +472,8 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
   return (
     <div className="space-y-6" data-testid="eco-scores-tab">
       {/* Top Banner / CRM Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-[#121216] via-[#16161D] to-[#121216] border border-[#27272A] rounded-2xl p-6 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-32 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-6 relative overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-32 bg-emerald-500/[0.05] rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-1.5">
@@ -499,7 +499,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
           <Button
             onClick={handleExportAudit}
             variant="outline"
-            className="border-[#27272A] bg-[#1A1A20] hover:bg-[#22222A] text-zinc-200 text-xs h-10 px-3.5"
+            className="border-white/[0.08] bg-[#2C2C2E] hover:bg-[#22222A] text-zinc-200 text-xs h-10 px-3.5"
             data-testid="eco-report-btn"
           >
             <Download className="w-3.5 h-3.5 mr-2 text-zinc-400" />
@@ -521,7 +521,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
       {/* 4 FINTECH KPI CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Score Moyen */}
-        <div className="bg-[#121216] border border-[#27272A] rounded-2xl p-5 relative overflow-hidden group hover:border-emerald-500/40 transition-colors">
+        <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-5 relative overflow-hidden group hover:border-emerald-500/40 transition-colors">
           <div className="flex items-center justify-between text-zinc-400 text-xs font-medium mb-3">
             <span>Score Moyen Flotte</span>
             <div className="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
@@ -546,7 +546,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
         </div>
 
         {/* Card 2: CO2 Total */}
-        <div className="bg-[#121216] border border-[#27272A] rounded-2xl p-5 relative overflow-hidden group hover:border-blue-500/40 transition-colors">
+        <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-5 relative overflow-hidden group hover:border-blue-500/40 transition-colors">
           <div className="flex items-center justify-between text-zinc-400 text-xs font-medium mb-3">
             <span>{t('eco.co2Total', "Émissions CO2 Total")}</span>
             <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
@@ -569,7 +569,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
         </div>
 
         {/* Card 3: Distance Totale */}
-        <div className="bg-[#121216] border border-[#27272A] rounded-2xl p-5 relative overflow-hidden group hover:border-purple-500/40 transition-colors">
+        <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-5 relative overflow-hidden group hover:border-purple-500/40 transition-colors">
           <div className="flex items-center justify-between text-zinc-400 text-xs font-medium mb-3">
             <span>Distance Flotte</span>
             <div className="w-7 h-7 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
@@ -592,7 +592,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
         </div>
 
         {/* Card 4: Bonus Assurance & Carburant */}
-        <div className="bg-[#121216] border border-[#27272A] rounded-2xl p-5 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
+        <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-5 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
           <div className="flex items-center justify-between text-zinc-400 text-xs font-medium mb-3">
             <span>Bonus RSE & Assurance</span>
             <div className="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
@@ -627,18 +627,14 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
             {top3.map((driver, i) => {
               const isFirst = i === 0;
               const isSecond = i === 1;
-              const badgeBg = isFirst
-                ? 'from-yellow-500/20 via-yellow-600/5 to-transparent border-yellow-500/40 shadow-yellow-950/20'
-                : isSecond
-                ? 'from-zinc-400/20 via-zinc-500/5 to-transparent border-zinc-400/40'
-                : 'from-amber-600/20 via-amber-700/5 to-transparent border-amber-600/40';
+              const badgeBg = '';
 
               const rankLabel = isFirst ? '🥇 1er Flotte' : isSecond ? '🥈 2e Place' : '🥉 3e Place';
 
               return (
                 <div
                   key={driver.driver_id || driver._id}
-                  className={`bg-gradient-to-b ${badgeBg} bg-[#121216] border rounded-2xl p-5 relative overflow-hidden transition-all hover:scale-[1.015] shadow-lg`}
+                  className={`bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-5 relative overflow-hidden transition-all duration-300 ease-in-out hover:bg-[#2C2C2E] shadow-lg shadow-black/40`}
                   data-testid={`podium-${i + 1}`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -653,7 +649,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
                     >
                       {rankLabel}
                     </span>
-                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#1A1A20] border border-[#27272A] text-zinc-300">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#2C2C2E] border border-white/[0.08] text-zinc-300">
                       {driver.vehicle_plate}
                     </span>
                   </div>
@@ -661,7 +657,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
                   <p className="font-bold text-lg text-white truncate">{driver.driver_name}</p>
                   <p className="text-xs text-zinc-400 truncate mb-4">{driver.vehicle_model}</p>
 
-                  <div className="flex items-end justify-between pt-3 border-t border-[#27272A]/70">
+                  <div className="flex items-end justify-between pt-3 border-t border-white/[0.08]/70">
                     <div>
                       <span className="text-[11px] text-zinc-400 uppercase font-semibold">{t('eco.ecoNote', "Note Éco")}</span>
                       <p
@@ -698,8 +694,8 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
       <EcoChart data={ecoDailyAvg} stats={stats} ecoSummary={enrichedSummary} />
 
       {/* COMPLETE FLEET TELEMETRY TABLE */}
-      <div className="bg-[#121216] border border-[#27272A] rounded-2xl overflow-hidden shadow-xl">
-        <div className="p-4 sm:p-5 border-b border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#16161D]/60">
+      <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl overflow-hidden shadow-xl">
+        <div className="p-4 sm:p-5 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#1C1C1E]/60">
           <div>
             <h3 className="font-bold text-white text-base flex items-center gap-2">
               <BarChart3 className="w-4 h-4 text-emerald-400" />
@@ -714,7 +710,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
             variant="outline"
             size="sm"
             onClick={handleExportAudit}
-            className="border-[#27272A] bg-[#1A1A20] text-zinc-300 hover:text-white text-xs h-9 self-start sm:self-auto"
+            className="border-white/[0.08] bg-[#2C2C2E] text-zinc-300 hover:text-white text-xs h-9 self-start sm:self-auto"
           >
             <FileText className="w-3.5 h-3.5 mr-1.5 text-zinc-400" />
             {t('eco.exportReport', 'Télécharger l’audit complet')}
@@ -723,7 +719,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
 
         <div className="overflow-x-auto">
           <table className="w-full text-left" data-testid="eco-driver-table">
-            <thead className="bg-[#1A1A20]/80 text-[11px] font-semibold text-zinc-400 uppercase tracking-wider border-b border-[#27272A]">
+            <thead className="bg-[#2C2C2E]/80 text-[11px] font-semibold text-zinc-400 uppercase tracking-wider border-b border-white/[0.08]">
               <tr>
                 <th className="px-5 py-3.5 w-12">{t('eco.rankNum', '#')}</th>
                 <th className="px-5 py-3.5">{t('eco.driverCol', 'Chauffeur & Véhicule')}</th>
@@ -734,7 +730,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
                 <th className="px-5 py-3.5 text-right">{t('eco.fuelL', 'Carburant')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#27272A]/50 text-xs">
+            <tbody className="divide-y divide-white/[0.06]/50 text-xs">
               {enrichedSummary.map((eco, i) => {
                 const score = Math.round(eco.avg_score || 0);
                 const scoreColor =
@@ -770,7 +766,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
                           <span className="text-[11px] text-zinc-400 truncate max-w-[180px]">
                             {eco.vehicle_model}
                           </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#1F1F26] border border-[#2A2A34] text-zinc-300">
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/[0.06] border border-[#2A2A34] text-zinc-300">
                             {eco.vehicle_plate}
                           </span>
                         </div>
@@ -783,7 +779,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
                       <span className="text-zinc-500 font-mono text-[11px]"> / 100</span>
                     </td>
                     <td className="px-5 py-4 w-48">
-                      <div className="w-full bg-[#1F1F24] rounded-full h-2 overflow-hidden">
+                      <div className="w-full bg-white/[0.06] rounded-full h-2 overflow-hidden">
                         <div
                           className={`h-full rounded-full ${barColor}`}
                           style={{ width: `${Math.min(100, Math.max(10, score))}%` }}

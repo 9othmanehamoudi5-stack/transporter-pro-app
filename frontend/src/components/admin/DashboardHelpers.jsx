@@ -31,7 +31,7 @@ export const StatCard = ({ title, value, icon: Icon, color = 'blue', pulse, subt
   const currentStyle = colorStyles[color] || colorStyles.blue;
 
   return (
-    <div className="bg-[#121214] border border-[#27272A] hover:border-zinc-700/80 rounded-2xl p-5 transition-all duration-200 relative group overflow-hidden shadow-sm flex flex-col justify-between">
+    <div className="bg-[#121214] border border-white/[0.08] hover:border-zinc-700/80 rounded-2xl p-5 transition-all duration-200 relative group overflow-hidden shadow-sm flex flex-col justify-between">
       {/* Top micro-gradient border line */}
       <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${currentStyle.glow} opacity-60 group-hover:opacity-100 transition-opacity`} />
       
@@ -64,7 +64,7 @@ export const StatCard = ({ title, value, icon: Icon, color = 'blue', pulse, subt
       </div>
 
       {subtext && (
-        <p className="text-xs text-zinc-500 mt-3 pt-2.5 border-t border-[#27272A]/70 flex items-center justify-between">
+        <p className="text-xs text-zinc-500 mt-3 pt-2.5 border-t border-white/[0.08]/70 flex items-center justify-between">
           <span>{subtext}</span>
           {trend && <span className="font-mono text-zinc-400 text-[11px]">{trend}</span>}
         </p>
@@ -86,8 +86,8 @@ export const GatedButton = ({ label, icon: Icon, feature, hasFeature, getMessage
       }}
       className={`flex flex-col items-center justify-center gap-2.5 p-4 rounded-2xl border transition-all duration-200 group active:scale-[0.98] ${
         locked 
-          ? 'bg-[#121214] border-[#27272A] opacity-50 cursor-not-allowed' 
-          : 'bg-[#121214] border-[#27272A] hover:border-[#0066FF]/60 hover:bg-[#1A1A1E] cursor-pointer shadow-sm'
+          ? 'bg-[#121214] border-white/[0.08] opacity-50 cursor-not-allowed' 
+          : 'bg-[#121214] border-white/[0.08] hover:border-[#0066FF]/60 hover:bg-[#1A1A1E] cursor-pointer shadow-sm'
       }`}
       data-testid={`gated-${feature}`}
     >
@@ -95,7 +95,7 @@ export const GatedButton = ({ label, icon: Icon, feature, hasFeature, getMessage
         <div className={`w-11 h-11 rounded-xl flex items-center justify-center border transition-colors ${
           locked 
             ? 'bg-zinc-900 border-zinc-800 text-zinc-600' 
-            : 'bg-[#1A1A1E] border-[#27272A] text-[#0066FF] group-hover:border-[#0066FF]/40 group-hover:bg-[#0066FF]/10'
+            : 'bg-[#1A1A1E] border-white/[0.08] text-[#0066FF] group-hover:border-[#0066FF]/40 group-hover:bg-[#0066FF]/10'
         }`}>
           <Icon className="w-5 h-5" />
         </div>
@@ -116,7 +116,7 @@ export const GatedButton = ({ label, icon: Icon, feature, hasFeature, getMessage
 export const LockedFeatureOverlay = ({ feature, message, onUpgrade }) => {
   const { t } = useI18n();
   return (
-    <div className="bg-[#121214] border border-[#27272A] rounded-2xl p-12 text-center" data-testid={`locked-${feature}`}>
+    <div className="bg-[#121214] border border-white/[0.08] rounded-2xl p-12 text-center" data-testid={`locked-${feature}`}>
       <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-zinc-800/50 flex items-center justify-center">
         <Lock className="w-8 h-8 text-zinc-500" />
       </div>

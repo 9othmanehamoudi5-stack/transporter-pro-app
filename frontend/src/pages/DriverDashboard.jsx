@@ -237,12 +237,12 @@ export const DriverDashboard = () => {
   const completedDeliveries = deliveries.filter(d => d.status === 'delivered');
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] pb-24">
+    <div className="min-h-screen bg-[#1C1C1E] pb-24">
       <Toaster richColors position="top-center" />
       <DemoBanner />
       
       {/* Header */}
-      <header className="sticky top-0 z-30 bg-[#121214] border-b border-[#27272A] px-4 py-3 safe-area-inset-top">
+      <header className="sticky top-0 z-30 bg-[#121214] border-b border-white/[0.08] px-4 py-3 safe-area-inset-top">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-[#0066FF] rounded-xl flex items-center justify-center">
@@ -286,7 +286,7 @@ export const DriverDashboard = () => {
           <span className="text-[10px] text-zinc-400 font-mono">{t('dd.gpsCnil', "Conforme CNIL")}</span>
         </div>
       ) : (
-        <div className="mx-4 mt-3 px-3.5 py-1.5 rounded-xl bg-[#1A1A20] border border-[#27272A] flex items-center justify-between text-xs text-zinc-400" data-testid="driver-gps-inactive">
+        <div className="mx-4 mt-3 px-3.5 py-1.5 rounded-xl bg-[#2C2C2E] border border-white/[0.08] flex items-center justify-between text-xs text-zinc-400" data-testid="driver-gps-inactive">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-zinc-500" />
             <span>{t('dd.gpsIdle', "GPS en veille (Aucune course en cours)")}</span>
@@ -297,15 +297,15 @@ export const DriverDashboard = () => {
 
       {/* Stats Bar */}
       <div className="px-4 py-4 grid grid-cols-3 gap-3">
-        <div className="bg-[#121214] border border-[#27272A] rounded-xl p-3 text-center">
+        <div className="bg-[#121214] border border-white/[0.08] rounded-xl p-3 text-center">
           <p className="text-2xl font-bold font-mono text-[#0066FF]">{stats?.pending || 0}</p>
           <p className="text-xs text-zinc-400">{t('dd.statInTransit', "En cours")}</p>
         </div>
-        <div className="bg-[#121214] border border-[#27272A] rounded-xl p-3 text-center">
+        <div className="bg-[#121214] border border-white/[0.08] rounded-xl p-3 text-center">
           <p className="text-2xl font-bold font-mono text-green-400">{stats?.completed_today || 0}</p>
           <p className="text-xs text-zinc-400">{t('dd.statDelivered', "Livrées")}</p>
         </div>
-        <div className="bg-[#121214] border border-[#27272A] rounded-xl p-3 text-center">
+        <div className="bg-[#121214] border border-white/[0.08] rounded-xl p-3 text-center">
           <p className={`text-2xl font-bold font-mono ${
             (ecoScore?.score || stats?.eco_score || 0) >= 80 ? 'text-green-400' : 
             (ecoScore?.score || stats?.eco_score || 0) >= 60 ? 'text-yellow-400' : 'text-red-400'
@@ -318,7 +318,7 @@ export const DriverDashboard = () => {
       <div className="px-4 py-2">
         <button
           onClick={() => setShowScanner(true)}
-          className="w-full flex items-center justify-center gap-2 py-3 bg-[#121214] border border-[#27272A] rounded-xl text-sm text-zinc-300 hover:border-[#0066FF]/30 transition-colors"
+          className="w-full flex items-center justify-center gap-2 py-3 bg-[#121214] border border-white/[0.08] rounded-xl text-sm text-zinc-300 hover:border-[#0066FF]/30 transition-colors"
           data-testid="driver-scan-btn"
         >
           <ScanLine className="w-4 h-4 text-[#0066FF]" />
@@ -349,7 +349,7 @@ export const DriverDashboard = () => {
               </h2>
               
               {pendingDeliveries.length === 0 ? (
-                <div className="bg-[#121214] border border-[#27272A] rounded-2xl p-8 text-center">
+                <div className="bg-[#121214] border border-white/[0.08] rounded-2xl p-8 text-center">
                   <Package className="w-12 h-12 mx-auto mb-3 text-zinc-600" />
                   <p className="text-zinc-400">{t('dd.noAssigned', "Aucune livraison assignée")}</p>
                 </div>
@@ -377,7 +377,7 @@ export const DriverDashboard = () => {
                 {completedDeliveries.slice(0, 3).map((delivery) => (
                   <div 
                     key={delivery.tracking_id}
-                    className="bg-[#121214] border border-[#27272A] rounded-xl p-4 opacity-60"
+                    className="bg-[#121214] border border-white/[0.08] rounded-xl p-4 opacity-60"
                   >
                     <div className="flex items-center justify-between">
                       <div>
@@ -395,7 +395,7 @@ export const DriverDashboard = () => {
 
         {activeTab === 'eco' && (
           <div className="space-y-4">
-            <div className="bg-[#121214] border border-[#27272A] rounded-2xl p-6 text-center">
+            <div className="bg-[#121214] border border-white/[0.08] rounded-2xl p-6 text-center">
               <Leaf className="w-12 h-12 mx-auto mb-4 text-green-400" />
               <p className="text-6xl font-bold font-mono text-green-400 mb-2">
                 {ecoScore?.score || 0}
@@ -404,19 +404,19 @@ export const DriverDashboard = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-[#121214] border border-[#27272A] rounded-xl p-4">
+              <div className="bg-[#121214] border border-white/[0.08] rounded-xl p-4">
                 <p className="text-sm text-zinc-400 mb-1">{t('dd.distance', "Distance")}</p>
                 <p className="text-xl font-bold font-mono">{ecoScore?.distance_km || 0} km</p>
               </div>
-              <div className="bg-[#121214] border border-[#27272A] rounded-xl p-4">
+              <div className="bg-[#121214] border border-white/[0.08] rounded-xl p-4">
                 <p className="text-sm text-zinc-400 mb-1">{t('dd.co2', "CO2")}</p>
                 <p className="text-xl font-bold font-mono">{ecoScore?.co2_kg || 0} kg</p>
               </div>
-              <div className="bg-[#121214] border border-[#27272A] rounded-xl p-4">
+              <div className="bg-[#121214] border border-white/[0.08] rounded-xl p-4">
                 <p className="text-sm text-zinc-400 mb-1">{t('dd.harshBraking', "Freinages brusques")}</p>
                 <p className="text-xl font-bold font-mono text-yellow-400">{ecoScore?.harsh_braking_count || 0}</p>
               </div>
-              <div className="bg-[#121214] border border-[#27272A] rounded-xl p-4">
+              <div className="bg-[#121214] border border-white/[0.08] rounded-xl p-4">
                 <p className="text-sm text-zinc-400 mb-1">{t('dd.accelerations', "Accélérations")}</p>
                 <p className="text-xl font-bold font-mono text-yellow-400">{ecoScore?.harsh_acceleration_count || 0}</p>
               </div>
@@ -439,7 +439,7 @@ export const DriverDashboard = () => {
       </div>
 
       {/* Bottom Navigation - One Hand Design */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-[#121214] border-t border-[#27272A] px-4 py-2 safe-area-inset-bottom">
+      <nav className="fixed bottom-0 left-0 right-0 bg-[#121214] border-t border-white/[0.08] px-4 py-2 safe-area-inset-bottom">
         <div className="flex justify-around">
           <button
             onClick={() => setActiveTab('deliveries')}
@@ -475,7 +475,7 @@ export const DriverDashboard = () => {
       {/* AI Analysis Result Overlay */}
       {analysisResult && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" data-testid="ai-result-overlay">
-          <div className="bg-[#121214] border border-[#27272A] rounded-2xl p-6 max-w-sm w-full">
+          <div className="bg-[#121214] border border-white/[0.08] rounded-2xl p-6 max-w-sm w-full">
             <div className="text-center mb-4">
               {analysisResult.is_damaged ? (
                 <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-red-500/10 flex items-center justify-center">
@@ -602,7 +602,7 @@ const DeliveryCard = ({ delivery, onStart, onPhoto, onComplete, pendingPhotos = 
               <Button 
                 onClick={onPhoto}
                 variant="outline"
-                className="h-14 text-base border-[#27272A] rounded-xl"
+                className="h-14 text-base border-white/[0.08] rounded-xl"
                 data-testid={`photo-btn-${delivery.tracking_id}`}
               >
                 <Camera className="w-5 h-5 mr-2" />
@@ -675,14 +675,14 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0A0A0B] flex flex-col" data-testid="camera-modal">
+    <div className="fixed inset-0 z-50 bg-[#1C1C1E] flex flex-col" data-testid="camera-modal">
       {/* Hidden file inputs */}
       <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => processImage(e.target.files?.[0])} data-testid="camera-file-input" />
       <input ref={galleryInputRef} type="file" accept="image/*" className="hidden" onChange={(e) => processImage(e.target.files?.[0])} data-testid="gallery-file-input" />
       <canvas ref={canvasRef} className="hidden" />
 
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-[#27272A]">
+      <div className="flex items-center justify-between p-4 border-b border-white/[0.08]">
         <div>
           <p className="font-mono text-sm text-zinc-400">{delivery.tracking_id}</p>
           <p className="font-semibold text-white">{t('dd.photoOfParcel', "Photo du colis")}</p>
@@ -718,7 +718,7 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
       </div>
 
       {/* Action Buttons */}
-      <div className="p-4 pb-6 bg-[#121214] border-t border-[#27272A] safe-area-inset-bottom">
+      <div className="p-4 pb-6 bg-[#121214] border-t border-white/[0.08] safe-area-inset-bottom">
         {previewUrl ? (
           <div className="space-y-3 max-w-sm mx-auto">
             <Button
@@ -743,7 +743,7 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
               onClick={handleReset}
               disabled={analyzing}
               variant="outline"
-              className="w-full h-12 border-[#27272A] rounded-xl text-zinc-400"
+              className="w-full h-12 border-white/[0.08] rounded-xl text-zinc-400"
               data-testid="retake-photo-btn"
             >
               <RefreshCw className="w-4 h-4 mr-2" />
@@ -763,7 +763,7 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
             <Button
               onClick={() => galleryInputRef.current?.click()}
               variant="outline"
-              className="w-full h-14 text-base border-[#27272A] rounded-xl text-zinc-300"
+              className="w-full h-14 text-base border-white/[0.08] rounded-xl text-zinc-300"
               data-testid="gallery-btn"
             >
               <Upload className="w-5 h-5 mr-2" />
@@ -779,9 +779,9 @@ const CameraModal = ({ delivery, onCapture, onClose }) => {
 const SignatureModal = ({ delivery, onSign, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-      <div className="bg-[#0A0A0B] border border-[#27272A] rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-[#27272A] bg-[#121214] flex-shrink-0">
+        <div className="flex items-center justify-between p-4 border-b border-white/[0.08] bg-[#121214] flex-shrink-0">
           <div>
             <p className="font-mono text-xs text-zinc-400">{delivery.tracking_id}</p>
             <p className="font-semibold text-sm sm:text-base text-white">{delivery.recipient_name}</p>

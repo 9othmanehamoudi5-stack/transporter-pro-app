@@ -56,7 +56,7 @@ const InspectionCard = ({ inspection }) => {
 
   return (
     <div className={`bg-[#121214] border rounded-xl overflow-hidden transition-colors ${
-      inspection.has_anomaly ? 'border-red-500/30' : 'border-[#27272A]'
+      inspection.has_anomaly ? 'border-red-500/30' : 'border-white/[0.08]'
     }`}>
       {/* Header */}
       <div
@@ -88,7 +88,7 @@ const InspectionCard = ({ inspection }) => {
 
       {/* Expanded detail */}
       {expanded && (
-        <div className="border-t border-[#27272A] p-4 space-y-3 bg-[#0E0E10]">
+        <div className="border-t border-white/[0.08] p-4 space-y-3 bg-[#0E0E10]">
           {/* Infos de base */}
           <div className="grid grid-cols-2 gap-3 text-sm">
             {inspection.odometer_start && (
@@ -179,7 +179,7 @@ export const InspectionsTab = () => {
         </div>
         <button
           onClick={fetchData}
-          className="flex items-center gap-2 px-3 py-2 bg-[#1A1A1E] border border-[#27272A] rounded-xl text-sm text-zinc-300 hover:text-white transition-colors"
+          className="flex items-center gap-2 px-3 py-2 bg-[#1A1A1E] border border-white/[0.08] rounded-xl text-sm text-zinc-300 hover:text-white transition-colors"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           Actualiser
@@ -189,7 +189,7 @@ export const InspectionsTab = () => {
       {/* Today summary cards */}
       {summary && (
         <div className="grid grid-cols-3 gap-4">
-          <div className="bg-[#121214] border border-[#27272A] rounded-xl p-4 text-center">
+          <div className="bg-[#121214] border border-white/[0.08] rounded-xl p-4 text-center">
             <p className="text-3xl font-bold font-mono text-[#0066FF]">{summary.total}</p>
             <p className="text-xs text-zinc-400 mt-1">{t('insp.today', "Contrôles aujourd'hui")}</p>
           </div>
@@ -217,7 +217,7 @@ export const InspectionsTab = () => {
             className={`px-3 py-1.5 rounded-lg text-sm transition-colors border ${
               filter === f.id
                 ? 'bg-[#0066FF] border-[#0066FF] text-white'
-                : 'bg-[#1A1A1E] border-[#27272A] text-zinc-400 hover:text-white'
+                : 'bg-[#1A1A1E] border-white/[0.08] text-zinc-400 hover:text-white'
             }`}
           >
             {f.label}
@@ -232,7 +232,7 @@ export const InspectionsTab = () => {
           <RefreshCw className="w-6 h-6 animate-spin text-zinc-500" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-[#121214] border border-[#27272A] rounded-2xl p-12 text-center">
+        <div className="bg-[#121214] border border-white/[0.08] rounded-2xl p-12 text-center">
           <ClipboardCheck className="w-12 h-12 mx-auto mb-3 text-zinc-600" />
           <p className="text-zinc-400">
             {filter === 'anomaly' ? 'Aucune anomalie signalée 🎉' : 'Aucun contrôle enregistré'}

@@ -59,7 +59,7 @@ export const NewDeliveryForm = ({ drivers, onSubmit, onCancel }) => {
         <select
           value={formData.driver_id}
           onChange={(e) => setFormData({ ...formData, driver_id: e.target.value })}
-          className="w-full h-12 bg-[#0A0A0B] border border-[#27272A] rounded-lg px-3 text-white text-sm"
+          className="w-full h-12 bg-[#1C1C1E] border border-white/[0.08] rounded-lg px-3 text-white text-sm"
           data-testid="delivery-driver-select"
         >
           <option value="">— {t('modals.newDelivery.noDriver', 'Non assigné')} —</option>
@@ -98,7 +98,7 @@ export const NewDeliveryForm = ({ drivers, onSubmit, onCancel }) => {
           }}
           onBlur={() => setTimeout(() => setShowPickupSuggestions(false), 200)}
           placeholder="Ex: 15 Rue de l'Industrie, 95000 Cergy (ou laisser vide pour dépôt habituel)"
-          className="bg-[#0A0A0B] border-[#27272A] text-xs"
+          className="bg-[#1C1C1E] border-white/[0.08] text-xs"
           data-testid="delivery-pickup-address"
           autoComplete="off"
         />
@@ -126,7 +126,7 @@ export const NewDeliveryForm = ({ drivers, onSubmit, onCancel }) => {
           onChange={(e) => setFormData({ ...formData, recipient_name: sanitizeName(e.target.value) })}
           required
           placeholder={t('modals.newDelivery.recipientNamePh', 'Jean Dupont')}
-          className="bg-[#0A0A0B] border-[#27272A]"
+          className="bg-[#1C1C1E] border-white/[0.08]"
           data-testid="delivery-recipient-name"
         />
       </div>
@@ -155,12 +155,12 @@ export const NewDeliveryForm = ({ drivers, onSubmit, onCancel }) => {
           onBlur={() => setTimeout(() => setShowAddrSuggestions(false), 200)}
           required
           placeholder={t('modals.newDelivery.addressPh', '12 Rue de la Paix, 75002 Paris')}
-          className={`bg-[#0A0A0B] ${addressError ? 'border-red-500 ring-1 ring-red-500/60' : 'border-[#27272A]'}`}
+          className={`bg-[#1C1C1E] ${addressError ? 'border-red-500 ring-1 ring-red-500/60' : 'border-white/[0.08]'}`}
           data-testid="delivery-address"
           autoComplete="off"
         />
         {showAddrSuggestions && addressSuggestions.length > 0 && (
-          <ul className="absolute z-50 top-full left-0 right-0 bg-[#1A1A1E] border border-[#27272A] rounded-lg mt-1 shadow-xl max-h-48 overflow-y-auto">
+          <ul className="absolute z-50 top-full left-0 right-0 bg-[#1A1A1E] border border-white/[0.08] rounded-lg mt-1 shadow-xl max-h-48 overflow-y-auto">
             {addressSuggestions.map((s, idx) => (
               <li key={idx}
                 className="px-3 py-2 text-sm text-white hover:bg-[#27272A] cursor-pointer"
@@ -185,7 +185,7 @@ export const NewDeliveryForm = ({ drivers, onSubmit, onCancel }) => {
           required
           inputMode="numeric"
           placeholder="+33 6 12 34 56 78"
-          className="bg-[#0A0A0B] border-[#27272A]"
+          className="bg-[#1C1C1E] border-white/[0.08]"
         />
       </div>
       <div className="grid grid-cols-2 gap-3">
@@ -195,7 +195,7 @@ export const NewDeliveryForm = ({ drivers, onSubmit, onCancel }) => {
             value={formData.package_description}
             onChange={(e) => setFormData({ ...formData, package_description: e.target.value })}
             required
-            className="bg-[#0A0A0B] border-[#27272A]"
+            className="bg-[#1C1C1E] border-white/[0.08]"
           />
         </div>
         <div className="space-y-2">
@@ -205,12 +205,12 @@ export const NewDeliveryForm = ({ drivers, onSubmit, onCancel }) => {
             value={formData.weight_kg}
             onChange={(e) => setFormData({ ...formData, weight_kg: parseFloat(e.target.value) })}
             required
-            className="bg-[#0A0A0B] border-[#27272A]"
+            className="bg-[#1C1C1E] border-white/[0.08]"
           />
         </div>
       </div>
       <div className="flex gap-3">
-        <Button type="button" variant="outline" onClick={onCancel} className="flex-1 border-[#27272A]">
+        <Button type="button" variant="outline" onClick={onCancel} className="flex-1 border-white/[0.08]">
           {t('actions.cancel', 'Annuler')}
         </Button>
         <Button type="submit" disabled={verifying} className="flex-1 bg-[#0066FF] hover:bg-[#0052CC] disabled:opacity-50" data-testid="delivery-submit-btn">
@@ -257,13 +257,13 @@ export const NewDriverForm = ({ onSubmit, onCancel }) => {
           onChange={(e) => setFormData({ ...formData, name: sanitizeName(e.target.value) })}
           required
           placeholder={t('modals.addDriver.namePh', 'Jean Dupont')}
-          className="bg-[#0A0A0B] border-[#27272A]"
+          className="bg-[#1C1C1E] border-white/[0.08]"
           data-testid="driver-name-input"
         />
       </div>
       <div className="space-y-2">
         <Label>{t('modals.addDriver.email', 'Email')}</Label>
-        <div className="flex items-stretch rounded-lg border border-[#27272A] focus-within:border-[#0066FF] bg-[#0A0A0B] overflow-hidden">
+        <div className="flex items-stretch rounded-lg border border-white/[0.08] focus-within:border-[#0066FF] bg-[#1C1C1E] overflow-hidden">
           <input
             type="text"
             value={formData.emailLocal}
@@ -273,7 +273,7 @@ export const NewDriverForm = ({ onSubmit, onCancel }) => {
             className="flex-1 bg-transparent px-3 py-2 text-white text-sm outline-none"
             data-testid="driver-email-local"
           />
-          <span className="px-3 flex items-center text-sm text-zinc-400 bg-[#1A1A1E] border-l border-[#27272A] select-none" data-testid="email-suffix">
+          <span className="px-3 flex items-center text-sm text-zinc-400 bg-[#1A1A1E] border-l border-white/[0.08] select-none" data-testid="email-suffix">
             {GMAIL_DOMAIN}
           </span>
         </div>
@@ -287,7 +287,7 @@ export const NewDriverForm = ({ onSubmit, onCancel }) => {
           required
           minLength={8}
           placeholder="••••••••"
-          className="bg-[#0A0A0B] border-[#27272A]"
+          className="bg-[#1C1C1E] border-white/[0.08]"
         />
       </div>
       <div className="space-y-2">
@@ -297,7 +297,7 @@ export const NewDriverForm = ({ onSubmit, onCancel }) => {
           onChange={(e) => setFormData({ ...formData, phone: sanitizePhone(e.target.value) })}
           inputMode="numeric"
           placeholder="0612345678"
-          className="bg-[#0A0A0B] border-[#27272A]"
+          className="bg-[#1C1C1E] border-white/[0.08]"
           data-testid="driver-phone-input"
         />
       </div>
@@ -307,12 +307,12 @@ export const NewDriverForm = ({ onSubmit, onCancel }) => {
           value={formData.vehicle_plate}
           onChange={(e) => setFormData({ ...formData, vehicle_plate: sanitizePlate(e.target.value) })}
           placeholder="AB-123-CD"
-          className="bg-[#0A0A0B] border-[#27272A] uppercase"
+          className="bg-[#1C1C1E] border-white/[0.08] uppercase"
           data-testid="driver-plate-input"
         />
       </div>
       <div className="flex gap-3">
-        <Button type="button" variant="outline" onClick={onCancel} className="flex-1 border-[#27272A]">
+        <Button type="button" variant="outline" onClick={onCancel} className="flex-1 border-white/[0.08]">
           {t('actions.cancel', 'Annuler')}
         </Button>
         <Button type="submit" className="flex-1 bg-[#0066FF] hover:bg-[#0052CC]">
@@ -365,7 +365,7 @@ export const EditDriverForm = ({ driver, onSubmit, onCancel }) => {
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: sanitizeName(e.target.value) })}
           required
-          className="bg-[#0A0A0B] border-[#27272A]"
+          className="bg-[#1C1C1E] border-white/[0.08]"
           data-testid="edit-driver-name"
         />
       </div>
@@ -378,7 +378,7 @@ export const EditDriverForm = ({ driver, onSubmit, onCancel }) => {
             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
             placeholder={t('modals.editDriver.passwordPh', 'Laisser vide si inchangé (min. 6 car.)')}
             minLength={6}
-            className="bg-[#0A0A0B] border-[#27272A] pr-10"
+            className="bg-[#1C1C1E] border-white/[0.08] pr-10"
             data-testid="edit-driver-password"
           />
           <button
@@ -400,7 +400,7 @@ export const EditDriverForm = ({ driver, onSubmit, onCancel }) => {
           value={formData.phone}
           onChange={(e) => setFormData({ ...formData, phone: sanitizePhone(e.target.value) })}
           inputMode="numeric"
-          className="bg-[#0A0A0B] border-[#27272A]"
+          className="bg-[#1C1C1E] border-white/[0.08]"
           data-testid="edit-driver-phone"
         />
       </div>
@@ -410,12 +410,12 @@ export const EditDriverForm = ({ driver, onSubmit, onCancel }) => {
           value={formData.vehicle_plate}
           onChange={(e) => setFormData({ ...formData, vehicle_plate: sanitizePlate(e.target.value) })}
           placeholder="AB-123-CD"
-          className="bg-[#0A0A0B] border-[#27272A] uppercase"
+          className="bg-[#1C1C1E] border-white/[0.08] uppercase"
           data-testid="edit-driver-plate"
         />
       </div>
       <div className="flex gap-3 pt-2">
-        <Button type="button" variant="outline" onClick={onCancel} className="flex-1 border-[#27272A]">
+        <Button type="button" variant="outline" onClick={onCancel} className="flex-1 border-white/[0.08]">
           {t('actions.cancel', 'Annuler')}
         </Button>
         <Button type="submit" disabled={saving} className="flex-1 bg-[#0066FF] hover:bg-[#0052CC] disabled:opacity-50" data-testid="edit-driver-submit">
@@ -460,7 +460,7 @@ export const AssignDeliveryForm = ({ trackingId, delivery, drivers, onSubmit, on
           value={formData.client_name}
           onChange={(e) => setFormData({ ...formData, client_name: sanitizeName(e.target.value) })}
           placeholder={t('modals.assignDriver.clientNamePh', 'Entrez le nom du client')}
-          className="h-12 bg-[#0A0A0B] border border-[#27272A] focus:border-[#0066FF]"
+          className="h-12 bg-[#1C1C1E] border border-white/[0.08] focus:border-[#0066FF]"
           data-testid="client-name-input"
         />
       </div>
@@ -472,7 +472,7 @@ export const AssignDeliveryForm = ({ trackingId, delivery, drivers, onSubmit, on
           value={formData.address}
           onChange={(e) => setFormData({ ...formData, address: e.target.value })}
           placeholder={t('modals.assignDriver.addressPh', "Entrez l'adresse complète")}
-          className="h-12 bg-[#0A0A0B] border border-[#27272A] focus:border-[#0066FF]"
+          className="h-12 bg-[#1C1C1E] border border-white/[0.08] focus:border-[#0066FF]"
           data-testid="address-input"
         />
       </div>
@@ -484,12 +484,12 @@ export const AssignDeliveryForm = ({ trackingId, delivery, drivers, onSubmit, on
           onValueChange={(value) => setFormData({ ...formData, driver_id: value })}
         >
           <SelectTrigger
-            className="h-12 bg-[#0A0A0B] border border-[#27272A] focus:border-[#0066FF]"
+            className="h-12 bg-[#1C1C1E] border border-white/[0.08] focus:border-[#0066FF]"
             data-testid="driver-select"
           >
             <SelectValue placeholder={t('modals.assignDriver.selectDriver', 'Sélectionnez un chauffeur')} />
           </SelectTrigger>
-          <SelectContent className="bg-[#1A1A1E] border border-[#27272A]">
+          <SelectContent className="bg-[#1A1A1E] border border-white/[0.08]">
             {drivers.length === 0 ? (
               <SelectItem value="none" disabled>{t('modals.assignDriver.noDrivers', 'Aucun chauffeur disponible')}</SelectItem>
             ) : (
@@ -517,7 +517,7 @@ export const AssignDeliveryForm = ({ trackingId, delivery, drivers, onSubmit, on
           type="button"
           variant="outline"
           onClick={onCancel}
-          className="flex-1 h-12 border border-[#27272A] hover:bg-[#1A1A1E]"
+          className="flex-1 h-12 border border-white/[0.08] hover:bg-[#1A1A1E]"
         >
           {t('actions.cancel', 'Annuler')}
         </Button>
