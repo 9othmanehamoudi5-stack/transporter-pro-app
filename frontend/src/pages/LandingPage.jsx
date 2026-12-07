@@ -8,6 +8,7 @@ import {
   HelpCircle, ChevronUp, Lock
 } from 'lucide-react';
 import Footer from '../components/Footer';
+import PlanDetailModal from '../components/PlanDetailModal';
 
 const LandingPage = () => {
   const navigate = useNavigate();
@@ -19,6 +20,7 @@ const LandingPage = () => {
   const [truckCount, setTruckCount] = useState(5);
   const [billingCycle, setBillingCycle] = useState('monthly'); // 'monthly' | 'yearly'
   const [add3D, setAdd3D] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState(null); // 'starter' | 'pme' | 'flotte'
 
   // Calcul dynamique du prix selon le modèle Base fixe + Prix par camion + option 3D
   const calcPrice = (base, perTruck, trucks, yearly, addon3D) => {
@@ -597,6 +599,13 @@ const LandingPage = () => {
               >
                 Démarrer l'essai gratuit
               </button>
+              <button
+                onClick={() => setSelectedPlan('starter')}
+                className="w-full py-2.5 mt-2.5 rounded-xl text-xs font-semibold text-[#007AFF] hover:bg-[#007AFF]/10 transition-all"
+                data-testid="plan-details-starter"
+              >
+                Voir tous les détails
+              </button>
             </div>
 
             {/* PME (Recommandé) */}
@@ -693,6 +702,13 @@ const LandingPage = () => {
                 className="w-full py-4 rounded-xl bg-[#007AFF] hover:bg-[#0055D4] text-white font-bold text-sm transition-all shadow-md shadow-[#007AFF]/25"
               >
                 Démarrer l'essai 30 jours
+              </button>
+              <button
+                onClick={() => setSelectedPlan('pme')}
+                className="w-full py-2.5 mt-2.5 rounded-xl text-xs font-semibold text-[#007AFF] hover:bg-[#007AFF]/10 transition-all"
+                data-testid="plan-details-pme"
+              >
+                Voir tous les détails
               </button>
             </div>
 
@@ -791,6 +807,13 @@ const LandingPage = () => {
               >
                 Démarrer l'essai gratuit
               </button>
+              <button
+                onClick={() => setSelectedPlan('flotte')}
+                className="w-full py-2.5 mt-2.5 rounded-xl text-xs font-semibold text-[#007AFF] hover:bg-[#007AFF]/10 transition-all"
+                data-testid="plan-details-flotte"
+              >
+                Voir tous les détails
+              </button>
             </div>
 
           </div>
@@ -869,6 +892,125 @@ const LandingPage = () => {
           </button>
         </div>
       </section>
+
+      {/* 11. PLAN DETAIL MODALS */}
+      {selectedPlan === 'starter' && (
+        <PlanDetailModal
+          open={selectedPlan === 'starter'}
+          onClose={() => setSelectedPlan(null)}
+          plan={{
+            id: 'starter',
+            name: 'STARTER',
+            description: 'Parfait pour démarrer',
+            price: calcPrice(45, 22, Math.min(truckCount, 3), billingCycle === 'yearly', false),
+            perMonth: billingCycle === 'monthly',
+            basePrice: 45,
+            perTruck: 22,
+            truckCount: Math.min(truckCount, 3),
+            savings: billingCycle === 'yearly' ? Math.round(((79*12 - 759)/(79*12))*100) : undefined,
+            features: [
+              "Jusqu'à 3 chauffeurs",
+              'Facturation Factur-X illimitée',
+              'e-CMR avec signature tactile',
+              'Suivi des statuts des missions',
+              'Support client français 7j/7',
+            ],
+            lockedFeatures: [
+              'Bouclier IA Anti-Litige',
+              'Carte GPS temps réel',
+              'Dashboard Cash-Flow',
+              'Scan Code-barre',
+            ],
+            gainTitle: 'Gain de temps réel',
+            gainTime: timeSavingsPeriod === 'week' ? '+6 heures' : timeSavingsPeriod === 'month' ? '+26 heures' : '+312 heures',
+            gainPeriod: timeSavingsPeriod === 'week' ? 'semaine' : timeSavingsPeriod === 'month' ? 'mois' : 'an',
+            gainDescription: 'Soit près d\u2019une journée complète de paperasse évitée chaque semaine.',
+            gainDetail: [
+              { label: 'Facturation Factur-X en 30s', value: '-2h30 / sem' },
+              { label: 'e-CMR & signature tactile', value: '-2h15 / sem' },
+              { label: 'Suivi des statuts sans appels', value: '-1h15 / sem' },
+            ],
+            popular: false,
+          }}
+        />
+      )}
+      {selectedPlan === 'pme' && (
+        <PlanDetailModal
+          open={selectedPlan === 'pme'}
+          onClose={() => setSelectedPlan(null)}
+          plan={{
+            id: 'pme',
+            name: 'PME CROISSANCE',
+            description: 'Pour les PME en expansion',
+            price: calcPrice(119, 17, Math.min(Math.max(truckCount, 4), 15), billingCycle === 'yearly', add3D),
+            perMonth: billingCycle === 'monthly',
+            basePrice: 119,
+            perTruck: 17,
+            truckCount: Math.min(Math.max(truckCount, 4), 15),
+            savings: billingCycle === 'yearly' ? Math.round(((249*12 - 2390)/(249*12))*100) : undefined,
+            features: [
+              'Jusqu\u2019à 15 chauffeurs',
+              'Bouclier IA Gemini Anti-Litige',
+              'GPS Live & Optimisation tournées',
+              'Éco-Score carburant (-15%)',
+              'Portail de suivi client autonome',
+              'Support prioritaire par téléphone',
+            ],
+            lockedFeatures: [
+              'Scan Code-barre',
+              'Portail Client avancé',
+              'API Access',
+            ],
+            gainTitle: 'Gain de temps réel',
+            gainTime: timeSavingsPeriod === 'week' ? '+28 heures' : timeSavingsPeriod === 'month' ? '+121 heures' : '+1 450 heures',
+            gainPeriod: timeSavingsPeriod === 'week' ? 'semaine' : timeSavingsPeriod === 'month' ? 'mois' : 'an',
+            gainDescription: 'Équivaut à 1 poste administratif à temps plein économisé dans l\u2019entreprise.',
+            gainDetail: [
+              { label: 'e-CMR & Factur-X multi-camions', value: '-15h00 / sem' },
+              { label: 'Bouclier IA Anti-Litige Photos', value: '-4h30 / sem' },
+              { label: 'Tournées optimisées OSRM (1 clic)', value: '-4h30 / sem' },
+              { label: 'Portail de tracking client autonome', value: '-4h00 / sem' },
+            ],
+            popular: true,
+          }}
+        />
+      )}
+      {selectedPlan === 'flotte' && (
+        <PlanDetailModal
+          open={selectedPlan === 'flotte'}
+          onClose={() => setSelectedPlan(null)}
+          plan={{
+            id: 'flotte',
+            name: 'FLOTTE PRO',
+            description: 'Solution entreprise complète',
+            price: calcPrice(329, 15, Math.max(truckCount, 16), billingCycle === 'yearly', false),
+            perMonth: billingCycle === 'monthly',
+            basePrice: 329,
+            perTruck: 15,
+            truckCount: Math.max(truckCount, 16),
+            savings: billingCycle === 'yearly' ? Math.round(((690*12 - 6624)/(690*12))*100) : undefined,
+            features: [
+              'Chauffeurs & camions illimités',
+              'Toutes les fonctionnalités PME incluses',
+              'Accès API dédié',
+              'Accompagnement & onboarding sur mesure',
+              'Chargé de compte dédié',
+              'Vue 3D Interactive LIVE OFFERTE',
+            ],
+            gainTitle: 'Gain de temps réel',
+            gainTime: timeSavingsPeriod === 'week' ? '+70 heures' : timeSavingsPeriod === 'month' ? '+303 heures' : '+3 640 heures',
+            gainPeriod: timeSavingsPeriod === 'week' ? 'semaine' : timeSavingsPeriod === 'month' ? 'mois' : 'an',
+            gainDescription: 'Équivaut à 2 régulateurs / dispatcheurs administratifs à temps plein.',
+            gainDetail: [
+              { label: 'e-CMR & Facturation de masse', value: '-35h00 / sem' },
+              { label: 'Dispatch & tournées multi-véhicules', value: '-14h00 / sem' },
+              { label: 'Résolution IA instantanée des litiges', value: '-11h00 / sem' },
+              { label: 'Flux API direct & portail autonome', value: '-10h00 / sem' },
+            ],
+            popular: false,
+          }}
+        />
+      )}
 
       {/* 11. FOOTER */}
       <Footer />

@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useI18n } from '../i18n/index';
 import { Button } from '../components/ui/button';
 import { Switch } from '../components/ui/switch';
+import PlanDetailModal from '../components/PlanDetailModal';
 import { 
   Check, Crown, Truck, Zap, Shield, Clock, 
   ChevronRight, Sparkles, Building2, Lock
@@ -95,6 +96,7 @@ const buildPlans = (t) => [
 export const SubscriptionPage = () => {
   const { t } = useI18n();
   const [isYearly, setIsYearly] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState(null);
   const { plan: currentPlan, loading } = useSubscription();
   const { user } = useAuth();
   const PLANS = buildPlans(t);
@@ -293,6 +295,13 @@ export const SubscriptionPage = () => {
                   </>
                 )}
               </Button>
+              <button
+                onClick={() => setSelectedPlan(plan.id)}
+                className="w-full h-9 mt-2.5 rounded-[10px] text-xs font-semibold text-[#007AFF] hover:bg-[#007AFF]/10 transition-all duration-200"
+                data-testid={`plan-details-${plan.id}`}
+              >
+                {t('planModal.viewDetails', 'Voir tous les détails')}
+              </button>
             </div>
           );
         })}
@@ -388,6 +397,32 @@ export const SubscriptionPage = () => {
           </div>
         </div>
       </div>
+
+      {/* Plan Detail Modal */}
+      {selectedPlan && (() => {
+        const p = PLANS.find(x => x.id === selectedPlan);
+        if (!p) return null;
+        const price = isYearly ? p.yearlyPrice : p.monthlyPrice;
+        return (
+          <PlanDetailModal
+            open={!!selectedPlan}
+            onClose={() => setSelectedPlan(null)}
+            plan={{
+              id: p.id,
+              name: p.name,
+              description: p.description,
+              price,
+              perMonth: !isYearly,
+              basePrice: p.monthlyPrice,
+              savings: isYearly ? savings(p.monthlyPrice, p.yearlyPrice) : undefined,
+              features: p.features,
+              lockedFeatures: p.lockedFeatures,
+              popular: p.popular,
+              icon: p.icon,
+            }}
+          />
+        );
+      })()}
     </div>
   );
 };
