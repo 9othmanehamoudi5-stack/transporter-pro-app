@@ -1440,16 +1440,16 @@ export const AdminDashboard = () => {
                 {drivers.map((driver) => (
                   <div key={driver.id} className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-6">
                     <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-4 flex-1 min-w-0">
                         <div className="w-12 h-12 rounded-full bg-[#6A6A6E] ring-2 ring-[#007AFF] ring-offset-2 ring-offset-[#1C1C1E] flex items-center justify-center shadow-lg shadow-black/40">
                           <span className="text-lg font-bold text-white">{driver.name?.[0]?.toUpperCase()}</span>
                         </div>
-                        <div>
-                          <p className="font-semibold">{driver.name}</p>
-                          <p className="text-sm text-zinc-400">{driver.email}</p>
+                        <div className="min-w-0">
+                          <p className="font-semibold truncate max-w-[180px]">{driver.name}</p>
+                          <p className="text-sm text-zinc-400 truncate max-w-[180px]">{driver.email}</p>
                         </div>
                       </div>
-                      <div className="flex gap-1">
+                      <div className="flex gap-1 flex-shrink-0 self-start">
                         <Button
                           size="icon"
                           variant="ghost"
