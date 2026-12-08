@@ -512,7 +512,7 @@ export const AdminDashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#1C1C1E] flex">
+    <div className="h-screen bg-[#1C1C1E] flex overflow-hidden">
       <Toaster richColors position="top-right" />
 
       {/* Modale d'upsell Vue 3D — affichée si utilisateur sans droits clique sur Vue 3D */}
@@ -544,7 +544,7 @@ export const AdminDashboard = () => {
       )}
 
       {/* Sidebar (Rétractable en barre d'icônes ou plein format) */}
-      <aside className={`fixed lg:static inset-y-0 left-0 z-[9999] ${sidebarCollapsed ? 'w-20' : 'w-64'} bg-[#1C1C1E]/80 backdrop-blur-2xl border-r border-white/[0.08] transform transition-all duration-300 lg:transform-none lg:self-start flex flex-col ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+      <aside className={`fixed lg:static inset-y-0 left-0 z-[9999] ${sidebarCollapsed ? 'w-20' : 'w-64'} bg-[#1C1C1E]/80 backdrop-blur-2xl border-r border-white/[0.08] transform transition-all duration-300 lg:transform-none flex flex-col ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
         <div className={`flex items-center ${sidebarCollapsed ? 'justify-center p-3' : 'justify-between p-4'} border-b border-white/[0.08]`}>
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 bg-[#007AFF] rounded-lg flex items-center justify-center overflow-hidden shrink-0" data-testid="sidebar-logo">
@@ -579,7 +579,7 @@ export const AdminDashboard = () => {
           </button>
         </div>
 
-        <nav className={`flex-1 ${sidebarCollapsed ? 'p-2 space-y-2' : 'p-4 space-y-1'}`}>
+        <nav className={`flex-1 ${sidebarCollapsed ? 'p-2 space-y-2' : 'p-4 space-y-1'} overflow-y-auto`}>
           {sidebarItems.map((item) => {
             const isLocked = !canAccessPage(item.id);
             return (
@@ -651,7 +651,7 @@ export const AdminDashboard = () => {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0">
+      <main className="flex-1 min-w-0 h-screen overflow-y-auto">
         <DemoBanner />
         {/* Header */}
         <header className="sticky top-0 z-40 bg-black/70 backdrop-blur-2xl border-b border-white/[0.08] px-4 lg:px-6 py-4">
