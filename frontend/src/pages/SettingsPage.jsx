@@ -523,7 +523,7 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
           <div className="space-y-2">
             <Label className="text-zinc-300">Mot de passe actuel</Label>
             <div className="relative">
-              <Input type={showPwd ? 'text' : 'password'} value={currentPwd} onChange={(e) => setCurrentPwd(e.target.value)} required className="h-12 bg-[#1C1C1E] border-white/[0.08] pr-12" data-testid="settings-current-password" />
+              <Input type={showPwd ? 'text' : 'password'} value={currentPwd} onChange={(e) => setCurrentPwd(e.target.value)} required className="h-12 bg-[#2C2C2E] border-white/[0.14] rounded-xl text-white placeholder:text-zinc-500 pr-12" data-testid="settings-current-password" />
               <button type="button" onClick={() => setShowPwd(!showPwd)} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
                 {showPwd ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -531,11 +531,11 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
           </div>
           <div className="space-y-2">
             <Label className="text-zinc-300">{t('set.newPwd', "Nouveau mot de passe")}</Label>
-            <Input type={showPwd ? 'text' : 'password'} value={newPwd} onChange={(e) => setNewPwd(e.target.value)} required minLength={8} className="h-12 bg-[#1C1C1E] border-white/[0.08]" data-testid="settings-new-password" />
+            <Input type={showPwd ? 'text' : 'password'} value={newPwd} onChange={(e) => setNewPwd(e.target.value)} required minLength={8} className="h-12 bg-[#2C2C2E] border-white/[0.14] rounded-xl text-white placeholder:text-zinc-500" data-testid="settings-new-password" />
           </div>
           <div className="space-y-2">
             <Label className="text-zinc-300">Confirmer</Label>
-            <Input type={showPwd ? 'text' : 'password'} value={confirmPwd} onChange={(e) => setConfirmPwd(e.target.value)} required minLength={8} className="h-12 bg-[#1C1C1E] border-white/[0.08]" data-testid="settings-confirm-password" />
+            <Input type={showPwd ? 'text' : 'password'} value={confirmPwd} onChange={(e) => setConfirmPwd(e.target.value)} required minLength={8} className="h-12 bg-[#2C2C2E] border-white/[0.14] rounded-xl text-white placeholder:text-zinc-500" data-testid="settings-confirm-password" />
           </div>
           <Button type="submit" disabled={loading || !currentPwd || !newPwd || !confirmPwd} className="h-11 px-5 bg-[#007AFF] hover:bg-[#0055D4] text-white font-semibold rounded-2xl" data-testid="settings-change-pwd-btn">
             {loading ? 'Modification…' : 'Modifier mon mot de passe'}
@@ -646,7 +646,7 @@ const SecuritySection = ({ user, refreshUser, logout }) => {
                 </div>
                 <div className="space-y-2">
                   <Label className="text-zinc-300">Mot de passe actuel</Label>
-                  <Input type="password" value={delPwd} onChange={(e) => setDelPwd(e.target.value)} className="bg-[#1C1C1E] border-white/[0.08]" data-testid="delete-account-password" />
+                  <Input type="password" value={delPwd} onChange={(e) => setDelPwd(e.target.value)} className="bg-[#2C2C2E] border-white/[0.14] rounded-xl text-white placeholder:text-zinc-500" data-testid="delete-account-password" />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-zinc-300">

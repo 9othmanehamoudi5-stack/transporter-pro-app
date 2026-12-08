@@ -200,6 +200,16 @@ input[type="range"]::-moz-range-thumb {
 .light-mode .text-zinc-200 { color: #374151 !important; }
 .light-mode .text-zinc-100 { color: #1F2937 !important; }
 
+.light-mode [class*="hover:bg-[#2C2C2E]"]:hover,
+.light-mode [class*="hover:bg-[#27272A]"]:hover,
+.light-mode [class*="hover:bg-[#22222A]"]:hover,
+.light-mode [class*="hover:bg-[#1C1C1E]"]:hover,
+.light-mode [class*="hover:bg-[#1A1A1E]"]:hover,
+.light-mode [class*="hover:bg-white/"]:hover { background-color: #EEF0F3 !important; }
+.light-mode [class*="hover:text-white"]:hover { color: #1D1D1F !important; }
+.light-mode [class*="hover:bg-[#0055D4]"]:hover { background-color: #0055D4 !important; }
+.light-mode [class*="hover:bg-[#0055D4]"]:hover { color: #FFFFFF !important; }
+
 /* Halo bleu des avatars */
 .light-mode [class*="ring-offset-[#1C1C1E]"] { --tw-ring-offset-color: #FFFFFF; }
 
