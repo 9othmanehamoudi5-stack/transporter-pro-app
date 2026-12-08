@@ -619,7 +619,7 @@ export const AdminDashboard = () => {
         <div className={`${sidebarCollapsed ? 'p-2' : 'p-4'} bg-[#1C1C1E]/80 backdrop-blur-2xl border-t border-white/[0.08]`}>
           {!sidebarCollapsed ? (
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-full bg-[#2C2C2E] border border-white/[0.12] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#6A6A6E] ring-2 ring-[#007AFF] ring-offset-2 ring-offset-[#1C1C1E] flex items-center justify-center shadow-lg shadow-black/40 shrink-0">
                 <span className="text-sm font-bold text-white">{user?.name?.[0]?.toUpperCase()}</span>
               </div>
               <div className="flex-1 min-w-0">
@@ -629,7 +629,7 @@ export const AdminDashboard = () => {
             </div>
           ) : (
             <div className="flex justify-center mb-3" title={`${user?.name || ''} (${user?.email || ''})`}>
-              <div className="w-10 h-10 rounded-full bg-[#1C1C1E] border border-white/[0.08] shadow-lg shadow-black/40 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-[#6A6A6E] ring-2 ring-[#007AFF] ring-offset-2 ring-offset-[#1C1C1E] flex items-center justify-center shrink-0">
                 <span className="text-sm font-bold text-white">{user?.name?.[0]?.toUpperCase()}</span>
               </div>
             </div>
@@ -1441,7 +1441,7 @@ export const AdminDashboard = () => {
                   <div key={driver.id} className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-[#48484A] border-2 border-white/20 flex items-center justify-center shadow-md shadow-black/30">
+                        <div className="w-12 h-12 rounded-full bg-[#6A6A6E] ring-2 ring-[#007AFF] ring-offset-2 ring-offset-[#1C1C1E] flex items-center justify-center shadow-lg shadow-black/40">
                           <span className="text-lg font-bold text-white">{driver.name?.[0]?.toUpperCase()}</span>
                         </div>
                         <div>
