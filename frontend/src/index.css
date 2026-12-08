@@ -118,20 +118,90 @@ input[type="range"]::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* Light mode overrides */
+/* ==================== Light mode (Apple light) — palette #1C1C1E ==================== */
 .light-mode {
   --background: 0 0% 100%;
-  --foreground: 0 0% 4%;
+  --foreground: 240 10% 6%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 6%;
 }
-.light-mode body { background: #f8fafc; color: #0f172a; }
-.light-mode .bg-\[\#0A0A0B\] { background: #f8fafc; }
-.light-mode .bg-\[\#121214\] { background: #ffffff; }
-.light-mode .bg-\[\#1A1A1E\] { background: #f1f5f9; }
-.light-mode .border-\[\#27272A\] { border-color: #e2e8f0; }
-.light-mode .text-white { color: #0f172a; }
-.light-mode .text-zinc-400 { color: #64748b; }
-.light-mode .text-zinc-300 { color: #475569; }
-.light-mode .text-zinc-500 { color: #94a3b8; }
+.light-mode body { background: #F5F5F7 !important; color: #0A0A0A !important; }
+
+/* --- Fonds : surfaces sombres -> claires --- */
+.light-mode [class*="bg-[#1C1C1E]"],
+.light-mode [class*="bg-[#121216]"],
+.light-mode [class*="bg-[#0A0A0B]"],
+.light-mode [class*="bg-[#0E0E11]"],
+.light-mode [class*="bg-[#16161D]"],
+.light-mode [class*="bg-[#1A1A1E]"],
+.light-mode [class*="bg-[#1A1A20]"],
+.light-mode [class*="bg-[#121214]"],
+.light-mode [class*="bg-[#27272A]"],
+.light-mode [class*="bg-[#000000]"],
+.light-mode [class*="bg-[#111113]"],
+.light-mode [class*="bg-[#0D0D0F]"] { background-color: #FFFFFF !important; }
+.light-mode [class*="bg-[#2C2C2E]"],
+.light-mode [class*="bg-[#22222A]"],
+.light-mode [class*="bg-[#3A3A3C]"],
+.light-mode [class*="bg-zinc-900"],
+.light-mode [class*="bg-zinc-800"] { background-color: #F5F5F7 !important; }
+.light-mode [class*="bg-[#48484A]"],
+.light-mode [class*="bg-[#6A6A6E]"],
+.light-mode [class*="bg-zinc-700"] { background-color: #E5E7EB !important; }
+.light-mode [class*="bg-zinc-600"] { background-color: #D1D5DB !important; }
+.light-mode [class*="bg-black/70"],
+.light-mode [class*="bg-black/80"],
+.light-mode [class*="bg-black/60"] { background-color: rgba(255, 255, 255, 0.88) !important; }
+.light-mode [class*="bg-white/[0.04]"],
+.light-mode [class*="bg-white/[0.05]"],
+.light-mode [class*="bg-white/[0.06]"],
+.light-mode [class*="bg-white/[0.08]"],
+.light-mode [class*="bg-white/[0.1]"] { background-color: #EEF0F3 !important; }
+.light-mode [class*="hover:bg-[#2C2C2E]"]:hover,
+.light-mode [class*="hover:bg-[#27272A]"]:hover,
+.light-mode [class*="hover:bg-[#22222A]"]:hover { background-color: #E5E7EB !important; }
+
+/* --- Bordures : liseres blancs -> gris clairs --- */
+.light-mode [class*="border-white"] { border-color: #E5E7EB !important; }
+.light-mode [class*="border-zinc-"] { border-color: #E5E7EB !important; }
+.light-mode [class*="divide-white"] > * { border-color: #E5E7EB !important; }
+.light-mode [class*="divide-[#27272A]"] > * { border-color: #E5E7EB !important; }
+
+/* --- Texte : blanc -> sombre (sur surfaces devenues claires) --- */
+.light-mode [class*="bg-[#1C1C1E]"] .text-white,
+.light-mode [class*="bg-[#2C2C2E]"] .text-white,
+.light-mode [class*="bg-[#3A3A3C]"] .text-white,
+.light-mode [class*="bg-[#48484A]"] .text-white,
+.light-mode [class*="bg-[#6A6A6E]"] .text-white,
+.light-mode [class*="bg-[#000000]"] .text-white,
+.light-mode [class*="bg-[#0D0D0F]"] .text-white,
+.light-mode [class*="bg-[#111113]"] .text-white,
+.light-mode [class*="bg-black/"] .text-white { color: #1D1D1F !important; }
+.light-mode [class*="bg-[#1C1C1E]"][class*="text-white"],
+.light-mode [class*="bg-[#2C2C2E]"][class*="text-white"],
+.light-mode [class*="bg-[#000000]"][class*="text-white"] { color: #1D1D1F !important; }
+
+/* Surfaces colorees conservent le texte blanc (boutons, badges, logo) */
+.light-mode [class*="bg-[#007AFF]"] .text-white,
+.light-mode [class*="bg-[#0055D4]"] .text-white,
+.light-mode [class*="bg-emerald-500"] .text-white,
+.light-mode [class*="bg-emerald-600"] .text-white,
+.light-mode [class*="bg-amber-500"] .text-white,
+.light-mode [class*="bg-green-600"] .text-white,
+.light-mode [class*="bg-red-500"] .text-white,
+.light-mode [class*="bg-blue-600"] .text-white,
+.light-mode [class*="bg-orange-500"] .text-white,
+.light-mode [class*="bg-[#059669]"] .text-white { color: #FFFFFF !important; }
+
+/* Textes secondaires gris */
+.light-mode .text-zinc-400 { color: #6B7280 !important; }
+.light-mode .text-zinc-500 { color: #6B7280 !important; }
+.light-mode .text-zinc-300 { color: #4B5563 !important; }
+.light-mode .text-zinc-200 { color: #374151 !important; }
+.light-mode .text-zinc-100 { color: #1F2937 !important; }
+
+/* Halo bleu des avatars */
+.light-mode [class*="ring-offset-[#1C1C1E]"] { --tw-ring-offset-color: #FFFFFF; }
 
 
 @layer base {
