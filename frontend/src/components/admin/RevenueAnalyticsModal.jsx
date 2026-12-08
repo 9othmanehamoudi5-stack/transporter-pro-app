@@ -201,7 +201,7 @@ export const RevenueAnalyticsModal = ({
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* KPI Cards Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-[#2C2C2E] to-[#121216] border border-emerald-500/20">
+            <div className="p-4 rounded-2xl bg-[#1C1C1E] border border-emerald-500/25 hover:border-emerald-500/40 transition-colors">
               <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
                 <span>{t('ram.caMonth', "CA Encaissé (Mois)")}</span>
                 <span className="p-1 rounded-md bg-emerald-500/20 text-emerald-400">
@@ -216,7 +216,7 @@ export const RevenueAnalyticsModal = ({
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/10 via-[#2C2C2E] to-[#121216] border border-amber-500/20">
+            <div className="p-4 rounded-2xl bg-[#1C1C1E] border border-amber-500/25 hover:border-amber-500/40 transition-colors">
               <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
                 <span>{t('ram.bridge', "Pont de Trésorerie")}</span>
                 <span className="p-1 rounded-md bg-amber-500/20 text-amber-400">
@@ -231,7 +231,7 @@ export const RevenueAnalyticsModal = ({
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-500/10 via-[#2C2C2E] to-[#121216] border border-blue-500/20">
+            <div className="p-4 rounded-2xl bg-[#1C1C1E] border border-blue-500/25 hover:border-blue-500/40 transition-colors">
               <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
                 <span>Factures Factur-X</span>
                 <span className="p-1 rounded-md bg-blue-500/20 text-blue-400">
@@ -244,7 +244,7 @@ export const RevenueAnalyticsModal = ({
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-purple-500/10 via-[#2C2C2E] to-[#121216] border border-purple-500/20">
+            <div className="p-4 rounded-2xl bg-[#1C1C1E] border border-purple-500/25 hover:border-purple-500/40 transition-colors">
               <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
                 <span>Taux de Recouvrement</span>
                 <span className="p-1 rounded-md bg-purple-500/20 text-purple-400">

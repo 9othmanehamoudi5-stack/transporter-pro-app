@@ -749,7 +749,7 @@ export const EcoScoresTab = ({ stats, ecoSummary = [], ecoDailyAvg = [], drivers
                 return (
                   <tr
                     key={eco.driver_id || eco._id}
-                    className="hover:bg-[#1A1A22]/60 transition-colors"
+                    className="hover:bg-[#2C2C2E]/60 transition-colors"
                   >
                     <td className="px-5 py-4 font-mono text-zinc-400 font-bold">
                       {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`}

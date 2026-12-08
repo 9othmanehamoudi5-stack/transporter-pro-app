@@ -619,8 +619,8 @@ export const AdminDashboard = () => {
         <div className={`${sidebarCollapsed ? 'p-2' : 'p-4'} bg-[#1C1C1E]/80 backdrop-blur-2xl border-t border-white/[0.08]`}>
           {!sidebarCollapsed ? (
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-full bg-[#1C1C1E] border border-white/[0.08] shadow-lg shadow-black/40 flex items-center justify-center shrink-0">
-                <span className="text-sm font-medium">{user?.name?.[0]?.toUpperCase()}</span>
+              <div className="w-10 h-10 rounded-full bg-[#2C2C2E] border border-white/[0.12] flex items-center justify-center shrink-0">
+                <span className="text-sm font-bold text-white">{user?.name?.[0]?.toUpperCase()}</span>
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{user?.name}</p>
@@ -630,7 +630,7 @@ export const AdminDashboard = () => {
           ) : (
             <div className="flex justify-center mb-3" title={`${user?.name || ''} (${user?.email || ''})`}>
               <div className="w-10 h-10 rounded-full bg-[#1C1C1E] border border-white/[0.08] shadow-lg shadow-black/40 flex items-center justify-center">
-                <span className="text-sm font-medium">{user?.name?.[0]?.toUpperCase()}</span>
+                <span className="text-sm font-bold text-white">{user?.name?.[0]?.toUpperCase()}</span>
               </div>
             </div>
           )}
@@ -1050,7 +1050,7 @@ export const AdminDashboard = () => {
                             <td className="px-5 py-3.5">
                               {driverName ? (
                                 <div className="flex items-center gap-2">
-                                  <div className="w-6 h-6 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-[10px] font-bold text-zinc-300">
+                                  <div className="w-6 h-6 rounded-full bg-[#3A3A3C] border border-white/[0.15] flex items-center justify-center text-[10px] font-bold text-white">
                                     {driverName.charAt(0).toUpperCase()}
                                   </div>
                                   <span className="text-xs text-zinc-300 font-medium">{driverName}</span>
@@ -1441,8 +1441,8 @@ export const AdminDashboard = () => {
                   <div key={driver.id} className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-[#1C1C1E] border border-white/[0.08] shadow-lg shadow-black/40 flex items-center justify-center">
-                          <span className="text-lg font-medium">{driver.name?.[0]?.toUpperCase()}</span>
+                        <div className="w-12 h-12 rounded-full bg-[#3A3A3C] border border-white/[0.18] flex items-center justify-center">
+                          <span className="text-lg font-bold text-white">{driver.name?.[0]?.toUpperCase()}</span>
                         </div>
                         <div>
                           <p className="font-semibold">{driver.name}</p>
