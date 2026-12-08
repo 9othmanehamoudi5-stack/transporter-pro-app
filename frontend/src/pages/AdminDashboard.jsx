@@ -1441,7 +1441,7 @@ export const AdminDashboard = () => {
                   <div key={driver.id} className="bg-[#1C1C1E] border border-white/[0.08] rounded-2xl p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-[#3A3A3C] border border-white/[0.18] flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-full bg-[#48484A] border-2 border-white/20 flex items-center justify-center shadow-md shadow-black/30">
                           <span className="text-lg font-bold text-white">{driver.name?.[0]?.toUpperCase()}</span>
                         </div>
                         <div>
