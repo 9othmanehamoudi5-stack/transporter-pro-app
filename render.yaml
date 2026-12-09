@@ -1,0 +1,40 @@
+# Déploiement 1-clic du backend sur Render.
+# 1) Push ce repo sur GitHub
+# 2) Render > New > Web Service > Deploiement via GitHub
+#    Cocher "Use Service Settings from render.yaml"
+# 3) Renseigner MONGO_URL (la connection string Atlas ci-dessous), CORS_ORIGINS,
+#    FRONTEND_BASE_URL dans le panneau "Environment" (variables sync:false)
+services:
+  - type: web
+    name: transporter-pro-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    pythonVersion: "3.12"
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    autoDeploy: false
+    envVars:
+      # --- À RENSIGNER À LA MAIN (sensible) ---
+      - key: MONGO_URL
+        sync: false
+        # mongodb+srv://9othmanehamoudi5_db_user:TON_MOT_DE_PASSE@cluster0.hdczqq3.mongodb.net/?retryWrites=true&wtimeoutMS=30000
+      - key: JWT_SECRET
+        sync: false
+        # Une chaîne aléatoire de 40+ caractères (ex : openssl rand -hex 32)
+      # --- À ADAPTER (l'URL de TON front) ---
+      - key: CORS_ORIGINS
+        sync: false
+        # http://localhost:3000,https://ton-front.netlify.app
+      - key: FRONTEND_BASE_URL
+        sync: false
+        # https://ton-front.netlify.app
+      # --- Optionnels (sinon ces features sont inactives, le reste marche) ---
+      - key: DB_NAME
+        value: transporter_pro
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMERGENT_LLM_KEY
+        sync: false
