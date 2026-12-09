@@ -117,16 +117,26 @@ export const AuthProvider = ({ children }) => {
       setUser(data);
       return { success: true, user: data };
     } catch (e) {
-      // Offline / network fallback when backend is unreachable or admin demo
-      if (!e.response || e.response.status >= 500 || e.message?.includes('Network Error') || email === 'admin@transporter-pro.com') {
-        const demoUser = {
-          ...DEMO_ADMIN_USER,
-          email: email || DEMO_ADMIN_USER.email
-        };
-        tokenStore.save('demo-token-123', 'demo-refresh-123');
-        localStorage.setItem('tp_demo_user', JSON.stringify(demoUser));
-        setUser(demoUser);
-        return { success: true, user: demoUser, is_demo: true };
+      // Offline fallback : uniquement si le serveur est vraiment injoignable
+      // (pas sur un 5xx, pas sur un rejet d'auth 401/403)
+      const isNetworkError = !e.response || e.message?.includes('Network Error');
+      if (isNetworkError) {
+        // Backend injoignable : si c'est le compte démo admin, on le laisse entrer
+        if (email === 'admin@transporter-pro.com') {
+          const demoUser = {
+            ...DEMO_ADMIN_USER,
+            email: email || DEMO_ADMIN_USER.email
+          };
+          tokenStore.save('demo-token-123', 'demo-refresh-123');
+          localStorage.setItem('tp_demo_user', JSON.stringify(demoUser));
+          setUser(demoUser);
+          return { success: true, user: demoUser, is_demo: true };
+        }
+        return { success: false, error: 'Serveur injoignable. Vérifiez votre connexion.' };
+      }
+      // 5xx : le serveur est en ligne mais a un problème interne → pas de fallback admin
+      if (e.response && e.response.status >= 500) {
+        return { success: false, error: 'Erreur serveur. Réessayez dans quelques minutes.' };
       }
       const detail = e.response?.data?.detail;
       const msg = typeof detail === 'string' ? detail
