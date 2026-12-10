@@ -56,7 +56,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
 
 // Dashboard Router - redirects to appropriate dashboard based on role
 const DashboardRouter = () => {
-  const { user, loading, loginDemo } = useAuth();
+  const { user, loading, loginDemo, backendDown } = useAuth();
 
   if (loading) {
     return (
@@ -66,9 +66,10 @@ const DashboardRouter = () => {
     );
   }
 
-  // Auto fallback to demo user on Netlify / offline preview
+  // Auto fallback to demo user ONLY when backend is unreachable (offline/Netlify).
+  // Si le backend est joignable mais pas de session, on redirige vers /login.
   if (!user) {
-    if (loginDemo) {
+    if (backendDown && loginDemo) {
       loginDemo('admin');
       return <AdminDashboard />;
     }

@@ -50,16 +50,24 @@ async def register(request: Request, data: UserCreate):
     result = await db.users.insert_one(user_doc)
     user_id = str(result.inserted_id)
 
+    # DEV AUTO ACTIVATE : when DEV_AUTO_ACTIVATE is set (local dev only),
+    # new admin accounts are activated instantly (skip onboarding + Stripe gate).
+    # In production (env not set) the normal trial/Stripe flow applies.
+    auto_activate = os.environ.get('DEV_AUTO_ACTIVATE', '').lower() in ('1', 'true', 'yes', 'on')
+
     # For admin, company_id = their own user id
     # SECURITY: subscription_status starts as "incomplete" — user MUST complete Stripe checkout
     # before accessing the dashboard. The Stripe webhook flips this to "active" on successful payment.
     if data.role == "admin":
         trial_ends = datetime.now(timezone.utc) + timedelta(days=30)
-        await db.users.update_one({"_id": result.inserted_id}, {"$set": {
+        set_fields = {
             "company_id": user_id,
             "trial_ends_at": trial_ends,
-            "subscription_status": "incomplete"
-        }})
+            "subscription_status": "active" if auto_activate else "incomplete",
+            "onboarding_complete": True if auto_activate else False,
+        }
+        await db.users.update_one({"_id": result.inserted_id}, {"$set": set_fields})
+
     
     access_token = create_access_token(user_id, email, data.role)
     refresh_token = create_refresh_token(user_id)
@@ -69,10 +77,10 @@ async def register(request: Request, data: UserCreate):
         "email": email,
         "name": data.name,
         "role": data.role,
-        "onboarding_complete": False,
+        "onboarding_complete": True if auto_activate else False,
         "company_id": user_id if data.role == "admin" else "",
         "plan": "starter",
-        "subscription_status": "incomplete" if data.role == "admin" else "n/a",
+        "subscription_status": ("active" if auto_activate else "incomplete") if data.role == "admin" else "n/a",
         "access_token": access_token,
         "refresh_token": refresh_token
     })

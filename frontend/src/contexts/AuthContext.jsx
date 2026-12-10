@@ -35,17 +35,22 @@ const authHeaders = () => {
 };
 
 export const AuthProvider = ({ children }) => {
-  // Pré-chargement immédiat de l'utilisateur démo pour éliminer tout temps de chargement / écran blanc
+  // Chargement initial : si un user démo est sauvegardé (bouton démo), on le reprend ;
+  // sinon user = null (on decide via checkAuth si c'est offline ou connecté).
   const getInitialUser = () => {
     try {
       const saved = localStorage.getItem('tp_demo_user');
       if (saved) return JSON.parse(saved);
     } catch {}
-    return DEMO_ADMIN_USER;
+    return null;
   };
 
   const [user, setUser] = useState(getInitialUser);
   const [loading, setLoading] = useState(false);
+  // backendDown = true uniquement si le backend est injoignable (offline). Dans ce cas
+  // seule la mode demo admin est possible. Si le backend repond mais session 401,
+  // backendDown = false et user = null (on redirige vers /login).
+  const [backendDown, setBackendDown] = useState(false);
   const didCheck = useRef(false);
 
   const checkAuth = useCallback(async () => {
@@ -64,9 +69,17 @@ export const AuthProvider = ({ children }) => {
         timeout: 1200
       });
       setUser(data);
+      setBackendDown(false);
     } catch (err) {
+      const isNetworkError = !err.response; // pas de reponse = backend injoignable
+      if (isNetworkError) {
+        // Offline (Netlify, pas de backend) : on active la demo admin
+        setBackendDown(true);
+        setUser(DEMO_ADMIN_USER);
+        return;
+      }
+      // Backend repond mais 401 : on tente un refresh, sinon on deconnecte proprement
       if (err.response?.status === 401) {
-        // Try refresh — send token in body as fallback for missing cookie
         const refreshToken = tokenStore.getRefresh();
         try {
           const refreshRes = await axios.post(
@@ -83,13 +96,16 @@ export const AuthProvider = ({ children }) => {
             timeout: 1200
           });
           setUser(data);
+          setBackendDown(false);
           return;
         } catch {
           tokenStore.clear();
         }
       }
-      // Si backend hors-ligne ou pause Emergent, conserver l'utilisateur démo admin
-      setUser(prev => prev || DEMO_ADMIN_USER);
+      // Backend en ligne mais pas de session valide : pas de demo, on deconnecte
+      tokenStore.clear();
+      setBackendDown(false);
+      setUser(null);
     } finally {
       setLoading(false);
     }
@@ -202,11 +218,11 @@ export const AuthProvider = ({ children }) => {
     }
     localStorage.removeItem('tp_demo_user');
     tokenStore.clear();
-    setUser(false);
+    setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, loginDemo, register, logout, checkAuth, verify2FA }}>
+    <AuthContext.Provider value={{ user, loading, login, loginDemo, register, logout, checkAuth, verify2FA, backendDown }}>
       {children}
     </AuthContext.Provider>
   );
