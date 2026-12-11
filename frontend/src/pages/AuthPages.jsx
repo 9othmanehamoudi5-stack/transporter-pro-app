@@ -17,7 +17,7 @@ export const LoginPage = () => {
   // 2FA challenge state
   const [twoFaToken, setTwoFaToken] = useState('');
   const [twoFaCode, setTwoFaCode] = useState('');
-  const { login, verify2FA, loginDemo } = useAuth();
+  const { login, verify2FA, loginDemo, backendDown } = useAuth();
   const navigate = useNavigate();
 
   const handleDemoLogin = () => {
@@ -145,23 +145,27 @@ export const LoginPage = () => {
                   {loading ? 'Connexion...' : 'Se connecter'}
                 </Button>
 
-                <div className="relative my-4">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-[#27272A]" />
-                  </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-[#121214] px-2 text-zinc-500 font-medium">mode direct</span>
-                  </div>
-                </div>
+                {backendDown && (
+                  <>
+                    <div className="relative my-4">
+                      <div className="absolute inset-0 flex items-center">
+                        <div className="w-full border-t border-[#27272A]" />
+                      </div>
+                      <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-[#121214] px-2 text-zinc-500 font-medium">mode direct</span>
+                      </div>
+                    </div>
 
-                <Button
-                  type="button"
-                  onClick={handleDemoLogin}
-                  className="w-full h-12 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-semibold flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 border border-blue-400/30"
-                >
-                  <Sparkles className="w-5 h-5 text-amber-300" />
-                  Accéder au Tableau de Bord (Mode Démo)
-                </Button>
+                    <Button
+                      type="button"
+                      onClick={handleDemoLogin}
+                      className="w-full h-12 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-semibold flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 border border-blue-400/30"
+                    >
+                      <Sparkles className="w-5 h-5 text-amber-300" />
+                      Accéder au Tableau de Bord (Mode Démo)
+                    </Button>
+                  </>
+                )}
               </form>
 
               <div className="mt-6 text-center text-sm text-zinc-400">
