@@ -1,6 +1,7 @@
 ﻿import { useSearchParams } from 'react-router-dom';
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { useNavigate } from 'react-router-dom';
 import { useSubscription } from '../contexts/SubscriptionContext';
 import { dashboardApi, deliveriesApi, invoicesApi, driversApi, damageReportsApi, ecoScoresApi, adminDriversApi, notificationsApi, vehicleInspectionsApi, demoApi } from '../services/api';
 import { firestoreDrivers } from '../services/firebase';
@@ -121,6 +122,7 @@ const FALLBACK_NOTIFICATIONS = [
 
 export const AdminDashboard = () => {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const { plan, hasFeature, getRestrictionMessage, getPlanInfo, canAccessPage } = useSubscription();
   const { t } = useI18n();
   const planInfo = getPlanInfo();
@@ -641,7 +643,7 @@ export const AdminDashboard = () => {
           <div className={`flex items-center ${sidebarCollapsed ? 'flex-col gap-2' : 'gap-2'}`}>
             <ThemeToggle />
             <Button 
-              onClick={logout} 
+              onClick={async () => { await logout(); navigate('/login'); }} 
               variant="outline" 
               className={`${sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'flex-1'} border border-white/[0.08] text-zinc-400 hover:text-white hover:bg-[#1C1C1E] border border-white/[0.08] shadow-lg shadow-black/40`}
               title={t('sidebar.logout', 'Déconnexion')}
