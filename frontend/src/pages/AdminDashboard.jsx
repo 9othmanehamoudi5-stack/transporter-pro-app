@@ -244,18 +244,22 @@ export const AdminDashboard = () => {
       ]);
       
       const get = (i) => results[i].status === 'fulfilled' ? results[i].value.data : null;
+      // ok(i) = l'appel API a repondu avec succes (une liste vide est une reponse valide).
+      // On ne replonge dans les donnees demo QUE si l'appel a ECHUE (backend injoignable),
+      // pas quand le serveur renvoie une liste legitime mais vide (ex: 0 chauffeur).
+      const ok = (i) => results[i].status === 'fulfilled';
       
-      setStats(get(0) || FALLBACK_STATS);
-      setCashFlow(get(1) || FALLBACK_CASHFLOW);
-      setDeliveries(get(2) && get(2).length > 0 ? get(2) : FALLBACK_DELIVERIES);
-      setInvoices(get(3) && get(3).length > 0 ? get(3) : FALLBACK_INVOICES);
-      setDrivers(get(4) && get(4).length > 0 ? get(4) : FALLBACK_DRIVERS);
+      setStats(ok(0) && get(0) ? get(0) : FALLBACK_STATS);
+      setCashFlow(ok(1) && get(1) ? get(1) : FALLBACK_CASHFLOW);
+      setDeliveries(ok(2) ? (get(2) || []) : FALLBACK_DELIVERIES);
+      setInvoices(ok(3) ? (get(3) || []) : FALLBACK_INVOICES);
+      setDrivers(ok(4) ? (get(4) || []) : FALLBACK_DRIVERS);
       setDamageReports(get(5) || []);
-      setEcoSummary(get(6) && get(6).length > 0 ? get(6) : FALLBACK_ECO_SUMMARY);
-      setNotifications(get(7) && get(7).length > 0 ? get(7) : FALLBACK_NOTIFICATIONS);
-      setUnreadCount(get(8)?.count ?? 2);
-      if (get(9)) setEcoDailyAvg(get(9));
-      if (get(10)) setInspectionSummary(get(10));
+      setEcoSummary(ok(6) && get(6) ? get(6) : FALLBACK_ECO_SUMMARY);
+      setNotifications(ok(7) ? (get(7) || []) : FALLBACK_NOTIFICATIONS);
+      setUnreadCount(ok(8) ? (get(8)?.count ?? 0) : 0);
+      if (ok(9) && get(9)) setEcoDailyAvg(get(9));
+      if (ok(10) && get(10)) setInspectionSummary(get(10));
 
       // Fetch quota separately (non-blocking)
       try {
