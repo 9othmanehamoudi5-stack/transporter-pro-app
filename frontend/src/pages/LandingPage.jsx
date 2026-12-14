@@ -255,12 +255,12 @@ const LandingPage = () => {
             <p className="text-xs uppercase tracking-wider text-zinc-500 mt-1 font-bold">Pour créer une facture</p>
           </div>
           <div>
-            <p className="text-3xl sm:text-4xl font-black font-mono text-[#007AFF]">-80%</p>
+            <p className="text-3xl sm:text-4xl font-black font-mono text-[#007AFF]">Jusqu’à -80%</p>
             <p className="text-xs uppercase tracking-wider text-zinc-500 mt-1 font-bold">De litiges contestés</p>
           </div>
           <div>
-            <p className="text-3xl sm:text-4xl font-black font-mono text-white">100%</p>
-            <p className="text-xs uppercase tracking-wider text-zinc-500 mt-1 font-bold">Conforme e-CMR légale</p>
+            <p className="text-3xl sm:text-4xl font-black font-mono text-white">e-CMR</p>
+            <p className="text-xs uppercase tracking-wider text-zinc-500 mt-1 font-bold">Signées &amp; horodatées</p>
           </div>
         </div>
       </section></Reveal>
@@ -363,7 +363,7 @@ const LandingPage = () => {
               <ul className="space-y-2 text-xs font-semibold text-zinc-400">
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#059669]" /> Signature tactile sur écran smartphone</li>
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#059669]" /> Génération immédiate de la lettre de voiture PDF</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#059669]" /> 100% conforme à la réglementation transport</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#059669]" /> Conforme à la réglementation transport (e-CMR &amp; Factur-X)</li>
               </ul>
             </div>
 
@@ -1091,7 +1091,7 @@ const ROICalculator = ({ onNavigate }) => {
           </div>
 
           <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-5">
-            <p className="text-xs font-bold uppercase text-emerald-400 tracking-wider mb-2">Économies garanties avec Transporter-Pro</p>
+            <p className="text-xs font-bold uppercase text-emerald-400 tracking-wider mb-2">Économies estimées avec Transporter-Pro</p>
             <div className="flex justify-between items-baseline">
               <span className="text-xs text-zinc-500">Pertes évitées via l'IA & l'Éco-Score</span>
               <span className="text-2xl font-extrabold font-mono text-[#059669]">+{totalEconomies.toLocaleString('fr-FR')} € / mois</span>
