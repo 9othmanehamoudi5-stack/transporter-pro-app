@@ -5,7 +5,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: /smoke\.spec\.ts/,
+  testMatch: /smoke\.spec\.ts|comprehensive\.spec\.ts/,
   timeout: 180_000,
   expect: { timeout: 45_000 },
   fullyParallel: false,
